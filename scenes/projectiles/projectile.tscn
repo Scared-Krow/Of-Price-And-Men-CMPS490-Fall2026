@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://diupt6aqyot2d"]
+
+[ext_resource type="Script" uid="uid://c13llbk4v45ma" path="res://scripts/projectile.gd" id="1_dtkph"]
+
+[node name="DamageRadius" type="Area2D" unique_id=1091942131]
+script = ExtResource("1_dtkph")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=159192976]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1374350777]

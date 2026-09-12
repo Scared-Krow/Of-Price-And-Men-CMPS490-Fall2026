@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://drl5e2sdjptga"]
+
+[ext_resource type="Script" uid="uid://dss3wqvwlvlde" path="res://scripts/level.gd" id="1_g7g4h"]
+[ext_resource type="PackedScene" uid="uid://cnbiolky5kpu0" path="res://scenes/units/outrider.tscn" id="2_bfhv8"]
+
+[sub_resource type="Curve2D" id="Curve2D_a5oyu"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 32, 639, -26.62, 2.42, 26.62, -2.42, 37, 419, -13.31, 29.04, 13.31, -29.04, 283, 407, -13.31, 32.670002, 13.31, -32.670002, 289, 176, -25.41, -19.36, 25.41, 19.36, 591, 150, -75.020004, -39.93, 75.020004, 39.93, 671, 488, -37.510002, 50.82, 37.510002, -50.82, 866, 487, -33.88, 10.89, 33.88, -10.89, 905, 119, -1.21, -18.150002, 1.21, 18.150002, 1144, 119)
+}
+point_count = 9
+
+[node name="Node2D" type="Node2D" unique_id=584188943]
+script = ExtResource("1_g7g4h")
+
+[node name="Path2D" type="Path2D" parent="." unique_id=523593522]
+curve = SubResource("Curve2D_a5oyu")
+
+[node name="Towers" type="Node2D" parent="." unique_id=2120860058]
+
+[node name="Outrider" parent="Towers" unique_id=1588559361 instance=ExtResource("2_bfhv8")]
+position = Vector2(444, 203)
+
+[node name="Projectiles" type="Node2D" parent="." unique_id=527719263]
