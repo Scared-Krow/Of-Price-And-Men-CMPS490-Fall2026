@@ -1,7 +1,12 @@
 class_name SingleTarget extends RayCast2D
 
-var direction: Vector2
+func _ready() -> void:
+	add_to_group("attack")
 
-func setup(pos, angle, projectile_enum):
-	position = pos
+var direction: float
+
+func setup(pos: Vector2, angle: float, projectile_enum):
+	global_position = pos
+	rotation = angle
+	target_position = Vector2.RIGHT * 1000
 	
