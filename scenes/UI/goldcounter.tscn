@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://d1vm754t68mh0"]
+
+[ext_resource type="Script" uid="uid://bcl5to4ybg7lg" path="res://goldcounter.gd" id="1_np1jh"]
+
+[node name="Label" type="Label" unique_id=553016423]
+offset_left = 1651.0
+offset_top = 2.0
+offset_right = 1920.0
+offset_bottom = 82.0
+script = ExtResource("1_np1jh")

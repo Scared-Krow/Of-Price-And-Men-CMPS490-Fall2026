@@ -3,12 +3,14 @@
 [ext_resource type="PackedScene" uid="uid://cm0emoda801d0" path="res://scenes/units/tower.tscn" id="1_6oguy"]
 [ext_resource type="Texture2D" uid="uid://cbxdd3035erig" path="res://sprites/tower.png" id="2_6tmic"]
 [ext_resource type="Script" uid="uid://saeqorhxnmny" path="res://scripts/outrider.gd" id="2_l1jbi"]
+[ext_resource type="PackedScene" uid="uid://b53cs7cuvnniv" path="res://scenes/projectiles/outrider_bullet.tscn" id="3_l1jbi"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nylt7"]
-radius = 160.19987
+radius = 200.0
 
 [node name="Outrider" unique_id=1588559361 instance=ExtResource("1_6oguy")]
 script = ExtResource("2_l1jbi")
+projectile_scene = ExtResource("3_l1jbi")
 
 [node name="Sprite2D" parent="." index="0" unique_id=261321447]
 texture = ExtResource("2_6tmic")

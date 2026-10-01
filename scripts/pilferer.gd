@@ -1,8 +1,8 @@
 extends Area2D
 
 var path_follow: PathFollow2D 
-var speed := 50.0 
-var health := 16 
+var speed := 200.0 
+var health := 16
 
 
 

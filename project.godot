@@ -19,9 +19,13 @@ config/icon="res://icon.svg"
 [autoload]
 
 Data="*uid://cw5dpxtulswk8"
+GoldManager="*uid://6sqlt7ui6pca"
 
 [display]
 
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/mode=1
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
