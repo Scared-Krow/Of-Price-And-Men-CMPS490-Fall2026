@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://drl5e2sdjptga"]
+
+[ext_resource type="Script" uid="uid://bc5vq0qalslp3" path="res://enemies/enemy spawner/wave_spawner.gd" id="1_f3iph"]
+[ext_resource type="Resource" uid="uid://b68iy3qnrjbdw" path="res://enemies/enemy spawner/Level.tres" id="2_vrunm"]
+[ext_resource type="PackedScene" uid="uid://cmkcbsmyonlyv" path="res://UI/inventory.tscn" id="3_kljt5"]
+[ext_resource type="PackedScene" uid="uid://d1vm754t68mh0" path="res://UI/goldcounter.tscn" id="6_06sp8"]
+[ext_resource type="PackedScene" uid="uid://5qdb7ofn4oif" path="res://levels/TowerPlacement.tscn" id="6_joecx"]
+
+[sub_resource type="Curve2D" id="Curve2D_a5oyu"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 32, 639, -26.62, 2.42, 26.62, -2.42, 37, 419, -13.31, 29.04, 13.31, -29.04, 283, 407, -13.31, 32.670002, 13.31, -32.670002, 289, 176, -25.41, -19.36, 25.41, 19.36, 591, 150, -75.020004, -39.93, 75.020004, 39.93, 671, 488, -37.510002, 50.82, 37.510002, -50.82, 866, 487, -33.88, 10.89, 33.88, -10.89, 905, 119, -27.783417, -2.2059517, 27.783417, 2.2059517, 1144, 119, 77.94869, -224.98827, -77.94869, 224.98827, 1843, 337, 403.91595, -113.37991, -403.91595, 113.37991, 1385, 906, 226.75983, 24.801857, -226.75983, -24.801857, 681, 875, 0, 0, 0, 0, 763, 1185)
+}
+point_count = 13
+
+[node name="Node2D" type="Node2D" unique_id=584188943]
+
+[node name="WaveSpawner" type="Node2D" parent="." unique_id=1996066738 node_paths=PackedStringArray("path")]
+script = ExtResource("1_f3iph")
+level_data = ExtResource("2_vrunm")
+path = NodePath("../Path2D")
+
+[node name="Path2D" type="Path2D" parent="." unique_id=523593522]
+position = Vector2(-37, -33)
+curve = SubResource("Curve2D_a5oyu")
+
+[node name="Towers" type="Node2D" parent="." unique_id=2120860058]
+
+[node name="Projectiles" type="Node2D" parent="." unique_id=527719263]
+
+[node name="TowerPlacement" parent="." unique_id=1720227169 node_paths=PackedStringArray("tower_parent") instance=ExtResource("6_joecx")]
+offset_right = 1920.0
+offset_bottom = 87.0
+tower_parent = NodePath("../Towers")
+
+[node name="TowerPlacement" parent="TowerPlacement" unique_id=642420145 node_paths=PackedStringArray("tower_parent") instance=ExtResource("6_joecx")]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 64.0
+offset_right = 222.0
+offset_bottom = 330.0
+tower_parent = NodePath("../../Towers")
+
+[node name="TowerPlacement2" parent="TowerPlacement" unique_id=495987817 node_paths=PackedStringArray("tower_parent") instance=ExtResource("6_joecx")]
+layout_mode = 0
+offset_left = 613.0
+offset_top = 76.0
+offset_right = 828.0
+offset_bottom = 370.0
+tower_parent = NodePath("../../Towers")
+
+[node name="TowerPlacement3" parent="TowerPlacement" unique_id=437356244 node_paths=PackedStringArray("tower_parent") instance=ExtResource("6_joecx")]
+layout_mode = 0
+offset_left = 896.0
+offset_top = 123.0
+offset_right = 1326.0
+offset_bottom = 863.0
+tower_parent = NodePath("../../Towers")
+
+[node name="TowerPlacement4" parent="TowerPlacement" unique_id=1800166376 node_paths=PackedStringArray("tower_parent") instance=ExtResource("6_joecx")]
+layout_mode = 0
+offset_left = 1137.0
+offset_top = 189.0
+offset_right = 1602.0
+offset_bottom = 680.0
+tower_parent = NodePath("../../Towers")
+
+[node name="TowerPlacement5" parent="TowerPlacement" unique_id=535722748 node_paths=PackedStringArray("tower_parent") instance=ExtResource("6_joecx")]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 503.0
+offset_right = 492.0
+offset_bottom = 1055.0
+tower_parent = NodePath("../../Towers")
+
+[node name="TowerPlacement6" parent="TowerPlacement" unique_id=1148280657 node_paths=PackedStringArray("tower_parent") instance=ExtResource("6_joecx")]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 183.0
+offset_right = 523.0
+offset_bottom = 520.0
+tower_parent = NodePath("../../Towers")
+
+[node name="UI" type="Node2D" parent="." unique_id=255529580]
+
+[node name="Inventory" parent="UI" unique_id=695498962 instance=ExtResource("3_kljt5")]
+offset_left = 1396.0
+offset_top = 1.0
+offset_right = 1914.0
+offset_bottom = 69.0
+
+[node name="GoldCounter" parent="UI" unique_id=553016423 instance=ExtResource("6_06sp8")]

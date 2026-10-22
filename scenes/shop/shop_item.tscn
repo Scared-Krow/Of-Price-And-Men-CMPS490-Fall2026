@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://33lhrjjbrohs"]
+
+[ext_resource type="Script" uid="uid://d15vtd73n3hxb" path="res://scenes/shop/shop_item.gd" id="1_a4hi5"]
+
+[node name="ShopItem" type="PanelContainer" unique_id=470398592]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_a4hi5")
+
+[node name="Button" type="Button" parent="." unique_id=1626105020]
+custom_minimum_size = Vector2(250, 200)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Button" unique_id=373665498]
+custom_minimum_size = Vector2(250, 200)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+alignment = 1
+
+[node name="Price" type="Label" parent="Button/VBoxContainer" unique_id=1465296321]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ItemName" type="Label" parent="Button/VBoxContainer" unique_id=1757050908]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Description" type="Label" parent="Button/VBoxContainer" unique_id=1490279303]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

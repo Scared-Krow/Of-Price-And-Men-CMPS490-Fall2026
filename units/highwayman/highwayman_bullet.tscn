@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c54djij6333q8"]
+
+[ext_resource type="PackedScene" uid="uid://ctvf04u83cxqa" path="res://projectiles/single_target_raycast.tscn" id="1_5vy6r"]
+[ext_resource type="Script" uid="uid://dudtx7uv5510p" path="res://units/highwayman/highwayman_bullet.gd" id="2_rharw"]
+
+[node name="RayCast2D" unique_id=1781598571 instance=ExtResource("1_5vy6r")]
+script = ExtResource("2_rharw")
+bullet_trail = null
+status_effect = null

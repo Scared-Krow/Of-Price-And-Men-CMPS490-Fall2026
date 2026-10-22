@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="Wave" format=3 uid="uid://cfsoebrb7obxn"]
+
+[ext_resource type="Script" uid="uid://kbt1uabfsis2" path="res://enemies/enemy spawner/enemy_spawn_info.gd" id="1_h74ee"]
+[ext_resource type="Script" uid="uid://blkf8hebnoxs" path="res://enemies/enemy spawner/wave.gd" id="2_1rc2u"]
+
+[resource]
+script = ExtResource("2_1rc2u")

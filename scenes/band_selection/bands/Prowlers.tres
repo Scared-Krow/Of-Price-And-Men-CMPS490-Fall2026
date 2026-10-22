@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TowerGroupData" format=3 uid="uid://dw8ik3ucia6qc"]
+
+[ext_resource type="Script" uid="uid://cobhq3g31xc54" path="res://scenes/band_selection/band_data.gd" id="1_5v0qd"]
+[ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="2_88omp"]
+[ext_resource type="Resource" uid="uid://niokfk8yyay7" path="res://units/outrider/outrider.tres" id="3_sycc0"]
+[ext_resource type="Resource" uid="uid://gcxm1wqw1j0p" path="res://units/brigand/brigand.tres" id="4_nslgo"]
+
+[resource]
+script = ExtResource("1_5v0qd")
+group_name = "Prowlers"
+towers = Array[ExtResource("2_88omp")]([ExtResource("3_sycc0"), ExtResource("4_nslgo")])
+max_towers = 8
+metadata/_custom_type_script = "uid://cobhq3g31xc54"

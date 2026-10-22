@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cmkcbsmyonlyv"]
+
+[ext_resource type="Script" uid="uid://s3dab3a6ftix" path="res://UI/inventory.gd" id="1_7c7qg"]
+[ext_resource type="PackedScene" uid="uid://dhswbxayawc5d" path="res://UI/towerslot.tscn" id="2_egg3t"]
+
+[node name="Inventory" type="Control" unique_id=695498962]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 518.0
+offset_bottom = 68.0
+script = ExtResource("1_7c7qg")
+slot_scene = ExtResource("2_egg3t")
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=1732693530]
+custom_minimum_size = Vector2(200, 400)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+columns = 4

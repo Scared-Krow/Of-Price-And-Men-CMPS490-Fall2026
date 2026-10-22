@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c2vbke7dlmi8y"]
+
+[ext_resource type="PackedScene" uid="uid://cq7j0b7l60ofr" path="res://enemies/base_enemy.tscn" id="1_ruk0u"]
+[ext_resource type="Texture2D" uid="uid://n7j21pnuia5u" path="res://enemies/enemy_types/pilferer/enemy.png" id="2_e8hv8"]
+[ext_resource type="Script" uid="uid://bt6lyj1r3mvxk" path="res://enemies/enemy_types/pilferer/pilferer.gd" id="2_ev2bc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r5xb8"]
+radius = 25.0
+
+[node name="Area2D" unique_id=979552955 instance=ExtResource("1_ruk0u")]
+script = ExtResource("2_ev2bc")
+max_health = 16
+speed = 200.0
+gold_reward = 2
+gold_penalty = 25
+
+[node name="Sprite2D" parent="." index="0" unique_id=21892424]
+position = Vector2(0, 2)
+rotation = 1.5707964
+texture = ExtResource("2_e8hv8")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=2004807707]
+shape = SubResource("CircleShape2D_r5xb8")

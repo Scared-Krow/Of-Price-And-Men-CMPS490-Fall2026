@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TowerData" format=3 uid="uid://gcxm1wqw1j0p"]
+
+[ext_resource type="Texture2D" uid="uid://btkwatnbtgi0i" path="res://icon.svg" id="1_mcws6"]
+[ext_resource type="PackedScene" uid="uid://bs7l2xvfispye" path="res://units/brigand/brigand_cone.tscn" id="2_mcws6"]
+[ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="3_w7b8t"]
+[ext_resource type="PackedScene" uid="uid://dn2xoivau2keb" path="res://units/brigand/brigand.tscn" id="4_mcws6"]
+
+[resource]
+script = ExtResource("3_w7b8t")
+tower_name = "Brigand"
+tower_scene = ExtResource("4_mcws6")
+icon = ExtResource("1_mcws6")
+cost = 150
+projectile_scene = ExtResource("2_mcws6")
+metadata/_custom_type_script = "uid://due11tvsoee1"

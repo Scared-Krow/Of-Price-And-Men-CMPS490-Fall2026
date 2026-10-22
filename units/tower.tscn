@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cm0emoda801d0"]
+
+[ext_resource type="Script" uid="uid://dugir5jlcyr6f" path="res://units/tower.gd" id="1_nylt7"]
+
+[node name="Tower" type="Node2D" unique_id=1588559361]
+script = ExtResource("1_nylt7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=261321447]
+
+[node name="EnemyDetection" type="Area2D" parent="." unique_id=1337659717]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyDetection" unique_id=1555958873]
+visibility_layer = 3
+
+[node name="Firerate" type="Timer" parent="." unique_id=1170075129]
+
+[connection signal="area_entered" from="EnemyDetection" to="." method="_on_enemy_detection_area_entered"]
+[connection signal="area_exited" from="EnemyDetection" to="." method="_on_enemy_detection_area_exited"]

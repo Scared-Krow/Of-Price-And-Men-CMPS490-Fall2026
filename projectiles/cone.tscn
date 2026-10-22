@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bl0dyto7pwnra"]
+
+[ext_resource type="Script" uid="uid://sty5722aj1wn" path="res://projectiles/cone_target.gd" id="1_h6qhg"]
+
+[node name="Area2D" type="Area2D" unique_id=764382719]
+collision_mask = 2
+script = ExtResource("1_h6qhg")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1070628572]
+polygon = PackedVector2Array(0, 0)
+
+[node name="Timer" type="Timer" parent="." unique_id=1165572644]
+wait_time = 0.05

@@ -1,0 +1,7 @@
+[gd_resource type="Resource" format=3 uid="uid://d18s3sy3jnq6c"]
+
+[ext_resource type="Script" uid="uid://cobhq3g31xc54" path="res://scenes/band_selection/band_data.gd" id="1_6wm0d"]
+[ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="2_ubf2p"]
+
+[resource]
+script = ExtResource("1_6wm0d")

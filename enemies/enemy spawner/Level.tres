@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://b68iy3qnrjbdw"]
+
+[ext_resource type="Script" uid="uid://bg6f2dgjmaycy" path="res://enemies/enemy spawner/level_waves.gd" id="1_gfp8n"]
+[ext_resource type="Script" uid="uid://blkf8hebnoxs" path="res://enemies/enemy spawner/wave.gd" id="2_uqcdp"]
+[ext_resource type="Resource" uid="uid://d1te8pgdr0m2x" path="res://levels/levels/Wave001.tres" id="3_uqcdp"]
+
+[resource]
+script = ExtResource("1_gfp8n")
+waves = Array[ExtResource("2_uqcdp")]([ExtResource("3_uqcdp")])

@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://ccjtgk3332wig"]
+
+[ext_resource type="Script" uid="uid://cdpvmrajobg4r" path="res://scenes/shop/shop.gd" id="1_qaxay"]
+[ext_resource type="PackedScene" uid="uid://d1vm754t68mh0" path="res://UI/goldcounter.tscn" id="2_7lxhl"]
+
+[node name="Control" type="Control" unique_id=1832070146]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qaxay")
+
+[node name="GoldCounter" parent="." unique_id=553016423 instance=ExtResource("2_7lxhl")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 269.0
+offset_bottom = 80.0
+
+[node name="ItemContainer" type="HBoxContainer" parent="." unique_id=1975270555]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -102.0
+offset_top = -110.0
+offset_right = 98.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=1975271660]
+layout_mode = 0
+offset_left = 875.0
+offset_right = 1025.0
+offset_bottom = 75.0
+text = "Back to Town"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bw0iaesmyth6j"]
+
+[ext_resource type="Script" uid="uid://cd8h6dbm6x4hi" path="res://scenes/run_management/run_manager.gd" id="1_kd7iv"]
+
+[node name="RunManager" type="Node2D" unique_id=219074562]
+script = ExtResource("1_kd7iv")

@@ -11,15 +11,15 @@ config_version=5
 [application]
 
 config/name="Of Price and Men"
-run/main_scene="uid://drl5e2sdjptga"
+run/main_scene="uid://bfe7s0x0tbl0m"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/show_image=false
 config/icon="res://icon.svg"
 
 [autoload]
 
-Data="*uid://cw5dpxtulswk8"
 GoldManager="*uid://6sqlt7ui6pca"
+RunManager="*uid://bw0iaesmyth6j"
 
 [display]
 

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dwf8kduvnxeoq"]
+
+[ext_resource type="Script" uid="uid://sty5722aj1wn" path="res://projectiles/cone_target.gd" id="1_3c86n"]
+
+[node name="Area2D" type="Area2D" unique_id=764382719]
+collision_mask = 2
+script = ExtResource("1_3c86n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1851306212]
+
+[node name="Firerate" type="Timer" parent="." unique_id=1165572644]

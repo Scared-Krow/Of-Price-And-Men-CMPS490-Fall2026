@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="EnemySpawnInfo" format=3 uid="uid://d2bdhufwcm3a6"]
+
+[ext_resource type="Script" uid="uid://kbt1uabfsis2" path="res://enemies/enemy spawner/enemy_spawn_info.gd" id="1_312a6"]
+
+[resource]
+script = ExtResource("1_312a6")
