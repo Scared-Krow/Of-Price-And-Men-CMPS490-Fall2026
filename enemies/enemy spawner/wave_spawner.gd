@@ -1,4 +1,3 @@
-
 class_name WaveSpawner
 extends Node2D
 
@@ -57,8 +56,10 @@ func spawn_enemy(enemy_scene: PackedScene) -> void:
 	var enemy = enemy_scene.instantiate()
 	follow.add_child(enemy)
 
+	var offset := randf_range(-20.0, 20.0)
+	enemy.position.y = offset
+
 	active_enemies += 1
-	
 	enemy.tree_exited.connect(_on_enemy_removed)
 
 	enemy.setup(follow)

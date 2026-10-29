@@ -22,6 +22,9 @@ enum Resistance {
 @export var physical_resistance: Resistance = Resistance.NONE
 @export var mystic_resistance: Resistance = Resistance.NONE
 
+@export_category("Attributes")
+@export var flying: bool = false
+
 var health: int
 var current_speed: float 
 var path_follow: PathFollow2D

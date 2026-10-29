@@ -35,8 +35,7 @@ func generate_shop():
 
 
 func get_random_item() -> ItemData:
-
-	var roll = RunManager.shop_rng.randf()
+	var roll := RunManager.shop_random_float()
 
 	if roll < 0.60:
 		return get_random_from_pool(common_items)
@@ -44,15 +43,19 @@ func get_random_item() -> ItemData:
 		return get_random_from_pool(uncommon_items)
 	else:
 		return get_random_from_pool(rare_items)
-		
-		
+
+
 func get_random_from_pool(pool: Array[ItemData]) -> ItemData:
-	var index = RunManager.shop_rng.randi_range(
+	if pool.is_empty():
+		return null
+
+	var index := RunManager.shop_random_range(
 		0,
 		pool.size() - 1
 	)
+
 	return pool[index]
 
 
 func _on_button_pressed() -> void:
-	pass
+	get_tree().change_scene_to_file("res://scenes/town/town_select.tscn")

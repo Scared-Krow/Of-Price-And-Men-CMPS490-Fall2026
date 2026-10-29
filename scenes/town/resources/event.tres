@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TownOption" format=3 uid="uid://dej771itb1xat"]
+
+[ext_resource type="Script" uid="uid://baj3w288t2prf" path="res://scenes/town/resources/town_option.gd" id="1_hk337"]
+
+[resource]
+script = ExtResource("1_hk337")
+option_name = "Event"
+description = "A Random Event Happens"
+weight = 50.0
+metadata/_custom_type_script = "uid://baj3w288t2prf"
