@@ -6,4 +6,6 @@
 
 [node name="RayCast2D" unique_id=1781598571 instance=ExtResource("1_5npko")]
 script = ExtResource("2_g1f0a")
+damage = 3
+damage_type = 0
 bullet_trail = ExtResource("3_cxbpf")

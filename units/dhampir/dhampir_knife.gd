@@ -1,7 +1,7 @@
 extends SingleTarget
 
-var damage = 4
-var damage_type := Data.DamageType.PHYSICAL
+@export var damage = 3
+@export var damage_type := Data.DamageType.PHYSICAL
 
 @export var bullet_trail: PackedScene
 
