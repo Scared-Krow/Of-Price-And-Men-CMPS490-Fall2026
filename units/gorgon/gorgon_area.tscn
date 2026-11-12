@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bb8w3hyt3l1n4"]
+
+[ext_resource type="PackedScene" uid="uid://dwf8kduvnxeoq" path="res://projectiles/area.tscn" id="1_gvxum"]
+[ext_resource type="Script" uid="uid://bodqyd2hqlora" path="res://units/gorgon/gorgon_area.gd" id="2_ovcnf"]
+[ext_resource type="Resource" uid="uid://dgqn6inadc5vj" path="res://scenes/status_effects/resources/petrify.tres" id="3_gox3t"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d4uhg"]
+radius = 120.0
+
+[node name="Area2D" unique_id=764382719 instance=ExtResource("1_gvxum")]
+script = ExtResource("2_ovcnf")
+bullet_trail = null
+status_effect = ExtResource("3_gox3t")
+
+[node name="CollisionShape2D" parent="." index="0" unique_id=1851306212]
+shape = SubResource("CircleShape2D_d4uhg")
+
+[node name="Firerate" parent="." index="1" unique_id=1165572644]
+wait_time = 0.1

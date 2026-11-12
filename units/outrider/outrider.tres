@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="TowerData" format=3 uid="uid://niokfk8yyay7"]
 
-[ext_resource type="Texture2D" uid="uid://btkwatnbtgi0i" path="res://icon.svg" id="1_wqpsd"]
+[ext_resource type="Texture2D" uid="uid://cbxdd3035erig" path="res://units/outrider/tower.png" id="1_rbnup"]
 [ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="2_m406h"]
 [ext_resource type="PackedScene" uid="uid://b53cs7cuvnniv" path="res://units/outrider/outrider_bullet.tscn" id="2_mkkll"]
 [ext_resource type="PackedScene" uid="uid://cnbiolky5kpu0" path="res://units/outrider/outrider.tscn" id="3_mkkll"]
@@ -9,7 +9,8 @@
 script = ExtResource("2_m406h")
 tower_name = "Outrider"
 tower_scene = ExtResource("3_mkkll")
-icon = ExtResource("1_wqpsd")
-cost = 100
+icon = ExtResource("1_rbnup")
+cost = 75
+shop_price = 75
 projectile_scene = ExtResource("2_mkkll")
 metadata/_custom_type_script = "uid://due11tvsoee1"

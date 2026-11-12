@@ -63,12 +63,18 @@ func take_damage(
 	match damage_type:
 		Data.DamageType.PHYSICAL:
 			resistance = get_resistance_value(physical_resistance)
+			resistance += get_resistance_modifier(
+				Data.DamageType.PHYSICAL
+			)
 
 		Data.DamageType.MYSTIC:
 			resistance = get_resistance_value(mystic_resistance)
+			resistance += get_resistance_modifier(
+				Data.DamageType.MYSTIC
+			)
 
 	resistance *= 1.0 - resistance_penetration
-	resistance = max(resistance, 0.0)
+	resistance = clampf(resistance, 0.0, 0.90)
 
 	var final_damage := roundi(
 		amount * (1.0 - resistance)
@@ -86,7 +92,6 @@ func take_damage(
 	if health <= 0:
 		die()
 
-#enemies have resistances to damage
 func get_resistance_value(resistance: Resistance) -> float:
 	match resistance:
 		Resistance.LIGHT:
@@ -97,6 +102,25 @@ func get_resistance_value(resistance: Resistance) -> float:
 			return 0.75
 		_:
 			return 0.0
+
+func get_resistance_modifier(damage_type: int) -> float:
+	var modifier := 0.0
+
+	for active_effect in active_status_effects:
+		if active_effect.effect.has_resistance():
+			if damage_type == Data.DamageType.PHYSICAL:
+				modifier += (
+					active_effect.effect.physical_resistance_modifier
+					* active_effect.stacks
+				)
+
+			elif damage_type == Data.DamageType.MYSTIC:
+				modifier += (
+					active_effect.effect.mystic_resistance_modifier
+					* active_effect.stacks
+				)
+
+	return modifier
 			
 func apply_status_effect(effect: StatusEffect) -> void:
 	for active_effect in active_status_effects:
@@ -118,13 +142,13 @@ func update_status_effects(delta: float) -> void:
 		active_effect.remaining_duration -= delta
 		active_effect.tick_timer -= delta
 
-		if active_effect.effect.effect_type == StatusEffect.EffectType.DAMAGE:
+		if active_effect.effect.has_damage():
 			if active_effect.tick_timer <= 0.0:
 				active_effect.tick_timer += active_effect.effect.tick_interval
 
 				var damage: int = (
-				active_effect.effect.damage *
-				active_effect.stacks
+					active_effect.effect.damage *
+					active_effect.stacks
 				)
 
 				take_damage(
@@ -136,13 +160,15 @@ func update_status_effects(delta: float) -> void:
 		if active_effect.remaining_duration <= 0.0:
 			active_status_effects.erase(active_effect)
 
-	# Recalculate slow
+	# Original slow calculation
 	var speed_multiplier: float = 1.0
 
 	for active_effect in active_status_effects:
-		if active_effect.effect.effect_type == StatusEffect.EffectType.SLOW:
-			speed_multiplier *= 1.0 - active_effect.effect.slow_amount
-			
+		if active_effect.effect.has_slow():
+			speed_multiplier *= (
+				1.0 - active_effect.effect.slow_amount
+			)
+
 	current_speed = speed * speed_multiplier
 
 #enemies dying adds gold

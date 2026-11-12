@@ -2,14 +2,11 @@ extends Node
 
 signal gold_changed(new_amount: int)
 
-@export var starting_gold: int = 500
-
 var gold: int
 var inventory: Array = []
 
 
 func _ready() -> void:
-	gold = starting_gold
 	gold_changed.emit(gold)
 
 
@@ -33,6 +30,8 @@ func spend(amount: int) -> bool:
 func remove_gold(amount: int) -> void:
 	gold = max(0, gold - amount)
 	gold_changed.emit(gold)
+	if gold <= 0:
+		lose_run()
 
 
 # Adds gold to the player.
@@ -49,3 +48,6 @@ func buy_item(item: ItemData) -> bool:
 	inventory.append(item)
 
 	return true
+	
+func lose_run() -> void:
+	return

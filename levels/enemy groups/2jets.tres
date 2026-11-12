@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EnemySpawnInfo" format=3 uid="uid://duvl6o0vi4aiw"]
+
+[ext_resource type="Script" uid="uid://kbt1uabfsis2" path="res://enemies/enemy spawner/enemy_spawn_info.gd" id="1_ky08t"]
+[ext_resource type="PackedScene" uid="uid://f228i4clcwv0" path="res://enemies/enemy_types/jet/jet.tscn" id="1_q5mhy"]
+
+[resource]
+script = ExtResource("1_ky08t")
+enemy_scenes = Array[PackedScene]([ExtResource("1_q5mhy")])
+enemy_amounts = Array[int]([2])
+spawn_interval = 3.0
+metadata/_custom_type_script = "uid://kbt1uabfsis2"

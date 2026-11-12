@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TowerGroupData" format=3 uid="uid://fr7862dsihxo"]
+
+[ext_resource type="Script" uid="uid://cobhq3g31xc54" path="res://scenes/band_selection/band_data.gd" id="1_2voxv"]
+[ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="2_2sl2a"]
+[ext_resource type="Resource" uid="uid://8ujqrx23m0lb" path="res://units/deacon/deacon.tres" id="3_2sl2a"]
+[ext_resource type="Resource" uid="uid://c7o7qdsfiswmg" path="res://units/bishop/bishop.tres" id="3_q2mkl"]
+[ext_resource type="Resource" uid="uid://be53p7x05uwo" path="res://units/templar/templar.tres" id="5_wjnb4"]
+
+[resource]
+script = ExtResource("1_2voxv")
+group_name = "Oracles of the Nine Divines"
+towers = Array[ExtResource("2_2sl2a")]([ExtResource("3_q2mkl"), ExtResource("3_2sl2a"), ExtResource("5_wjnb4")])
+max_towers = 8
+starting_gold = 600
+metadata/_custom_type_script = "uid://cobhq3g31xc54"

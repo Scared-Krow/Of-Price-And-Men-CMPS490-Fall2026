@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://v8ksk3gvpdpl"]
+
+[ext_resource type="PackedScene" uid="uid://bl0dyto7pwnra" path="res://projectiles/cone.tscn" id="1_g8gy3"]
+[ext_resource type="Script" uid="uid://s7pvglvuy5ua" path="res://units/lycanthrope/lycanthrope_cone.gd" id="2_te7ha"]
+
+[node name="Area2D" unique_id=764382719 instance=ExtResource("1_g8gy3")]
+script = ExtResource("2_te7ha")
+damage = 12
+bullet_trail = null
+
+[node name="CollisionPolygon2D" parent="." index="0" unique_id=1070628572]
+rotation = -1.5707964
+scale = Vector2(20, 20)
+polygon = PackedVector2Array(0, 0, -3.5, 5, 3.5, 5)

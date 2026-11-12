@@ -11,4 +11,5 @@ script = ExtResource("1_5v0qd")
 group_name = "Prowlers"
 towers = Array[ExtResource("2_88omp")]([ExtResource("3_sycc0"), ExtResource("4_nslgo"), ExtResource("5_nslgo")])
 max_towers = 8
+starting_gold = 500
 metadata/_custom_type_script = "uid://cobhq3g31xc54"

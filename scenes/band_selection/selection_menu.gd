@@ -1,18 +1,20 @@
 extends Control
 
+
 const TOWER_GROUP_SCENE = preload(
 	"res://scenes/band_selection/band_select.tscn"
 )
 
 var tower_groups: Array[TowerGroupData] = [
 	preload("res://scenes/band_selection/bands/Prowlers.tres"),
+	preload("res://scenes/band_selection/bands/Oracles of the Nine Divines.tres"),
+	preload("res://scenes/band_selection/bands/Midnight Bliss.tres"),
 ]
 
 var selected_group: TowerGroupData
 
 func _ready() -> void:
 	generate_groups()
-
 
 func generate_groups() -> void:
 	for group in tower_groups:
@@ -36,8 +38,15 @@ func _on_confirmation_pressed() -> void:
 		print("Please select a tower group first.")
 		return
 
+	if RunManager.run_seed != 0:
+		RunManager.start_new_run(RunManager.run_seed)
+	else:
+		RunManager.start_new_run()
+		
 	RunManager.inventory.add_towers(selected_group.towers)
 
 	print("Confirmed: ", selected_group.group_name)
 	print("Inventory now contains: ", RunManager.inventory.towers.size(), " towers")
+	GoldManager.add_gold(selected_group.starting_gold)
 	get_tree().change_scene_to_file("res://levels/test_scene.tscn")
+	

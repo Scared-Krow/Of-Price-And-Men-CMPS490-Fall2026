@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dydpuccf4bo0j"]
+
+[ext_resource type="PackedScene" uid="uid://cq7j0b7l60ofr" path="res://enemies/base_enemy.tscn" id="1_2jlvt"]
+[ext_resource type="Script" uid="uid://bl0uvie5vi2mg" path="res://enemies/enemy_types/Shambler/shambler.gd" id="2_4oc5s"]
+[ext_resource type="Texture2D" uid="uid://j0yx1fvvp5b5" path="res://enemies/enemy_types/Shambler/tank.png" id="3_4oc5s"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r5xb8"]
+radius = 42.0119
+
+[node name="Area2D" unique_id=979552955 instance=ExtResource("1_2jlvt")]
+script = ExtResource("2_4oc5s")
+regen_amount = 2
+regen_interval = 2.0
+max_health = 50
+speed = 120.0
+gold_penalty = 20
+physical_resistance = 1
+mystic_resistance = 1
+
+[node name="Sprite2D" parent="." index="0" unique_id=21892424]
+position = Vector2(0, 2)
+rotation = 1.5707964
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("3_4oc5s")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=2004807707]
+shape = SubResource("CircleShape2D_r5xb8")

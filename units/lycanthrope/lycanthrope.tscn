@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://kx4ypa47hkp7"]
+
+[ext_resource type="PackedScene" uid="uid://cm0emoda801d0" path="res://units/tower.tscn" id="1_psh66"]
+[ext_resource type="Script" uid="uid://7vruorrbm4y6" path="res://units/lycanthrope/lycanthrope.gd" id="2_nxurd"]
+[ext_resource type="PackedScene" uid="uid://v8ksk3gvpdpl" path="res://units/lycanthrope/lycanthrope_cone.tscn" id="3_nxurd"]
+[ext_resource type="Texture2D" uid="uid://dylx6lgbvv26f" path="res://units/lycanthrope/lycanthrope.png" id="4_nxurd"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6tfn6"]
+radius = 100.0
+
+[node name="Lycanthrope" unique_id=1588559361 instance=ExtResource("1_psh66")]
+script = ExtResource("2_nxurd")
+projectile_scene = ExtResource("3_nxurd")
+
+[node name="Sprite2D" parent="." index="0" unique_id=261321447]
+texture = ExtResource("4_nxurd")
+
+[node name="CollisionShape2D" parent="EnemyDetection" parent_id_path=PackedInt32Array(1337659717) index="0" unique_id=1555958873]
+shape = SubResource("CircleShape2D_6tfn6")
+
+[node name="Firerate" parent="." index="2" unique_id=1170075129]
+wait_time = 0.6

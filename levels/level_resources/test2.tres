@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://b0q1kmxkq2yku"]
+
+[ext_resource type="Script" uid="uid://bg6f2dgjmaycy" path="res://levels/level_resources/level_waves.gd" id="1_tlwo8"]
+[ext_resource type="Script" uid="uid://blkf8hebnoxs" path="res://enemies/enemy spawner/wave.gd" id="2_tlwo8"]
+[ext_resource type="Resource" uid="uid://rb1pwcqjdyxc" path="res://levels/waves/Wave002.tres" id="3_tlwo8"]
+
+[resource]
+script = ExtResource("1_tlwo8")
+waves = Array[ExtResource("2_tlwo8")]([ExtResource("3_tlwo8"), ExtResource("3_tlwo8")])
+payout = 110
+metadata/_custom_type_script = "uid://bg6f2dgjmaycy"

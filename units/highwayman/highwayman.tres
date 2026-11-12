@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="TowerData" format=3 uid="uid://ck524jw7t1cs1"]
 
-[ext_resource type="Texture2D" uid="uid://btkwatnbtgi0i" path="res://icon.svg" id="1_eqtoa"]
+[ext_resource type="Texture2D" uid="uid://yn8wyw3037db" path="res://units/highwayman/tower3.png" id="1_p5xx1"]
 [ext_resource type="PackedScene" uid="uid://c54djij6333q8" path="res://units/highwayman/highwayman_bullet.tscn" id="2_p5xx1"]
 [ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="3_hlm2c"]
 [ext_resource type="PackedScene" uid="uid://c3be0nnarm4hv" path="res://units/highwayman/highwayman.tscn" id="4_76vrl"]
@@ -9,7 +9,7 @@
 script = ExtResource("3_hlm2c")
 tower_name = "Highwayman"
 tower_scene = ExtResource("4_76vrl")
-icon = ExtResource("1_eqtoa")
+icon = ExtResource("1_p5xx1")
 cost = 90
 projectile_scene = ExtResource("2_p5xx1")
 metadata/_custom_type_script = "uid://due11tvsoee1"

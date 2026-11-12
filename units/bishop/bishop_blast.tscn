@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://covp5dgedm0cy"]
+
+[ext_resource type="PackedScene" uid="uid://ctvf04u83cxqa" path="res://projectiles/single_target_raycast.tscn" id="1_vjwd7"]
+[ext_resource type="Script" uid="uid://cwsuufh7pen7x" path="res://units/bishop/bishop_blast.gd" id="2_1jmpr"]
+[ext_resource type="PackedScene" uid="uid://bwp28e8gm2n7c" path="res://units/bishop/bishop_blast_visual.tscn" id="3_1jmpr"]
+
+[node name="RayCast2D" unique_id=1781598571 instance=ExtResource("1_vjwd7")]
+script = ExtResource("2_1jmpr")
+bullet_trail = ExtResource("3_1jmpr")

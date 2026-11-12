@@ -10,7 +10,7 @@ radius = 25.0
 [node name="Area2D" unique_id=979552955 instance=ExtResource("1_ruk0u")]
 script = ExtResource("2_ev2bc")
 max_health = 16
-speed = 200.0
+speed = 225.0
 gold_reward = 2
 gold_penalty = 25
 

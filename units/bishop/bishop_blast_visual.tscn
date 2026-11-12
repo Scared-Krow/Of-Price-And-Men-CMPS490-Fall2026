@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bwp28e8gm2n7c"]
+
+[ext_resource type="Script" uid="uid://dadrjj0lxy733" path="res://units/bishop/bishop_blast_visual.gd" id="1_w74k4"]
+
+[node name="Node2D" type="Node2D" unique_id=1298992439]
+script = ExtResource("1_w74k4")
+
+[node name="Core" type="Line2D" parent="." unique_id=1240233210]
+width = 3.0
+default_color = Color(0.474352, 0.8777345, 0.90310746, 1)
+antialiased = true

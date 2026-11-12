@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bo2iqfsbt5tw6"]
+
+[ext_resource type="PackedScene" uid="uid://cm0emoda801d0" path="res://units/tower.tscn" id="1_v05ur"]
+[ext_resource type="Script" uid="uid://dx2q1fsgy6mf2" path="res://units/incubus/incubus.gd" id="2_7qpwj"]
+[ext_resource type="PackedScene" uid="uid://dtl5pxabs0dp3" path="res://units/incubus/incubus_kiss.tscn" id="3_7qpwj"]
+[ext_resource type="Texture2D" uid="uid://d2eelwi6dkugg" path="res://units/incubus/incubus.png" id="4_enxgr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nylt7"]
+radius = 175.0
+
+[node name="Incubus" unique_id=1588559361 instance=ExtResource("1_v05ur")]
+script = ExtResource("2_7qpwj")
+projectile_scene = ExtResource("3_7qpwj")
+
+[node name="Sprite2D" parent="." index="0" unique_id=261321447]
+texture = ExtResource("4_enxgr")
+
+[node name="EnemyDetection" parent="." index="1" unique_id=1337659717]
+collision_mask = 6
+
+[node name="CollisionShape2D" parent="EnemyDetection" index="0" unique_id=1555958873]
+shape = SubResource("CircleShape2D_nylt7")
+
+[node name="Firerate" parent="." index="2" unique_id=1170075129]
+wait_time = 0.7
+
+[connection signal="timeout" from="Firerate" to="." method="_on_firerate_timeout"]

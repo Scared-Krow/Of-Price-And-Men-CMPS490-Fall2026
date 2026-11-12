@@ -7,48 +7,49 @@ extends Tower
 var shots_fired := 0
 var is_reloading := false
 
-#This is for allowing the Brigand's unique reload mechanic
 @onready var reload_timer: Timer = $ReloadTimer
 
 
 func _ready() -> void:
-	super._ready()
+	can_see_fliers = false
 
-	#connects the reload timer with the firerate timer
 	reload_timer.wait_time = reload_time
 	reload_timer.one_shot = true
-	reload_timer.timeout.connect(_on_reload_finished)
-	firerate.timeout.connect(_on_firerate_timeout)
 
-#if reloading and calls shoot, it returns nothing
+	if not reload_timer.timeout.is_connected(_on_reload_finished):
+		reload_timer.timeout.connect(_on_reload_finished)
+
+
 func _shoot() -> void:
 	if is_reloading:
 		return
+		
 
-	if enemies.is_empty():
+	var targets: Array[Area2D] = get_priority_targets(1)
+
+	if targets.is_empty():
 		return
-
-	var enemy: Area2D = enemies[0]
-
-	if not is_instance_valid(enemy):
-		return
-
-	var angle: float = (
-		enemy.global_position - global_position
-	).angle()
 
 	if projectile_scene == null:
 		print("ERROR: No projectile scene assigned!")
 		return
 
-	var cone = projectile_scene.instantiate()
+	for enemy: Area2D in targets:
+		if not is_instance_valid(enemy):
+			continue
 
-	get_tree().current_scene.get_node("Projectiles").add_child(cone)
+		var angle: float = (
+			enemy.global_position - global_position
+		).angle()
 
-	cone.setup(
-		global_position,
-		angle + 0.1
-	)
+		var cone = projectile_scene.instantiate()
+
+		get_tree().current_scene.get_node("Projectiles").add_child(cone)
+
+		cone.setup(
+			global_position,
+			angle + 0.1
+		)
 
 	shots_fired += 1
 
@@ -61,9 +62,11 @@ func _start_reload() -> void:
 	firerate.stop()
 	reload_timer.start()
 
+
 func _on_reload_finished() -> void:
 	shots_fired = 0
 	is_reloading = false
+	can_fire = true
 
 	if not enemies.is_empty():
-		firerate.start()
+		try_shoot()

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bonip2go5kumy"]
+
+[ext_resource type="PackedScene" uid="uid://ctvf04u83cxqa" path="res://projectiles/single_target_raycast.tscn" id="1_5npko"]
+[ext_resource type="Script" uid="uid://cnuxg5nwxq25a" path="res://units/dhampir/dhampir_knife.gd" id="2_g1f0a"]
+[ext_resource type="PackedScene" uid="uid://bjw1k6xv5e7xw" path="res://units/dhampir/dhampir_knife_visual.tscn" id="3_cxbpf"]
+
+[node name="RayCast2D" unique_id=1781598571 instance=ExtResource("1_5npko")]
+script = ExtResource("2_g1f0a")
+bullet_trail = ExtResource("3_cxbpf")

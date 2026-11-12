@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://vru644e2isux"]
+
+[ext_resource type="PackedScene" uid="uid://dwf8kduvnxeoq" path="res://projectiles/area.tscn" id="1_apaow"]
+[ext_resource type="Script" uid="uid://dtqt4sksv3w5q" path="res://units/templar/templar_area.gd" id="4_udq7k"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d4uhg"]
+radius = 85.0
+
+[node name="Area2D" unique_id=764382719 instance=ExtResource("1_apaow")]
+script = ExtResource("4_udq7k")
+bullet_trail = null
+
+[node name="CollisionShape2D" parent="." index="0" unique_id=1851306212]
+shape = SubResource("CircleShape2D_d4uhg")
+
+[node name="Firerate" parent="." index="1" unique_id=1165572644]
+wait_time = 0.1

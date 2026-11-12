@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TowerData" format=3 uid="uid://bxkupxwxoipru"]
+
+[ext_resource type="Texture2D" uid="uid://bs582nkfdilbc" path="res://units/gorgon/goron.png" id="1_qxrb8"]
+[ext_resource type="PackedScene" uid="uid://bb8w3hyt3l1n4" path="res://units/gorgon/gorgon_area.tscn" id="2_qxrb8"]
+[ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="3_2j8ab"]
+[ext_resource type="PackedScene" uid="uid://bjici1ubhrhww" path="res://units/gorgon/gorgon.tscn" id="4_xsd8m"]
+
+[resource]
+script = ExtResource("3_2j8ab")
+tower_name = "Gorgon"
+tower_scene = ExtResource("4_xsd8m")
+icon = ExtResource("1_qxrb8")
+cost = 90
+projectile_scene = ExtResource("2_qxrb8")
+metadata/_custom_type_script = "uid://due11tvsoee1"

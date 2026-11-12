@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bjw1k6xv5e7xw"]
+
+[ext_resource type="Script" uid="uid://6jculk5k7phw" path="res://units/dhampir/dhampir_knife_visual.gd" id="1_dm0qv"]
+[ext_resource type="Texture2D" uid="uid://dopbfgbew5tbm" path="res://projectiles/visuals/sprites/whitecircl.png" id="2_mieuf"]
+
+[sub_resource type="CurveTexture" id="CurveTexture_lw72l"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gvlvv"]
+particle_flag_disable_z = true
+spread = 10.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.29999998
+scale_max = 0.29999998
+color = Color(0.88725007, 0.91, 0.455, 0.23137255)
+alpha_curve = SubResource("CurveTexture_lw72l")
+
+[node name="Node2D" type="Node2D" unique_id=1298992439]
+script = ExtResource("1_dm0qv")
+
+[node name="Core" type="Line2D" parent="." unique_id=1240233210]
+width = 3.0
+default_color = Color(0.8148, 0.82739997, 0.84, 1)
+antialiased = true
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=2121884914]
+emitting = false
+amount = 10
+texture = ExtResource("2_mieuf")
+lifetime = 0.15000000000000002
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_gvlvv")

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b6kqc5gy6drxo"]
+
+[ext_resource type="PackedScene" uid="uid://cm0emoda801d0" path="res://units/tower.tscn" id="1_lg08q"]
+[ext_resource type="Script" uid="uid://bsj6kiq6suc4d" path="res://units/dhampir/dhampir.gd" id="2_ilnbt"]
+[ext_resource type="PackedScene" uid="uid://bonip2go5kumy" path="res://units/dhampir/dhampir_knife.tscn" id="3_ilnbt"]
+[ext_resource type="Texture2D" uid="uid://bohc6ymvy00cf" path="res://units/dhampir/dhampir.png" id="4_1o3vx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nylt7"]
+radius = 175.0
+
+[node name="Dhampir" unique_id=1588559361 instance=ExtResource("1_lg08q")]
+script = ExtResource("2_ilnbt")
+projectile_scene = ExtResource("3_ilnbt")
+
+[node name="Sprite2D" parent="." index="0" unique_id=261321447]
+texture = ExtResource("4_1o3vx")
+
+[node name="EnemyDetection" parent="." index="1" unique_id=1337659717]
+collision_mask = 6
+
+[node name="CollisionShape2D" parent="EnemyDetection" index="0" unique_id=1555958873]
+shape = SubResource("CircleShape2D_nylt7")
+
+[node name="Firerate" parent="." index="2" unique_id=1170075129]
+wait_time = 0.5

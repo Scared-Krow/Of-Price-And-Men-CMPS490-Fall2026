@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TowerData" format=3 uid="uid://8ujqrx23m0lb"]
+
+[ext_resource type="Texture2D" uid="uid://0yyxceofdtdt" path="res://units/deacon/deacon.png" id="1_d4uhg"]
+[ext_resource type="PackedScene" uid="uid://dwjvn7gyvu0ty" path="res://units/deacon/deacon_area.tscn" id="2_fywqp"]
+[ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="3_tqkmp"]
+[ext_resource type="PackedScene" uid="uid://m33se00nikyi" path="res://units/deacon/deacon.tscn" id="4_mqey8"]
+
+[resource]
+script = ExtResource("3_tqkmp")
+tower_name = "Deacon"
+tower_scene = ExtResource("4_mqey8")
+icon = ExtResource("1_d4uhg")
+cost = 75
+projectile_scene = ExtResource("2_fywqp")
+metadata/_custom_type_script = "uid://due11tvsoee1"

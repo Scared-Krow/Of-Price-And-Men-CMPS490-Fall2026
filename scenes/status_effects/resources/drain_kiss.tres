@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatusEffect" format=3 uid="uid://cik6o7ukspq3b"]
+
+[ext_resource type="Script" uid="uid://3pw2vqo7u8s3" path="res://scenes/status_effects/statuseffect.gd" id="1_ddqx8"]
+
+[resource]
+script = ExtResource("1_ddqx8")
+effect_type = 4
+effect_name = "Drain Kiss"
+damage = 0
+physical_resistance_modifier = -0.25
+metadata/_custom_type_script = "uid://3pw2vqo7u8s3"

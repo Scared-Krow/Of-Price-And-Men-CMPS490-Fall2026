@@ -2,29 +2,29 @@ extends Tower
 
 @export var projectile_scene: PackedScene
 
+func _ready() -> void:
+	can_see_fliers = true
 
 func _shoot() -> void:
-	if enemies.is_empty():
+	var targets: Array[Area2D] = get_priority_targets(1)
+
+	if targets.is_empty():
 		return
-
-	var enemy: Area2D = enemies[0]
-
-	if not is_instance_valid(enemy):
-		return
-
-	var angle: float = (
-		enemy.global_position - global_position
-	).angle()
 
 	if projectile_scene == null:
 		print("ERROR: No projectile scene assigned!")
 		return
 
-	var projectile = projectile_scene.instantiate()
+	for enemy: Area2D in targets:
+		var angle: float = (
+			enemy.global_position - global_position
+		).angle()
 
-	get_tree().current_scene.get_node("Projectiles").add_child(projectile)
+		var projectile = projectile_scene.instantiate()
 
-	projectile.setup(
-		global_position,
-		angle + 0.1
-	)
+		get_tree().current_scene.get_node("Projectiles").add_child(projectile)
+
+		projectile.setup(
+			global_position,
+			angle + 0.1
+		)

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EnemySpawnInfo" format=3 uid="uid://saputnqh2kwo"]
+
+[ext_resource type="Script" uid="uid://kbt1uabfsis2" path="res://enemies/enemy spawner/enemy_spawn_info.gd" id="1_3dw33"]
+[ext_resource type="PackedScene" uid="uid://dydpuccf4bo0j" path="res://enemies/enemy_types/Shambler/shambler.tscn" id="1_87fe0"]
+
+[resource]
+script = ExtResource("1_3dw33")
+enemy_scenes = Array[PackedScene]([ExtResource("1_87fe0")])
+enemy_amounts = Array[int]([3])
+spawn_interval = 5.0
+metadata/_custom_type_script = "uid://kbt1uabfsis2"

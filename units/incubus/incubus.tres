@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TowerData" format=3 uid="uid://3whu2in55p64"]
+
+[ext_resource type="Texture2D" uid="uid://d2eelwi6dkugg" path="res://units/incubus/incubus.png" id="1_djrgh"]
+[ext_resource type="PackedScene" uid="uid://dtl5pxabs0dp3" path="res://units/incubus/incubus_kiss.tscn" id="2_djrgh"]
+[ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="3_yiiio"]
+[ext_resource type="PackedScene" uid="uid://bo2iqfsbt5tw6" path="res://units/incubus/incubus.tscn" id="4_ga4ns"]
+
+[resource]
+script = ExtResource("3_yiiio")
+tower_name = "Incubus"
+tower_scene = ExtResource("4_ga4ns")
+icon = ExtResource("1_djrgh")
+cost = 80
+shop_price = 75
+projectile_scene = ExtResource("2_djrgh")
+metadata/_custom_type_script = "uid://due11tvsoee1"

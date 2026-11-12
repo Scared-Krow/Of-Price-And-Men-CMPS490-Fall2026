@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TowerData" format=3 uid="uid://v1uypiwh1k6m"]
+
+[ext_resource type="Texture2D" uid="uid://bohc6ymvy00cf" path="res://units/dhampir/dhampir.png" id="1_hmqot"]
+[ext_resource type="PackedScene" uid="uid://bonip2go5kumy" path="res://units/dhampir/dhampir_knife.tscn" id="2_hmqot"]
+[ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="3_iqe6w"]
+[ext_resource type="PackedScene" uid="uid://b6kqc5gy6drxo" path="res://units/dhampir/dhampir.tscn" id="4_orbui"]
+
+[resource]
+script = ExtResource("3_iqe6w")
+tower_name = "Dhampir"
+tower_scene = ExtResource("4_orbui")
+icon = ExtResource("1_hmqot")
+cost = 100
+shop_price = 75
+projectile_scene = ExtResource("2_hmqot")
+metadata/_custom_type_script = "uid://due11tvsoee1"

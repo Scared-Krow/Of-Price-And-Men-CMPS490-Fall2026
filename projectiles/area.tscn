@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://dwf8kduvnxeoq"]
 
-[ext_resource type="Script" uid="uid://sty5722aj1wn" path="res://projectiles/cone_target.gd" id="1_3c86n"]
+[ext_resource type="Script" uid="uid://d3ymn8m7nh4nn" path="res://projectiles/area.gd" id="1_byv7b"]
 
 [node name="Area2D" type="Area2D" unique_id=764382719]
 collision_mask = 2
-script = ExtResource("1_3c86n")
+script = ExtResource("1_byv7b")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1851306212]
 

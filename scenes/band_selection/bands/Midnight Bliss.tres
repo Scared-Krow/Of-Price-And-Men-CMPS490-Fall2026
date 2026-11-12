@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TowerGroupData" format=3 uid="uid://dd8elvrgk5ki8"]
+
+[ext_resource type="Script" uid="uid://cobhq3g31xc54" path="res://scenes/band_selection/band_data.gd" id="1_ou1uk"]
+[ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="2_ueqh8"]
+[ext_resource type="Resource" uid="uid://v1uypiwh1k6m" path="res://units/dhampir/dhampir.tres" id="3_bruwy"]
+[ext_resource type="Resource" uid="uid://y24m3tus1o7v" path="res://units/lycanthrope/lycanthrope.tres" id="3_ueqh8"]
+[ext_resource type="Resource" uid="uid://3whu2in55p64" path="res://units/incubus/incubus.tres" id="4_ftaof"]
+[ext_resource type="Resource" uid="uid://bxkupxwxoipru" path="res://units/gorgon/gorgon.tres" id="4_i63uf"]
+
+[resource]
+script = ExtResource("1_ou1uk")
+group_name = "Midnight Bliss"
+towers = Array[ExtResource("2_ueqh8")]([ExtResource("3_bruwy"), ExtResource("3_ueqh8"), ExtResource("4_ftaof"), ExtResource("4_i63uf")])
+max_towers = 6
+starting_gold = 400
+metadata/_custom_type_script = "uid://cobhq3g31xc54"

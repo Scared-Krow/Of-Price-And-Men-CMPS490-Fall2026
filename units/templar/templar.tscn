@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bwiq25bi2m2yn"]
+
+[ext_resource type="PackedScene" uid="uid://cm0emoda801d0" path="res://units/tower.tscn" id="1_16mbk"]
+[ext_resource type="Script" uid="uid://blar5nuwsjhb6" path="res://units/templar/templar.gd" id="2_lg1q8"]
+[ext_resource type="PackedScene" uid="uid://vru644e2isux" path="res://units/templar/templar_area.tscn" id="3_lg1q8"]
+[ext_resource type="Texture2D" uid="uid://c8n1vbrbornyc" path="res://units/templar/templar.png" id="4_1q5xb"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6tfn6"]
+radius = 85.0
+
+[node name="Templar" unique_id=1588559361 instance=ExtResource("1_16mbk")]
+script = ExtResource("2_lg1q8")
+projectile_scene = ExtResource("3_lg1q8")
+
+[node name="Sprite2D" parent="." index="0" unique_id=261321447]
+texture = ExtResource("4_1q5xb")
+
+[node name="CollisionShape2D" parent="EnemyDetection" parent_id_path=PackedInt32Array(1337659717) index="0" unique_id=1555958873]
+shape = SubResource("CircleShape2D_6tfn6")
+
+[node name="Firerate" parent="." index="2" unique_id=1170075129]
+wait_time = 0.5
+
+[connection signal="timeout" from="Firerate" to="." method="_on_templar_firerate_timeout"]

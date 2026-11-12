@@ -16,8 +16,6 @@ func _ready() -> void:
 	inventory = TowerInventory.new()
 	item_inventory = ItemInventory.new()
 
-	start_new_run()
-
 
 func start_new_run(new_seed: int = -1) -> void:
 	if new_seed == -1:
@@ -32,6 +30,8 @@ func start_new_run(new_seed: int = -1) -> void:
 
 	print("RUN SEED: ", run_seed)
 
+func set_seed(seed) -> void:
+	run_seed = seed
 
 # Initialize a stream using the run seed and a stream identifier
 func _initialize_rng(seed_value: int, stream_id: int) -> int:

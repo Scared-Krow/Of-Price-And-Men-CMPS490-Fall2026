@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Wave" format=3 uid="uid://rb1pwcqjdyxc"]
+
+[ext_resource type="Script" uid="uid://kbt1uabfsis2" path="res://enemies/enemy spawner/enemy_spawn_info.gd" id="1_kw4m3"]
+[ext_resource type="Resource" uid="uid://duvl6o0vi4aiw" path="res://levels/enemy groups/2jets.tres" id="2_1pvat"]
+[ext_resource type="Script" uid="uid://blkf8hebnoxs" path="res://enemies/enemy spawner/wave.gd" id="2_gqud8"]
+
+[resource]
+script = ExtResource("2_gqud8")
+groups = Array[ExtResource("1_kw4m3")]([ExtResource("2_1pvat"), ExtResource("2_1pvat")])
+metadata/_custom_type_script = "uid://blkf8hebnoxs"

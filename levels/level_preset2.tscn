@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://fgj1nepy614"]
+
+[ext_resource type="Script" uid="uid://bc5vq0qalslp3" path="res://enemies/enemy spawner/wave_spawner.gd" id="1_amn3k"]
+[ext_resource type="Resource" uid="uid://b0q1kmxkq2yku" path="res://levels/level_resources/test2.tres" id="2_amn3k"]
+[ext_resource type="PackedScene" uid="uid://5qdb7ofn4oif" path="res://levels/TowerPlacement.tscn" id="3_vjl78"]
+[ext_resource type="PackedScene" uid="uid://cmkcbsmyonlyv" path="res://UI/inventory.tscn" id="4_hvvth"]
+[ext_resource type="PackedScene" uid="uid://d1vm754t68mh0" path="res://UI/goldcounter.tscn" id="5_wfajl"]
+
+[sub_resource type="Curve2D" id="Curve2D_amn3k"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1975, 69, 355.3428, 158.21832, -355.3428, -158.21832, 1602, 904, 381.28024, -142.65587, -381.28024, 142.65587, 1094, 165, 350.15533, -2.593743, -350.15533, 2.593743, 650, 873, 339.78033, 12.968716, -339.78033, -12.968716, 111, 144, 0, 0, 0, 0, -93, 136, 25.678057, -14.265587, -25.678057, 14.265587, -124, 153)
+}
+point_count = 7
+
+[node name="Node2D" type="Node2D" unique_id=584188943]
+
+[node name="WaveSpawner" type="Node2D" parent="." unique_id=1996066738 node_paths=PackedStringArray("path")]
+script = ExtResource("1_amn3k")
+level_data = ExtResource("2_amn3k")
+path = NodePath("../Path2D")
+
+[node name="Path2D" type="Path2D" parent="." unique_id=1880818862]
+curve = SubResource("Curve2D_amn3k")
+
+[node name="Towers" type="Node2D" parent="." unique_id=2120860058]
+
+[node name="Projectiles" type="Node2D" parent="." unique_id=527719263]
+
+[node name="TowerPlacement" parent="." unique_id=1720227169 node_paths=PackedStringArray("tower_parent") instance=ExtResource("3_vjl78")]
+offset_right = 1920.0
+offset_bottom = 103.0
+tower_parent = NodePath("../Towers")
+
+[node name="TowerPlacement5" parent="TowerPlacement" unique_id=1820106688 node_paths=PackedStringArray("tower_parent") instance=ExtResource("3_vjl78")]
+layout_mode = 0
+offset_left = 942.0
+offset_top = 349.0
+offset_right = 1327.0
+offset_bottom = 913.0
+tower_parent = NodePath("../../Towers")
+
+[node name="TowerPlacement" parent="TowerPlacement" unique_id=851561368 node_paths=PackedStringArray("tower_parent") instance=ExtResource("3_vjl78")]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 949.0
+offset_right = 1922.0
+tower_parent = NodePath("../../Towers")
+
+[node name="TowerPlacement2" parent="TowerPlacement" unique_id=1970489626 node_paths=PackedStringArray("tower_parent") instance=ExtResource("3_vjl78")]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 636.0
+offset_right = 384.0
+offset_bottom = 954.0
+tower_parent = NodePath("../../Towers")
+
+[node name="TowerPlacement3" parent="TowerPlacement" unique_id=622585346 node_paths=PackedStringArray("tower_parent") instance=ExtResource("3_vjl78")]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 241.0
+offset_right = 229.0
+offset_bottom = 588.0
+tower_parent = NodePath("../../Towers")
+
+[node name="TowerPlacement4" parent="TowerPlacement" unique_id=24932398 node_paths=PackedStringArray("tower_parent") instance=ExtResource("3_vjl78")]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 86.0
+offset_right = 825.0
+offset_bottom = 601.0
+tower_parent = NodePath("../../Towers")
+
+[node name="TowerPlacement6" parent="TowerPlacement" unique_id=256518899 node_paths=PackedStringArray("tower_parent") instance=ExtResource("3_vjl78")]
+layout_mode = 0
+offset_left = 951.0
+offset_top = 571.0
+offset_right = 1336.0
+offset_bottom = 1013.0
+tower_parent = NodePath("../../Towers")
+
+[node name="TowerPlacement7" parent="TowerPlacement" unique_id=409498121 node_paths=PackedStringArray("tower_parent") instance=ExtResource("3_vjl78")]
+layout_mode = 0
+offset_left = 957.0
+offset_top = 384.0
+offset_right = 1316.0
+offset_bottom = 572.0
+tower_parent = NodePath("../../Towers")
+
+[node name="TowerPlacement8" parent="TowerPlacement" unique_id=1574372662 node_paths=PackedStringArray("tower_parent") instance=ExtResource("3_vjl78")]
+layout_mode = 0
+offset_left = 1460.0
+offset_top = 54.0
+offset_right = 1850.0
+offset_bottom = 649.0
+tower_parent = NodePath("../../Towers")
+
+[node name="TowerPlacement9" parent="TowerPlacement" unique_id=2099312762 node_paths=PackedStringArray("tower_parent") instance=ExtResource("3_vjl78")]
+layout_mode = 0
+offset_left = 1559.0
+offset_top = 570.0
+offset_right = 1767.0
+offset_bottom = 797.0
+tower_parent = NodePath("../../Towers")
+
+[node name="UI" type="Node2D" parent="." unique_id=255529580]
+
+[node name="Inventory" parent="UI" unique_id=695498962 instance=ExtResource("4_hvvth")]
+offset_left = 1396.0
+offset_top = 1.0
+offset_right = 1914.0
+offset_bottom = 69.0
+
+[node name="GoldCounter" parent="UI" unique_id=553016423 instance=ExtResource("5_wfajl")]

@@ -1,6 +1,6 @@
 extends ConeTarget
 
-@export var damage: int = 13
+@export var damage: int = 12
 var resistance_penetration: float = 0.25
 
 var damage_type := Data.DamageType.PHYSICAL
@@ -14,7 +14,8 @@ func _ready() -> void:
 
 
 func _on_area_entered(area: Area2D) -> void:
-	
+	if area.get("flying") == true:
+		return
 	if not area.has_method("take_damage"):
 		return
 

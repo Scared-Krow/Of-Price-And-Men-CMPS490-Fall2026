@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TowerData" format=3 uid="uid://y24m3tus1o7v"]
+
+[ext_resource type="Texture2D" uid="uid://dylx6lgbvv26f" path="res://units/lycanthrope/lycanthrope.png" id="1_rqd0c"]
+[ext_resource type="PackedScene" uid="uid://v8ksk3gvpdpl" path="res://units/lycanthrope/lycanthrope_cone.tscn" id="2_rqd0c"]
+[ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="3_6kq32"]
+[ext_resource type="PackedScene" uid="uid://kx4ypa47hkp7" path="res://units/lycanthrope/lycanthrope.tscn" id="4_fnhmx"]
+
+[resource]
+script = ExtResource("3_6kq32")
+tower_name = "Lycanthrope"
+tower_scene = ExtResource("4_fnhmx")
+icon = ExtResource("1_rqd0c")
+cost = 80
+projectile_scene = ExtResource("2_rqd0c")
+metadata/_custom_type_script = "uid://due11tvsoee1"

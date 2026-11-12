@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TowerData" format=3 uid="uid://be53p7x05uwo"]
+
+[ext_resource type="Texture2D" uid="uid://c8n1vbrbornyc" path="res://units/templar/templar.png" id="1_u6hnn"]
+[ext_resource type="PackedScene" uid="uid://vru644e2isux" path="res://units/templar/templar_area.tscn" id="2_u6hnn"]
+[ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="3_pdhwe"]
+[ext_resource type="PackedScene" uid="uid://bwiq25bi2m2yn" path="res://units/templar/templar.tscn" id="4_i6wbo"]
+
+[resource]
+script = ExtResource("3_pdhwe")
+tower_name = "Templar"
+tower_scene = ExtResource("4_i6wbo")
+icon = ExtResource("1_u6hnn")
+cost = 125
+projectile_scene = ExtResource("2_u6hnn")
+metadata/_custom_type_script = "uid://due11tvsoee1"

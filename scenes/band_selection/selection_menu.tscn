@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cvivlob4xr82w"]
 
 [ext_resource type="Script" uid="uid://cg6scpdc246ve" path="res://scenes/band_selection/selection_menu.gd" id="1_34i3s"]
+[ext_resource type="Script" uid="uid://nkau7ofqus4d" path="res://UI/seed_input.gd" id="2_sxq2k"]
 
 [node name="SelectionMenu" type="Control" unique_id=1237167299]
 layout_mode = 3
@@ -10,11 +11,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_34i3s")
-
-[node name="GroupContainer" type="CenterContainer" parent="." unique_id=2027264802]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
 
 [node name="Confirmation" type="Button" parent="." unique_id=932724201]
 custom_minimum_size = Vector2(200, 100)
@@ -30,5 +26,39 @@ offset_right = 35.5
 grow_horizontal = 2
 grow_vertical = 0
 text = "Confirm"
+
+[node name="SeedInput" type="LineEdit" parent="." unique_id=1468054779]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -255.0
+offset_top = 19.0
+offset_right = -19.0
+offset_bottom = 50.0
+grow_horizontal = 0
+focus_mode = 1
+placeholder_text = "Enter a Seed"
+max_length = 9
+context_menu_enabled = false
+emoji_menu_enabled = false
+shortcut_keys_enabled = false
+drag_and_drop_selection_enabled = false
+caret_blink = true
+script = ExtResource("2_sxq2k")
+
+[node name="GroupContainer" type="HBoxContainer" parent="." unique_id=2057576191]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 350
 
 [connection signal="pressed" from="Confirmation" to="." method="_on_confirmation_pressed"]

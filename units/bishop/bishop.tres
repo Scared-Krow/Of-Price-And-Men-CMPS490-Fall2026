@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TowerData" format=3 uid="uid://c7o7qdsfiswmg"]
+
+[ext_resource type="Texture2D" uid="uid://bbon7eryuxaje" path="res://units/bishop/bishop.png" id="1_ax4hy"]
+[ext_resource type="PackedScene" uid="uid://covp5dgedm0cy" path="res://units/bishop/bishop_blast.tscn" id="2_ax4hy"]
+[ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="3_q5b0f"]
+[ext_resource type="PackedScene" uid="uid://djt20sqxcr4ss" path="res://units/bishop/bishop.tscn" id="4_ax4hy"]
+
+[resource]
+script = ExtResource("3_q5b0f")
+tower_name = "Bishop"
+tower_scene = ExtResource("4_ax4hy")
+icon = ExtResource("1_ax4hy")
+cost = 80
+shop_price = 75
+projectile_scene = ExtResource("2_ax4hy")
+metadata/_custom_type_script = "uid://due11tvsoee1"
