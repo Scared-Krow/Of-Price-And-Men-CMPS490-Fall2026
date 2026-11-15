@@ -12,8 +12,8 @@ script = ExtResource("1_7c7qg")
 slot_scene = ExtResource("2_egg3t")
 
 [node name="GridContainer" type="GridContainer" parent="." unique_id=1732693530]
-custom_minimum_size = Vector2(200, 400)
+custom_minimum_size = Vector2(100, 200)
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-columns = 4
+offset_right = 100.0
+offset_bottom = 200.0
+columns = 2

@@ -1,7 +1,5 @@
 extends ConeTarget
 
-@export var damage: int = 12
-
 var damage_type := Data.DamageType.PHYSICAL
 
 @export var bullet_trail: PackedScene

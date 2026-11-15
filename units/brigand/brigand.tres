@@ -9,7 +9,11 @@
 script = ExtResource("3_w7b8t")
 tower_name = "Brigand"
 tower_scene = ExtResource("4_mcws6")
-icon = ExtResource("1_7aop6")
-cost = 150
 projectile_scene = ExtResource("2_mcws6")
+icon = ExtResource("1_7aop6")
+cost = 135
+shop_price = 160
+attack_range = 140.0
+damage = 13.0
+fire_rate = 0.4
 metadata/_custom_type_script = "uid://due11tvsoee1"

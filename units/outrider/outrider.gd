@@ -21,10 +21,10 @@ func _shoot() -> void:
 		).angle()
 
 		var projectile = projectile_scene.instantiate()
-
 		get_tree().current_scene.get_node("Projectiles").add_child(projectile)
 
 		projectile.setup(
 			global_position,
-			angle + 0.1
+			angle + 0.1,
+			damage
 		)

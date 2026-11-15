@@ -12,9 +12,11 @@ const BUTTON_SCENE = preload("res://scenes/town/select_button.tscn")
 @onready var option_container: VBoxContainer = $OptionContainer
 
 @onready var title_label: Label = $Label
+@onready var days_label: Label = $Days
 
 
 func _ready() -> void:
+	RunManager.current_day += 1
 	generate_options()
 
 
@@ -27,9 +29,10 @@ func generate_options() -> void:
 		max_options
 	)
 
-	title_label.text = "Choose Your Encounter"
+	title_label.text = str(GoldManager.gold)
+	days_label.text = "Day "+str(RunManager.current_day)
 
-	# First choice is always a combat.
+	#first choice is always a combat
 	var combat_scene := _pick_random_combat()
 
 	if combat_scene == null:

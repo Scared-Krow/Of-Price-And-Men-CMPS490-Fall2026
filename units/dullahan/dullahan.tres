@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TowerData" format=3 uid="uid://cu1mcw7o42j3q"]
+
+[ext_resource type="Texture2D" uid="uid://cwg6nruxom32o" path="res://units/dullahan/dullahan.png" id="1_qehff"]
+[ext_resource type="PackedScene" uid="uid://ca4geuvove6j7" path="res://units/dullahan/dullahan_cone.tscn" id="2_qehff"]
+[ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="3_4yavs"]
+[ext_resource type="PackedScene" uid="uid://dv8lcmhr7btme" path="res://units/dullahan/dullahan.tscn" id="4_ug0x0"]
+
+[resource]
+script = ExtResource("3_4yavs")
+tower_name = "Dullahan"
+tower_scene = ExtResource("4_ug0x0")
+projectile_scene = ExtResource("2_qehff")
+icon = ExtResource("1_qehff")
+cost = 85
+shop_price = 110
+attack_range = 120.0
+fire_rate = 0.1
+metadata/_custom_type_script = "uid://due11tvsoee1"

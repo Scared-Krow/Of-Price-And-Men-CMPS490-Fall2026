@@ -9,8 +9,11 @@
 script = ExtResource("3_q5b0f")
 tower_name = "Bishop"
 tower_scene = ExtResource("4_ax4hy")
+projectile_scene = ExtResource("2_ax4hy")
 icon = ExtResource("1_ax4hy")
 cost = 80
-shop_price = 75
-projectile_scene = ExtResource("2_ax4hy")
+shop_price = 105
+attack_range = 180.0
+damage = 10.0
+fire_rate = 0.75
 metadata/_custom_type_script = "uid://due11tvsoee1"

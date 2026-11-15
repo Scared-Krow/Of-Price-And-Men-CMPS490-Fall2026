@@ -9,7 +9,10 @@
 script = ExtResource("3_2j8ab")
 tower_name = "Gorgon"
 tower_scene = ExtResource("4_xsd8m")
-icon = ExtResource("1_qxrb8")
-cost = 90
 projectile_scene = ExtResource("2_qxrb8")
+icon = ExtResource("1_qxrb8")
+cost = 80
+shop_price = 105
+attack_range = 125.0
+fire_rate = 1.75
 metadata/_custom_type_script = "uid://due11tvsoee1"

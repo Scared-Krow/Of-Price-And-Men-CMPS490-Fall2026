@@ -43,10 +43,12 @@ func _on_confirmation_pressed() -> void:
 	else:
 		RunManager.start_new_run()
 		
+	#sets inventory max and then adds the towers
+	RunManager.inventory.max_towers = selected_group.max_towers
 	RunManager.inventory.add_towers(selected_group.towers)
 
 	print("Confirmed: ", selected_group.group_name)
 	print("Inventory now contains: ", RunManager.inventory.towers.size(), " towers")
 	GoldManager.add_gold(selected_group.starting_gold)
-	get_tree().change_scene_to_file("res://levels/test_scene.tscn")
+	get_tree().change_scene_to_file("res://scenes/town/town_select.tscn")
 	

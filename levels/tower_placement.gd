@@ -27,6 +27,7 @@ func _drop_data(_position: Vector2, data: Variant) -> void:
 	var tower = tower_data.tower_scene.instantiate()
 
 	tower_parent.add_child(tower)
+	tower.initialize(tower_data)
 
 	tower.global_position = get_global_mouse_position()
 

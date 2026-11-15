@@ -1,6 +1,5 @@
 extends AreaTarget
 
-var damage = 10
 var damage_type := Data.DamageType.PHYSICAL
 
 @export var bullet_trail: PackedScene
@@ -16,8 +15,10 @@ func _ready() -> void:
 func _on_area_entered(area: Area2D) -> void:
 	if area in affected_enemies:
 		return
+
 	if area.get("flying") == true:
 		return
+
 	if not area.has_method("take_damage"):
 		return
 

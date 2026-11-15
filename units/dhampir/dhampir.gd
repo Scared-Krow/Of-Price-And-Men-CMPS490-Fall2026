@@ -26,5 +26,6 @@ func _shoot() -> void:
 
 		projectile.setup(
 			global_position,
-			angle + 0.1
+			angle + 0.1,
+			damage
 		)

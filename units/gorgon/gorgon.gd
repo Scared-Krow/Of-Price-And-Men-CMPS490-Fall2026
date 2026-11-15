@@ -16,7 +16,11 @@ func _shoot() -> void:
 
 	get_tree().current_scene.get_node("Projectiles").add_child(projectile)
 
-	projectile.setup(global_position)
+	projectile.setup(
+		global_position,
+		damage,
+		attack_range
+		)
 
 
 func _on_gorgon_firerate_timeout() -> void:

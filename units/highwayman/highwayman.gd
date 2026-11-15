@@ -4,6 +4,8 @@ extends Tower
 
 func _ready() -> void:
 	can_see_fliers = true
+	print("TOWER: ", name)
+	print("FIRERATE CONNECTIONS: ", firerate.timeout.get_connections())
 
 func _shoot() -> void:
 	if enemies.is_empty():
@@ -29,5 +31,6 @@ func _shoot() -> void:
 
 		projectile.setup(
 			global_position,
-			angle + 0.1
+			angle + 0.1,
+			damage
 		)

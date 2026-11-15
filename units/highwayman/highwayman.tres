@@ -9,7 +9,11 @@
 script = ExtResource("3_hlm2c")
 tower_name = "Highwayman"
 tower_scene = ExtResource("4_76vrl")
+projectile_scene = ExtResource("2_p5xx1")
 icon = ExtResource("1_p5xx1")
 cost = 90
-projectile_scene = ExtResource("2_p5xx1")
+shop_price = 115
+attack_range = 150.0
+damage = 3.0
+fire_rate = 0.5
 metadata/_custom_type_script = "uid://due11tvsoee1"

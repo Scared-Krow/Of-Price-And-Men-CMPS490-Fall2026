@@ -1,15 +1,15 @@
 extends SingleTarget
 
-var damage = 7
 var damage_type := Data.DamageType.PHYSICAL
 
 @export var bullet_trail: PackedScene
 
-func _physics_process(_delta: float) -> void:
 
+func _physics_process(_delta: float) -> void:
 	if is_colliding():
 
 		var collider = get_collider()
+
 		if collider.has_method("take_damage"):
 			collider.take_damage(damage, damage_type)
 

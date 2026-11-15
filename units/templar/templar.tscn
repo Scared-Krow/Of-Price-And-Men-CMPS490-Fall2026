@@ -11,6 +11,8 @@ radius = 85.0
 [node name="Templar" unique_id=1588559361 instance=ExtResource("1_16mbk")]
 script = ExtResource("2_lg1q8")
 projectile_scene = ExtResource("3_lg1q8")
+attack_range = 85.0
+fire_rate = 0.5
 
 [node name="Sprite2D" parent="." index="0" unique_id=261321447]
 texture = ExtResource("4_1q5xb")

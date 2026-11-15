@@ -4,12 +4,76 @@ extends Node2D
 var enemies: Array[Area2D] = []
 var can_fire: bool = true
 
+#
+@export var tower_data: TowerData
+
 @onready var detection_area: Area2D = $EnemyDetection
+@onready var detection_collision: CollisionShape2D = $EnemyDetection/CollisionShape2D
 @onready var firerate: Timer = $Firerate
+@onready var click_area: Area2D = $ClickArea
+@onready var range_indicator: Polygon2D = $RangeIndicator
 
 @export var can_see_fliers: bool = false
 
+@onready var stats_panel = get_tree().get_first_node_in_group("tower_stats")
+@export_group("Tower Stats")
+@export var attack_range: float 
+@export var damage: float
+@export var fire_rate: float
 
+@export_group("Range Display")
+@export var range_color: Color = Color(0.2, 0.7, 1.0, 0.2)
+
+var selected: bool = false
+
+func initialize(data: TowerData) -> void:
+	tower_data = data
+	update_tower_stats()
+	
+#this is a failsafe. tried to do it through signals & couldn't figure out why it was erroring out
+func _ready() -> void:
+	if tower_data != null:
+		apply_tower_data()
+	
+	if not firerate.timeout.is_connected(_on_firerate_timeout):
+		firerate.timeout.connect(_on_firerate_timeout)
+
+	if not click_area.input_event.is_connected(_on_click_area_input_event):
+		click_area.input_event.connect(_on_click_area_input_event)
+
+	add_to_group("towers")
+	update_range_indicator()
+	update_tower_stats()
+	hide_area()
+
+func apply_tower_data() -> void:
+	if tower_data == null:
+		return
+
+	attack_range = tower_data.attack_range
+	damage = tower_data.damage
+	fire_rate = tower_data.fire_rate
+
+func update_tower_stats() -> void:
+	if tower_data == null:
+		push_error("Tower has no TowerData assigned!")
+		return
+
+	# Load stats from TowerData
+	attack_range = tower_data.attack_range
+	damage = tower_data.damage
+	fire_rate = tower_data.fire_rate
+
+	# Update detection radius
+	if detection_collision.shape is CircleShape2D:
+		detection_collision.shape.radius = attack_range
+
+	# Update firing interval
+	firerate.wait_time = fire_rate
+
+	update_range_indicator()
+	
+	
 func get_enemy_progress(enemy: Area2D) -> float:
 	var current: Node = enemy
 
@@ -86,3 +150,84 @@ func _on_firerate_timeout() -> void:
 
 	if not enemies.is_empty():
 		try_shoot()
+
+#all towers do a check to see if they're being clicked
+#not the most efficient but hey it works
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+
+			var query = PhysicsPointQueryParameters2D.new()
+			query.position = get_global_mouse_position()
+			query.collide_with_areas = true
+			query.collide_with_bodies = false
+
+			var results = get_world_2d().direct_space_state.intersect_point(query)
+
+			for result in results:
+				if result.collider == click_area:
+					select()
+					return
+
+			if selected:
+				deselect()
+
+func _on_click_area_input_event(
+	_viewport: Node,
+	event: InputEvent,
+	_shape_idx: int
+) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			select()
+
+func select() -> void:
+	if selected:
+		return
+
+	for tower in get_tree().get_nodes_in_group("towers"):
+		if tower != self and tower.selected:
+			tower.deselect()
+
+	selected = true
+	show_area()
+
+	if is_instance_valid(stats_panel):
+		stats_panel.display_tower(self)
+
+
+func deselect() -> void:
+	if not selected:
+		return
+
+	selected = false
+	hide_area()
+
+	if is_instance_valid(stats_panel):
+		stats_panel.hide()
+
+func update_range_indicator() -> void:
+	var points := PackedVector2Array()
+	var segments := 100
+
+	for i in range(segments):
+		var angle := TAU * float(i) / segments
+
+		var point := Vector2(
+			cos(angle),
+			sin(angle)
+		) * attack_range
+
+		points.append(point)
+
+	range_indicator.polygon = points
+	range_indicator.color = range_color
+
+
+func show_area() -> void:
+	update_range_indicator()
+	range_indicator.show()
+
+
+func hide_area() -> void:
+	range_indicator.hide()

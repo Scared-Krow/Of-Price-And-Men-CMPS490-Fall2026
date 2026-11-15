@@ -9,8 +9,11 @@
 script = ExtResource("3_yiiio")
 tower_name = "Incubus"
 tower_scene = ExtResource("4_ga4ns")
-icon = ExtResource("1_djrgh")
-cost = 80
-shop_price = 75
 projectile_scene = ExtResource("2_djrgh")
+icon = ExtResource("1_djrgh")
+cost = 65
+shop_price = 90
+attack_range = 175.0
+damage = 5.0
+fire_rate = 0.6
 metadata/_custom_type_script = "uid://due11tvsoee1"

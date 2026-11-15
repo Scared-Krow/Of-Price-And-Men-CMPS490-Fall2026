@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://drl5e2sdjptga"]
 
+[ext_resource type="Script" uid="uid://dss3wqvwlvlde" path="res://levels/level.gd" id="1_ah1fx"]
 [ext_resource type="Script" uid="uid://bc5vq0qalslp3" path="res://enemies/enemy spawner/wave_spawner.gd" id="1_f3iph"]
 [ext_resource type="Resource" uid="uid://b68iy3qnrjbdw" path="res://levels/level_resources/Level.tres" id="2_vrunm"]
 [ext_resource type="PackedScene" uid="uid://cmkcbsmyonlyv" path="res://UI/inventory.tscn" id="3_kljt5"]
 [ext_resource type="PackedScene" uid="uid://d1vm754t68mh0" path="res://UI/goldcounter.tscn" id="6_06sp8"]
+[ext_resource type="Script" uid="uid://cw6g54piyvhk0" path="res://units/towerstats.gd" id="6_a47p7"]
 [ext_resource type="PackedScene" uid="uid://5qdb7ofn4oif" path="res://levels/TowerPlacement.tscn" id="6_joecx"]
 
 [sub_resource type="Curve2D" id="Curve2D_a5oyu"]
@@ -13,6 +15,7 @@ _data = {
 point_count = 13
 
 [node name="Node2D" type="Node2D" unique_id=584188943]
+script = ExtResource("1_ah1fx")
 
 [node name="WaveSpawner" type="Node2D" parent="." unique_id=1996066738 node_paths=PackedStringArray("path")]
 script = ExtResource("1_f3iph")
@@ -82,10 +85,35 @@ tower_parent = NodePath("../../Towers")
 
 [node name="UI" type="Node2D" parent="." unique_id=255529580]
 
+[node name="CanvasLayer" type="CanvasLayer" parent="UI" unique_id=916614225]
+
+[node name="TowerStats" type="Panel" parent="UI/CanvasLayer" unique_id=990104039]
+offset_left = 960.0
+offset_top = 1000.0
+offset_right = 1000.0
+offset_bottom = 1040.0
+script = ExtResource("6_a47p7")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/CanvasLayer/TowerStats" unique_id=1415203056]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Name" type="Label" parent="UI/CanvasLayer/TowerStats/HBoxContainer" unique_id=997845239]
+layout_mode = 2
+
+[node name="Range" type="Label" parent="UI/CanvasLayer/TowerStats/HBoxContainer" unique_id=996739201]
+layout_mode = 2
+
+[node name="Damage" type="Label" parent="UI/CanvasLayer/TowerStats/HBoxContainer" unique_id=155965709]
+layout_mode = 2
+
+[node name="Firerate" type="Label" parent="UI/CanvasLayer/TowerStats/HBoxContainer" unique_id=2089718655]
+layout_mode = 2
+
 [node name="Inventory" parent="UI" unique_id=695498962 instance=ExtResource("3_kljt5")]
-offset_left = 1396.0
-offset_top = 1.0
-offset_right = 1914.0
-offset_bottom = 69.0
+offset_left = 1765.0
+offset_right = 1919.0
+offset_bottom = 50.0
 
 [node name="GoldCounter" parent="UI" unique_id=553016423 instance=ExtResource("6_06sp8")]

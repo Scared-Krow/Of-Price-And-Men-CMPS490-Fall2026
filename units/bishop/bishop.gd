@@ -2,13 +2,12 @@ extends Tower
 
 @export var projectile_scene: PackedScene
 
+
 func _ready() -> void:
 	can_see_fliers = true
 
-func _shoot() -> void:
-	if enemies.is_empty():
-		return
 
+func _shoot() -> void:
 	var targets: Array[Area2D] = get_priority_targets(1)
 
 	if targets.is_empty():
@@ -29,5 +28,6 @@ func _shoot() -> void:
 
 		projectile.setup(
 			global_position,
-			angle + 0.1
+			angle + 0.1,
+			damage
 		)

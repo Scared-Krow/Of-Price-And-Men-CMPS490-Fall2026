@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bs582nkfdilbc" path="res://units/gorgon/goron.png" id="4_w5hnb"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6tfn6"]
-radius = 120.0
+radius = 125.0
 
 [node name="Deacon" unique_id=1588559361 instance=ExtResource("1_fsqsu")]
 script = ExtResource("2_8huyx")

@@ -1,6 +1,5 @@
 extends ConeTarget
 
-@export var damage: int = 12
 var resistance_penetration: float = 0.25
 
 var damage_type := Data.DamageType.PHYSICAL
@@ -22,7 +21,7 @@ func _on_area_entered(area: Area2D) -> void:
 	area.take_damage(
 		damage,
 		damage_type,
-		resistance_penetration
+		resistance_penetration,
 	)
 
 	if bullet_trail != null:

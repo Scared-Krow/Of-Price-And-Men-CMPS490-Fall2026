@@ -10,7 +10,11 @@ var enemy_rng_state: int
 var loot_rng_state: int
 var encounter_rng_state: int
 
-const RNG_MODULUS: int = 2147483647
+var current_day: int
+var total_days: int
+var current_act: int
+
+const RNG_MODULUS: int = 21474836
 
 func _ready() -> void:
 	inventory = TowerInventory.new()
@@ -23,6 +27,10 @@ func start_new_run(new_seed: int = -1) -> void:
 	else:
 		run_seed = new_seed
 
+	current_day = 0
+	total_days = 40
+	current_act = 1
+	
 	shop_rng_state = _initialize_rng(run_seed, 1)
 	enemy_rng_state = _initialize_rng(run_seed, 2)
 	loot_rng_state = _initialize_rng(run_seed, 3)
@@ -33,7 +41,6 @@ func start_new_run(new_seed: int = -1) -> void:
 func set_seed(seed) -> void:
 	run_seed = seed
 
-# Initialize a stream using the run seed and a stream identifier
 func _initialize_rng(seed_value: int, stream_id: int) -> int:
 	var state: int = absi(seed_value % RNG_MODULUS)
 	state = (state + stream_id * 104729) % RNG_MODULUS
@@ -44,12 +51,10 @@ func _initialize_rng(seed_value: int, stream_id: int) -> int:
 	return state
 
 
-# Advance an RNG stream using an LCG
 func _next_random_int(state: int) -> int:
 	return int((48271 * state) % RNG_MODULUS)
 
 
-# Generate a float between 0.0 and 1.0
 func _next_random_float(stream: String) -> float:
 	match stream:
 		"shop":
@@ -71,7 +76,6 @@ func _next_random_float(stream: String) -> float:
 	return 0.0
 
 
-# Generate an integer within an inclusive range
 func _next_random_range(
 	stream: String,
 	min_value: int,
@@ -85,7 +89,6 @@ func _next_random_range(
 	return min_value + int(value * count)
 
 
-# Shop RNG functions
 func shop_random_float() -> float:
 	return _next_random_float("shop")
 
@@ -94,7 +97,6 @@ func shop_random_range(min_value: int, max_value: int) -> int:
 	return _next_random_range("shop", min_value, max_value)
 
 
-# Enemy RNG functions
 func enemy_random_float() -> float:
 	return _next_random_float("enemy")
 
@@ -103,10 +105,11 @@ func enemy_random_range(min_value: int, max_value: int) -> int:
 	return _next_random_range("enemy", min_value, max_value)
 
 
-# Loot RNG functions
 func loot_random_float() -> float:
 	return _next_random_float("loot")
 
+func shop_price_multiplier() -> float:
+	return 0.8 + shop_random_float() * 0.4
 
 func loot_random_range(min_value: int, max_value: int) -> int:
 	return _next_random_range("loot", min_value, max_value)

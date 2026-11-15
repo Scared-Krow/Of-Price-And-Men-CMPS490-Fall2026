@@ -9,8 +9,11 @@
 script = ExtResource("3_iqe6w")
 tower_name = "Dhampir"
 tower_scene = ExtResource("4_orbui")
-icon = ExtResource("1_hmqot")
-cost = 100
-shop_price = 75
 projectile_scene = ExtResource("2_hmqot")
+icon = ExtResource("1_hmqot")
+cost = 75
+shop_price = 100
+attack_range = 175.0
+damage = 3.0
+fire_rate = 0.4
 metadata/_custom_type_script = "uid://due11tvsoee1"

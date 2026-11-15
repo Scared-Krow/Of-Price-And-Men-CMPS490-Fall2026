@@ -9,7 +9,11 @@
 script = ExtResource("3_6kq32")
 tower_name = "Lycanthrope"
 tower_scene = ExtResource("4_fnhmx")
-icon = ExtResource("1_rqd0c")
-cost = 80
 projectile_scene = ExtResource("2_rqd0c")
+icon = ExtResource("1_rqd0c")
+cost = 90
+shop_price = 115
+attack_range = 100.0
+damage = 12.0
+fire_rate = 0.75
 metadata/_custom_type_script = "uid://due11tvsoee1"

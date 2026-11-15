@@ -21,25 +21,37 @@ offset_bottom = 80.0
 
 [node name="ItemContainer" type="HBoxContainer" parent="." unique_id=1975270555]
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
+anchors_preset = 3
+anchor_left = 1.0
 anchor_top = 1.0
-anchor_right = 0.5
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -102.0
-offset_top = -110.0
-offset_right = 98.0
-offset_bottom = -10.0
-grow_horizontal = 2
+offset_left = -100.0
+offset_top = -100.0
+grow_horizontal = 0
 grow_vertical = 0
 theme_override_constants/separation = 10
 alignment = 1
 
+[node name="TowerContainer" type="HBoxContainer" parent="." unique_id=382743911]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -238.0
+offset_bottom = 381.0
+grow_horizontal = 0
+theme_override_constants/separation = 10
+alignment = 1
+
 [node name="Button" type="Button" parent="." unique_id=1975271660]
-layout_mode = 0
-offset_left = 875.0
-offset_right = 1025.0
-offset_bottom = 75.0
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -75.0
+offset_right = 150.0
+grow_vertical = 0
 text = "Back to Town"
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

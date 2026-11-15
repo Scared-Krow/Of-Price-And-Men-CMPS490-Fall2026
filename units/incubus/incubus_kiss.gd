@@ -1,6 +1,5 @@
 extends SingleTarget
 
-var damage = 5
 var damage_type := Data.DamageType.MYSTIC
 
 @export var bullet_trail: PackedScene

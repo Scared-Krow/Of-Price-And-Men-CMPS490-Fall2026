@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://cv33sakv2huya"]
+
+[ext_resource type="Script" uid="uid://bbh24y0i4l60b" path="res://UI/lose_screen.gd" id="1_83sw7"]
+
+[node name="Main Menu" type="Control" unique_id=1610524424]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_83sw7")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1725424307]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuButtons" type="VBoxContainer" parent="CenterContainer" unique_id=462310147]
+custom_minimum_size = Vector2(400, 0)
+custom_maximum_size = Vector2(1920, 1080)
+propagate_maximum_size = false
+layout_mode = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="Main Menu" type="Button" parent="CenterContainer/MenuButtons" unique_id=2065051952]
+custom_minimum_size = Vector2(0, 50)
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 2
+text = "Main Menu"
+
+[connection signal="pressed" from="CenterContainer/MenuButtons/Main Menu" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="CenterContainer/MenuButtons/Main Menu" to="." method="_on_main_menu_pressed"]

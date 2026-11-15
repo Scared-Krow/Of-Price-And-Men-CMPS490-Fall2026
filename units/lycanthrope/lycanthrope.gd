@@ -31,5 +31,6 @@ func _shoot() -> void:
 
 		cone.setup(
 			global_position,
-			angle + 0.1
+			angle + 0.1,
+			damage
 		)
