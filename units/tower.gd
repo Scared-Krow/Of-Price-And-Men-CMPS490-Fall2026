@@ -30,6 +30,9 @@ func initialize(data: TowerData) -> void:
 	tower_data = data
 	update_tower_stats()
 	
+func _enter_tree() -> void:
+	add_to_group("towers")
+	
 #this is a failsafe. tried to do it through signals & couldn't figure out why it was erroring out
 func _ready() -> void:
 	if tower_data != null:
@@ -38,10 +41,6 @@ func _ready() -> void:
 	if not firerate.timeout.is_connected(_on_firerate_timeout):
 		firerate.timeout.connect(_on_firerate_timeout)
 
-	if not click_area.input_event.is_connected(_on_click_area_input_event):
-		click_area.input_event.connect(_on_click_area_input_event)
-
-	add_to_group("towers")
 	update_range_indicator()
 	update_tower_stats()
 	hide_area()
@@ -157,7 +156,7 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 
-			var query = PhysicsPointQueryParameters2D.new()
+			var query := PhysicsPointQueryParameters2D.new()
 			query.position = get_global_mouse_position()
 			query.collide_with_areas = true
 			query.collide_with_bodies = false
@@ -167,27 +166,27 @@ func _input(event: InputEvent) -> void:
 			for result in results:
 				if result.collider == click_area:
 					select()
+					get_viewport().set_input_as_handled()
 					return
 
-			if selected:
-				deselect()
-
-func _on_click_area_input_event(
-	_viewport: Node,
-	event: InputEvent,
-	_shape_idx: int
-) -> void:
+func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			select()
+			deselect_all_towers()
+
+		
+func _on_click_area_input_event(
+	_viewport: Node,
+	_event: InputEvent,
+	_shape_idx: int
+) -> void:
+	pass
 
 func select() -> void:
-	if selected:
-		return
-
 	for tower in get_tree().get_nodes_in_group("towers"):
-		if tower != self and tower.selected:
-			tower.deselect()
+		if tower != self:
+			tower.selected = false
+			tower.hide_area()
 
 	selected = true
 	show_area()
@@ -197,15 +196,16 @@ func select() -> void:
 
 
 func deselect() -> void:
-	if not selected:
-		return
-
 	selected = false
 	hide_area()
 
 	if is_instance_valid(stats_panel):
 		stats_panel.hide()
-
+		
+func deselect_all_towers() -> void:
+	for tower in get_tree().get_nodes_in_group("towers"):
+		tower.deselect()
+		
 func update_range_indicator() -> void:
 	var points := PackedVector2Array()
 	var segments := 100
@@ -226,8 +226,10 @@ func update_range_indicator() -> void:
 
 func show_area() -> void:
 	update_range_indicator()
-	range_indicator.show()
+	range_indicator.visible = true
+	print(name, " showing range")
 
 
 func hide_area() -> void:
-	range_indicator.hide()
+	range_indicator.visible = false
+	print(name, " hiding range: ", range_indicator.visible)

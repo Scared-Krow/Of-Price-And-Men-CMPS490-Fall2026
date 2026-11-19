@@ -43,6 +43,6 @@ func is_full() -> bool:
 	return current_towers >= max_towers
 
 
-# Check if inventory has space
+#is towers full?
 func has_space() -> bool:
 	return current_towers < max_towers

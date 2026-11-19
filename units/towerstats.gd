@@ -7,20 +7,12 @@ extends Panel
 
 
 func _ready() -> void:
-	print("TowerStats initialized")
-	print("Children: ", get_children())
-
-	print("HBoxContainer exists: ", has_node("HBoxContainer"))
-
-	if has_node("HBoxContainer"):
-		print("Name exists: ", has_node("HBoxContainer/Name"))
-
 	add_to_group("tower_stats")
 	hide()
 
 
 func display_tower(tower: Tower) -> void:
-	name_label.text = tower.name
+	name_label.text = tower.tower_data.tower_name
 	range_label.text = "Range: %s" % tower.attack_range
 	damage_label.text = "Damage: %s" % tower.damage
 	fire_rate_label.text = "Fire Rate: %s" % tower.fire_rate

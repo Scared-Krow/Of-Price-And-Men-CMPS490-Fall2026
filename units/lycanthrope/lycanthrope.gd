@@ -27,7 +27,7 @@ func _shoot() -> void:
 
 		var cone = projectile_scene.instantiate()
 
-		get_tree().current_scene.get_node("Projectiles").add_child(cone)
+		get_tree().current_scene.get_node("Projectiles").add_child.call_deferred(cone)
 
 		cone.setup(
 			global_position,

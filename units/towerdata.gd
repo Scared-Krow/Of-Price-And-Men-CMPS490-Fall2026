@@ -6,6 +6,7 @@ extends Resource
 @export var tower_scene: PackedScene
 @export var projectile_scene: PackedScene
 @export var icon: Texture2D
+@export var full_detail: Texture2D
 
 @export_group("Tower's Price")
 @export var cost: int

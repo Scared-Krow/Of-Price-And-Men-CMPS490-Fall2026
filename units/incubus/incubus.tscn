@@ -23,5 +23,3 @@ shape = SubResource("CircleShape2D_nylt7")
 
 [node name="Firerate" parent="." index="2" unique_id=1170075129]
 wait_time = 0.7
-
-[connection signal="timeout" from="Firerate" to="." method="_on_firerate_timeout"]

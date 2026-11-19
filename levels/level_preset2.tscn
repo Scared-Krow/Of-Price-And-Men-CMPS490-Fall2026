@@ -14,6 +14,8 @@ _data = {
 }
 point_count = 7
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ah1fx"]
+
 [node name="Node2D" type="Node2D" unique_id=584188943]
 script = ExtResource("1_jd2w7")
 
@@ -114,6 +116,7 @@ offset_left = 940.0
 offset_top = 1000.0
 offset_right = 980.0
 offset_bottom = 1040.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ah1fx")
 script = ExtResource("5_vjl78")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="UI/CanvasLayer/TowerStats" unique_id=1667221943]
