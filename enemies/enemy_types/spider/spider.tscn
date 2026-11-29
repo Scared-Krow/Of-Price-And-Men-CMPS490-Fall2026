@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://ct08cm462ynri"]
+
+[ext_resource type="PackedScene" uid="uid://cq7j0b7l60ofr" path="res://enemies/base_enemy.tscn" id="1_1bqw6"]
+[ext_resource type="Script" uid="uid://dpsiejmhfsfou" path="res://enemies/enemy_types/spider/spider.gd" id="2_lp1qs"]
+[ext_resource type="Texture2D" uid="uid://ql4xsmlcp0ba" path="res://enemies/enemy_types/spider/spider.png" id="3_i1hn8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r5xb8"]
+radius = 20.0
+
+[node name="Area2D" unique_id=979552955 instance=ExtResource("1_1bqw6")]
+script = ExtResource("2_lp1qs")
+enemy_name = "Spider"
+type = 2
+speed = 200.0
+gold_reward = 2
+gold_penalty = 25
+mystic_resistance = 1
+
+[node name="Sprite2D" parent="." index="0" unique_id=21892424]
+position = Vector2(0, -4)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_i1hn8")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=2004807707]
+shape = SubResource("CircleShape2D_r5xb8")

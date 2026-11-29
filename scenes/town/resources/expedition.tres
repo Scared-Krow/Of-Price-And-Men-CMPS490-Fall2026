@@ -6,5 +6,6 @@
 [resource]
 script = ExtResource("1_57rjb")
 option_name = "Expedition"
+description = "Send a unit on an expedition for treasure"
 scene_pool = Array[PackedScene]([ExtResource("1_322fc")])
 metadata/_custom_type_script = "uid://baj3w288t2prf"

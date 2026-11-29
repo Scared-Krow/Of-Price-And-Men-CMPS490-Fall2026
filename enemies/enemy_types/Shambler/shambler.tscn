@@ -5,17 +5,19 @@
 [ext_resource type="Texture2D" uid="uid://j0yx1fvvp5b5" path="res://enemies/enemy_types/Shambler/tank.png" id="3_4oc5s"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_r5xb8"]
-radius = 42.0119
+radius = 30.0
 
 [node name="Area2D" unique_id=979552955 instance=ExtResource("1_2jlvt")]
 script = ExtResource("2_4oc5s")
 regen_amount = 2
 regen_interval = 2.0
+enemy_name = "Shambler"
+type = 0
 max_health = 50
 speed = 120.0
-gold_penalty = 20
-physical_resistance = 1
-mystic_resistance = 1
+gold_reward = 20
+gold_penalty = 40
+mystic_resistance = 2
 
 [node name="Sprite2D" parent="." index="0" unique_id=21892424]
 position = Vector2(0, 2)

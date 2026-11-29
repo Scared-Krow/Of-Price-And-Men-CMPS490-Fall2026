@@ -11,8 +11,7 @@ func _ready() -> void:
 	queue_free()
 
 
-func setup(start_position: Vector2, direction: float, tower_damage: float) -> void:
-	global_position = start_position
-	self.direction = direction
+func setup(start: Vector2, direction: float, tower_damage: float) -> void:
+	global_position = start
 	rotation = direction
 	damage = tower_damage

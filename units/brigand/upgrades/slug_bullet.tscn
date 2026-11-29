@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://qf0ywt5i58gy"]
+
+[ext_resource type="PackedScene" uid="uid://ctvf04u83cxqa" path="res://projectiles/single_target_raycast.tscn" id="1_h4exl"]
+[ext_resource type="Script" uid="uid://brgrgoogxnl6n" path="res://units/brigand/upgrades/slug_bullet.gd" id="2_w15m5"]
+[ext_resource type="PackedScene" uid="uid://ma7yx3b6fmo0" path="res://units/outrider/outrider_bullet_visual.tscn" id="3_ch2xv"]
+
+[node name="RayCast2D" unique_id=1781598571 instance=ExtResource("1_h4exl")]
+script = ExtResource("2_w15m5")
+bullet_trail = ExtResource("3_ch2xv")

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="EventChoice" format=3 uid="uid://cp7s4fpguqetp"]
+
+[ext_resource type="Script" uid="uid://bl2xxtmapgt14" path="res://scenes/town/town options/events/effects/event_effect.gd" id="1_ox5qc"]
+[ext_resource type="Script" uid="uid://d3qodvhhl55rb" path="res://scenes/town/town options/events/choices/event_choice.gd" id="2_sdf74"]
+
+[resource]
+script = ExtResource("2_sdf74")
+choice_name = "Sell Tower"
+metadata/_custom_type_script = "uid://d3qodvhhl55rb"

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://ols3nx0jso6"]
+
+[ext_resource type="Script" uid="uid://dm0vdyxph8gj3" path="res://units/bishop/upgrades/gods_wrath_visual.gd" id="1_ac8j7"]
+[ext_resource type="Texture2D" uid="uid://dopbfgbew5tbm" path="res://projectiles/visuals/sprites/whitecircl.png" id="2_w04lf"]
+
+[sub_resource type="CurveTexture" id="CurveTexture_lw72l"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gvlvv"]
+particle_flag_disable_z = true
+spread = 10.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.29999998
+scale_max = 0.29999998
+color = Color(0.88725007, 0.91, 0.455, 0.23137255)
+alpha_curve = SubResource("CurveTexture_lw72l")
+
+[node name="Node2D" type="Node2D" unique_id=1298992439]
+script = ExtResource("1_ac8j7")
+
+[node name="Core" type="Polygon2D" parent="." unique_id=1520014598]
+
+[node name="Cone" type="Polygon2D" parent="." unique_id=1598815046]
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=2121884914]
+emitting = false
+amount = 10
+texture = ExtResource("2_w04lf")
+lifetime = 0.15000000000000002
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_gvlvv")

@@ -1,56 +1,105 @@
 class_name TowerSlot
 extends Panel
 
-@export var tower_data: TowerData
+var tower_progress: TowerProgress
 
 @onready var icon: TextureRect = $Icon
 @onready var label: Label = $Label
+@onready var cost: Label = $Cost
+
+var placement_manager: Control
+
+var drag_preview: Control
+var preview_range: Polygon2D
+var preview_icon: TextureRect
+
+const VALID_RANGE_COLOR := Color(0.2, 0.7, 1.0, 0.2)
+const INVALID_RANGE_COLOR := Color(1.0, 0.0, 0.0, 0.3)
+
+func setup(progress: TowerProgress) -> void:
+	tower_progress = progress
+
+	if is_node_ready():
+		update_display()
 
 
 func _ready() -> void:
-	if tower_data == null:
+	update_display()
+
+func update_display() -> void:
+	if tower_progress == null:
 		return
 
-	icon.texture = tower_data.icon
-	label.text = tower_data.tower_name
+	icon.texture = tower_progress.tower_data.icon
+	label.text = tower_progress.tower_data.tower_name
+	cost.text = str(tower_progress.tower_data.cost)
 
+func get_placement_manager() -> Control:
+	return get_tree().get_first_node_in_group("tower_placement") as Control
 
 func _get_drag_data(_at_position: Vector2) -> Variant:
-	if tower_data == null:
+
+	if tower_progress == null:
 		return null
 
-	var preview := Control.new()
-	preview.custom_minimum_size = Vector2(400, 400)
-	preview.size = Vector2(400, 400)
+	var tower_data := tower_progress.tower_data
 
-	# Range circle
-	var range_circle := Polygon2D.new()
+	drag_preview = Control.new()
+	drag_preview.custom_minimum_size = Vector2(400, 400)
+	drag_preview.size = Vector2(400, 400)
+
+	preview_range = Polygon2D.new()
 	var points := PackedVector2Array()
+
+	var current_range := get_current_range()
 
 	for i in range(100):
 		var angle := TAU * float(i) / 100.0
+		points.append(Vector2(cos(angle), sin(angle)) * current_range)
 
-		points.append(Vector2(
-			cos(angle),
-			sin(angle)
-		) * tower_data.attack_range)
+	preview_range.polygon = points
+	preview_range.color = VALID_RANGE_COLOR
 
-	range_circle.polygon = points
-	range_circle.color = Color(0.2, 0.7, 1.0, 0.2)
-	range_circle.position = Vector2(0, 0)
+	drag_preview.add_child(preview_range)
 
-	preview.add_child(range_circle)
-
-	# Tower icon
-	var preview_icon := TextureRect.new()
+	preview_icon = TextureRect.new()
 	preview_icon.texture = tower_data.icon
 	preview_icon.position = Vector2(-35, -35)
 	preview_icon.size = Vector2(64, 64)
 	preview_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	preview_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 
-	preview.add_child(preview_icon)
+	drag_preview.add_child(preview_icon)
 
-	set_drag_preview(preview)
+	set_drag_preview(drag_preview)
 
-	return tower_data
+	return tower_progress
+
+func _process(_delta: float) -> void:
+
+	if drag_preview == null:
+		return
+
+	if placement_manager == null:
+		placement_manager = get_placement_manager()
+
+	if placement_manager == null:
+		return
+
+	var mouse_position := placement_manager.get_global_mouse_position()
+	var valid: bool = placement_manager.can_place_tower(mouse_position)
+
+	if valid:
+		preview_range.color = VALID_RANGE_COLOR
+		preview_icon.modulate = Color.WHITE
+	else:
+		preview_range.color = INVALID_RANGE_COLOR
+		preview_icon.modulate = Color.RED
+
+func get_current_range() -> float:
+	var tower_data := tower_progress.tower_data
+
+	return (
+		tower_data.attack_range +
+		tower_data.level_range_increase * tower_progress.tower_level
+	)

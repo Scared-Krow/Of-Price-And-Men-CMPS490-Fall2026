@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Buckshot" format=3 uid="uid://dekdaf7jugot3"]
+
+[ext_resource type="Script" uid="uid://cfdiurda6asnp" path="res://units/brigand/upgrades/buckshot.gd" id="1_ffw6d"]
+[ext_resource type="PackedScene" uid="uid://lfltopigey8h" path="res://units/brigand/upgrades/buckshot_cone.tscn" id="1_y6d6c"]
+
+[resource]
+script = ExtResource("1_ffw6d")
+projectile_scene = ExtResource("1_y6d6c")
+upgrade_id = "buckshot"
+upgrade_name = "Buckshot"
+description = "Increases the cone size of shots"
+upgrade_cost = 50
+metadata/_custom_type_script = "uid://cg6q8sgoliruy"

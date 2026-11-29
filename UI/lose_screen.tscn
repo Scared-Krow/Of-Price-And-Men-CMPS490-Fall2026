@@ -33,5 +33,22 @@ custom_maximum_size = Vector2(400, -1)
 layout_mode = 2
 text = "Main Menu"
 
-[connection signal="pressed" from="CenterContainer/MenuButtons/Main Menu" to="." method="_on_quit_pressed"]
+[node name="Label" type="Label" parent="." unique_id=459289048]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -140.0
+offset_right = 20.0
+offset_bottom = -117.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+text = "You Lost :P"
+horizontal_alignment = 1
+
 [connection signal="pressed" from="CenterContainer/MenuButtons/Main Menu" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="CenterContainer/MenuButtons/Main Menu" to="." method="_on_quit_pressed"]

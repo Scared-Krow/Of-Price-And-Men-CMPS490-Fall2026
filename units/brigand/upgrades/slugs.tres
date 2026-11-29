@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Slugs" format=3 uid="uid://bkja2ypwe4wj5"]
+
+[ext_resource type="Script" uid="uid://cjqkyjk31c37n" path="res://units/brigand/upgrades/slugs.gd" id="1_bfrye"]
+[ext_resource type="PackedScene" uid="uid://qf0ywt5i58gy" path="res://units/brigand/upgrades/slug_bullet.tscn" id="1_luisv"]
+
+[resource]
+script = ExtResource("1_bfrye")
+projectile_scene = ExtResource("1_luisv")
+upgrade_id = "slugs"
+upgrade_name = "Slugs"
+description = "Increases range and damage, at the cost of changing the cone to a single target shot."
+upgrade_cost = 125
+metadata/_custom_type_script = "uid://cg6q8sgoliruy"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StatusEffect" format=3 uid="uid://cmnlptlktklc6"]
+
+[ext_resource type="Script" uid="uid://3pw2vqo7u8s3" path="res://scenes/status_effects/statuseffect.gd" id="1_ijqlx"]
+
+[resource]
+script = ExtResource("1_ijqlx")
+effect_type = 8
+effect_name = "Clean Cut"
+duration = 0.1
+tick_interval = 0.1
+execute_threshold = 0.5
+metadata/_custom_type_script = "uid://3pw2vqo7u8s3"

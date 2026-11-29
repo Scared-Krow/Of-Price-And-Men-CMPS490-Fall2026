@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DancingWithADevil" format=3 uid="uid://ylmdnkatjaw7"]
+
+[ext_resource type="PackedScene" uid="uid://daud7sax0cmwk" path="res://units/incubus/upgrades/dwad_area.tscn" id="1_e2diu"]
+[ext_resource type="Script" uid="uid://cv6bangs08i6f" path="res://units/incubus/upgrades/dancing_with_a_devil.gd" id="2_e2diu"]
+
+[resource]
+script = ExtResource("2_e2diu")
+effect_interval = 0.5
+projectile_scene = ExtResource("1_e2diu")
+projectile_damage = 0.0
+upgrade_id = "dancingwithadevil"
+upgrade_name = "Dancing With A Devil"
+description = "Enemies within range are ignited"
+upgrade_cost = 200
+metadata/_custom_type_script = "uid://cg6q8sgoliruy"

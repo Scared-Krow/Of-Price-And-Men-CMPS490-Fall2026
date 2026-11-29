@@ -2,9 +2,54 @@
 
 [ext_resource type="Script" uid="uid://bg6f2dgjmaycy" path="res://levels/level_resources/level_waves.gd" id="1_gfp8n"]
 [ext_resource type="Script" uid="uid://blkf8hebnoxs" path="res://enemies/enemy spawner/wave.gd" id="2_uqcdp"]
-[ext_resource type="Resource" uid="uid://d1te8pgdr0m2x" path="res://levels/waves/Wave001.tres" id="3_uqcdp"]
+[ext_resource type="Script" uid="uid://kbt1uabfsis2" path="res://enemies/enemy spawner/enemy_spawn_info.gd" id="3_4k18u"]
+[ext_resource type="PackedScene" uid="uid://c2vbke7dlmi8y" path="res://enemies/enemy_types/pilferer/pilferer.tscn" id="4_2iohr"]
+[ext_resource type="PackedScene" uid="uid://dydpuccf4bo0j" path="res://enemies/enemy_types/Shambler/shambler.tscn" id="5_6u01f"]
+[ext_resource type="PackedScene" uid="uid://120w4cj5lg3w" path="res://enemies/enemy_types/rolly/rolly.tscn" id="6_u3uw6"]
+
+[sub_resource type="Resource" id="Resource_4pg3g"]
+script = ExtResource("3_4k18u")
+enemy_scenes = Array[PackedScene]([ExtResource("4_2iohr")])
+enemy_amounts = Array[int]([10])
+spawn_interval = 0.3
+metadata/_custom_type_script = "uid://kbt1uabfsis2"
+
+[sub_resource type="Resource" id="Resource_bpliu"]
+script = ExtResource("2_uqcdp")
+groups = Array[ExtResource("3_4k18u")]([SubResource("Resource_4pg3g")])
+metadata/_custom_type_script = "uid://blkf8hebnoxs"
+
+[sub_resource type="Resource" id="Resource_trpay"]
+script = ExtResource("3_4k18u")
+enemy_scenes = Array[PackedScene]([ExtResource("5_6u01f")])
+enemy_amounts = Array[int]([1])
+metadata/_custom_type_script = "uid://kbt1uabfsis2"
+
+[sub_resource type="Resource" id="Resource_wxxe3"]
+script = ExtResource("3_4k18u")
+enemy_scenes = Array[PackedScene]([ExtResource("6_u3uw6")])
+enemy_amounts = Array[int]([5])
+initial_spawn_delay = 3.0
+spawn_interval = 0.8
+metadata/_custom_type_script = "uid://kbt1uabfsis2"
+
+[sub_resource type="Resource" id="Resource_4oc5s"]
+script = ExtResource("2_uqcdp")
+groups = Array[ExtResource("3_4k18u")]([SubResource("Resource_trpay"), SubResource("Resource_wxxe3")])
+metadata/_custom_type_script = "uid://blkf8hebnoxs"
+
+[sub_resource type="Resource" id="Resource_hmv2o"]
+script = ExtResource("3_4k18u")
+enemy_scenes = Array[PackedScene]([ExtResource("5_6u01f"), ExtResource("4_2iohr")])
+enemy_amounts = Array[int]([3, 20])
+metadata/_custom_type_script = "uid://kbt1uabfsis2"
+
+[sub_resource type="Resource" id="Resource_rgajg"]
+script = ExtResource("2_uqcdp")
+groups = Array[ExtResource("3_4k18u")]([SubResource("Resource_hmv2o")])
+metadata/_custom_type_script = "uid://blkf8hebnoxs"
 
 [resource]
 script = ExtResource("1_gfp8n")
-waves = Array[ExtResource("2_uqcdp")]([ExtResource("3_uqcdp")])
+waves = Array[ExtResource("2_uqcdp")]([SubResource("Resource_bpliu"), SubResource("Resource_4oc5s"), SubResource("Resource_rgajg")])
 payout = 200

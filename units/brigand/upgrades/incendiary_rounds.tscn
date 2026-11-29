@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c5lw08euqx18v"]
+
+[ext_resource type="PackedScene" uid="uid://bl0dyto7pwnra" path="res://projectiles/cone.tscn" id="1_sbn1l"]
+[ext_resource type="Script" uid="uid://dvcw432t8s7w3" path="res://units/brigand/upgrades/incendiary_cone.gd" id="2_llh0x"]
+[ext_resource type="PackedScene" uid="uid://cv6e6q06ywk67" path="res://units/brigand/upgrades/incendiary_cone_visual.tscn" id="3_llh0x"]
+[ext_resource type="Resource" uid="uid://b08qu0oe65ltr" path="res://scenes/status_effects/resources/fire.tres" id="4_ytxxc"]
+
+[node name="Area2D" unique_id=764382719 instance=ExtResource("1_sbn1l")]
+script = ExtResource("2_llh0x")
+bullet_trail = ExtResource("3_llh0x")
+status_effect = ExtResource("4_ytxxc")
+
+[node name="CollisionPolygon2D" parent="." index="0" unique_id=1070628572]
+rotation = -1.5707964
+scale = Vector2(20, 20)
+polygon = PackedVector2Array(0, 0, -3.25, 7, 3.2499995, 6.9999995)

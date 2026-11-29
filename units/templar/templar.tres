@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://vru644e2isux" path="res://units/templar/templar_area.tscn" id="2_u6hnn"]
 [ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="3_pdhwe"]
 [ext_resource type="PackedScene" uid="uid://bwiq25bi2m2yn" path="res://units/templar/templar.tscn" id="4_i6wbo"]
+[ext_resource type="Script" uid="uid://cg6q8sgoliruy" path="res://units/tower_upgrade.gd" id="5_i6wbo"]
+[ext_resource type="Resource" uid="uid://nbgbjb5jx8ta" path="res://units/templar/upgrades/holy_crusader.tres" id="6_vchny"]
+[ext_resource type="Resource" uid="uid://cv07d62hek1sj" path="res://units/templar/upgrades/searing_strike.tres" id="7_wup2c"]
 
 [resource]
 script = ExtResource("3_pdhwe")
@@ -11,9 +14,12 @@ tower_name = "Templar"
 tower_scene = ExtResource("4_i6wbo")
 projectile_scene = ExtResource("2_u6hnn")
 icon = ExtResource("1_u6hnn")
-cost = 125
-shop_price = 150
-attack_range = 85.0
+description = "Short range, physical AOE unit"
+cost = 120
+shop_price = 145
+attack_range = 95.0
 damage = 5.0
 fire_rate = 0.5
+level_damage_increase = 0.5
+upgrades = Array[ExtResource("5_i6wbo")]([ExtResource("6_vchny"), ExtResource("7_wup2c")])
 metadata/_custom_type_script = "uid://due11tvsoee1"

@@ -3,14 +3,16 @@
 [ext_resource type="PackedScene" uid="uid://dwf8kduvnxeoq" path="res://projectiles/area.tscn" id="1_67vbq"]
 [ext_resource type="Script" uid="uid://npjr20quienw" path="res://units/deacon/deacon_area.gd" id="1_txs7x"]
 [ext_resource type="Resource" uid="uid://b11kwwh453opk" path="res://scenes/status_effects/resources/deacon_slow.tres" id="2_0btac"]
+[ext_resource type="PackedScene" uid="uid://c3auqprklw373" path="res://units/deacon/deacon_area_visual.tscn" id="3_m3k2a"]
+[ext_resource type="Script" uid="uid://3pw2vqo7u8s3" path="res://scenes/status_effects/statuseffect.gd" id="4_os681"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_d4uhg"]
 radius = 130.0
 
 [node name="Area2D" unique_id=764382719 instance=ExtResource("1_67vbq")]
 script = ExtResource("1_txs7x")
-bullet_trail = null
-status_effect = ExtResource("2_0btac")
+bullet_trail = ExtResource("3_m3k2a")
+status_effects = Array[ExtResource("4_os681")]([ExtResource("2_0btac")])
 
 [node name="CollisionShape2D" parent="." index="0" unique_id=1851306212]
 shape = SubResource("CircleShape2D_d4uhg")

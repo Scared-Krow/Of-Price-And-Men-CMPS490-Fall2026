@@ -3,11 +3,21 @@ extends ConeTarget
 var damage_type := Data.DamageType.PHYSICAL
 
 @export var bullet_trail: PackedScene
+@export var arc_offset: float = 50.0
+@export var status_effects: Array[StatusEffect]
 
 func _ready() -> void:
 	area_entered.connect(_on_area_entered)
-
 	super._ready()
+	
+	if bullet_trail != null:
+		var visual = bullet_trail.instantiate()
+		get_tree().current_scene.add_child(visual)
+
+		visual.setup(
+			global_position - Vector2.RIGHT.rotated(global_rotation) * arc_offset,
+			Vector2.RIGHT.rotated(global_rotation)
+		)
 
 
 func _on_area_entered(area: Area2D) -> void:
@@ -20,13 +30,7 @@ func _on_area_entered(area: Area2D) -> void:
 		damage,
 		damage_type,
 	)
-
-	if bullet_trail != null:
-		var visual = bullet_trail.instantiate()
-
-		get_tree().current_scene.add_child(visual)
-
-		visual.setup(
-			global_position,
-			area.global_position
-		)
+	
+	for status_effect in status_effects:
+			if status_effect != null and area.has_method("apply_status_effect"):
+				area.apply_status_effect(status_effect)

@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://ca4geuvove6j7" path="res://units/dullahan/dullahan_cone.tscn" id="2_qehff"]
 [ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="3_4yavs"]
 [ext_resource type="PackedScene" uid="uid://dv8lcmhr7btme" path="res://units/dullahan/dullahan.tscn" id="4_ug0x0"]
+[ext_resource type="Script" uid="uid://cg6q8sgoliruy" path="res://units/tower_upgrade.gd" id="5_ug0x0"]
 
 [resource]
 script = ExtResource("3_4yavs")
@@ -11,8 +12,12 @@ tower_name = "Dullahan"
 tower_scene = ExtResource("4_ug0x0")
 projectile_scene = ExtResource("2_qehff")
 icon = ExtResource("1_qehff")
+description = "Fast firing support unit. Does no damage but enemies hit are inflicted with burn"
 cost = 85
 shop_price = 110
 attack_range = 120.0
 fire_rate = 0.1
+level_damage_increase = 0.0
+level_range_increase = 0.0
+level_fire_rate_decrease = 0.0
 metadata/_custom_type_script = "uid://due11tvsoee1"

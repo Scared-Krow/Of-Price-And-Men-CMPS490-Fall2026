@@ -5,6 +5,8 @@ var run_seed: int
 var inventory: TowerInventory
 var item_inventory: ItemInventory
 
+var active_expeditions: Array[ExpeditionTrip] = []
+
 var shop_rng_state: int
 var enemy_rng_state: int
 var loot_rng_state: int
@@ -26,20 +28,30 @@ func start_new_run(new_seed: int = -1) -> void:
 		run_seed = randi()
 	else:
 		run_seed = new_seed
-
-	current_day = 0
-	total_days = 40
-	current_act = 1
-	
-	shop_rng_state = _initialize_rng(run_seed, 1)
-	enemy_rng_state = _initialize_rng(run_seed, 2)
-	loot_rng_state = _initialize_rng(run_seed, 3)
-	encounter_rng_state = _initialize_rng(run_seed, 4)
+		
+	_reset_run_stats()
+	_reset_inventories()
+	_initialize_random_streams()
 
 	print("RUN SEED: ", run_seed)
 
 func set_seed(seed) -> void:
 	run_seed = seed
+
+func _reset_run_stats() -> void:
+	current_day = 0
+	total_days = 40
+	current_act = 1
+	
+func _reset_inventories() -> void:
+	inventory = TowerInventory.new()
+	item_inventory = ItemInventory.new()
+
+func _initialize_random_streams() -> void:
+	shop_rng_state = _initialize_rng(run_seed, 1)
+	enemy_rng_state = _initialize_rng(run_seed, 2)
+	loot_rng_state = _initialize_rng(run_seed, 3)
+	encounter_rng_state = _initialize_rng(run_seed, 4)
 
 func _initialize_rng(seed_value: int, stream_id: int) -> int:
 	var state: int = absi(seed_value % RNG_MODULUS)
@@ -123,3 +135,86 @@ func encounter_random_range(
 	max_value: int
 ) -> int:
 	return _next_random_range("encounter", min_value, max_value)
+	
+func update_act() -> void:
+	current_act = clampi(int((current_day - 1) / 10) + 1, 1, 4)
+	
+func win_run() -> void:
+	get_tree().change_scene_to_file("res://UI/win_screen.tscn")
+	
+	
+#-------------------------------------------------------
+#EXPEDITION FUNCTION
+#-------------------------------------------------------
+
+func send_on_expedition(
+	tower: TowerProgress,
+	days: int,
+	gold: int,
+	exp: int = 0,
+	upgrade: bool = false
+) -> bool:
+
+	if not inventory.has_tower(tower):
+		return false
+
+	inventory.remove_tower(tower)
+
+	var expedition := ExpeditionTrip.new(
+		tower,
+		days,
+		gold,
+		exp,
+		upgrade
+	)
+
+	active_expeditions.append(expedition)
+
+	return true
+	
+func process_expeditions() -> void:
+	for expedition in active_expeditions.duplicate():
+
+		if current_day < expedition.return_day:
+			continue
+
+		var tower: TowerProgress = expedition.tower
+
+		if not inventory.has_space():
+			continue
+		if not inventory.add_tower(tower):
+			continue
+
+		GoldManager.add_gold(expedition.gold_reward)
+
+		if expedition.exp_reward > 0:
+			tower.gain_exp(expedition.exp_reward)
+		if expedition.grants_upgrade:
+			grant_random_upgrade(tower)
+
+		active_expeditions.erase(expedition)
+		
+func grant_random_upgrade(tower: TowerProgress) -> void:
+	if tower.selected_upgrade != null:
+		return
+
+	var upgrades := tower.tower_data.upgrades
+
+	if upgrades.is_empty():
+		return
+
+	var available_upgrades: Array[TowerUpgrade] = []
+
+	for upgrade in upgrades:
+		if upgrade != null:
+			available_upgrades.append(upgrade)
+
+	if available_upgrades.is_empty():
+		return
+
+	var index := randi_range(
+		0,
+		available_upgrades.size() - 1
+	)
+
+	tower.selected_upgrade = available_upgrades[index]

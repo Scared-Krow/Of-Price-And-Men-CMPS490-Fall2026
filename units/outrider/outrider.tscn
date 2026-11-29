@@ -11,6 +11,7 @@ radius = 200.0
 [node name="Outrider" unique_id=1588559361 instance=ExtResource("1_6oguy")]
 script = ExtResource("2_l1jbi")
 projectile_scene = ExtResource("3_l1jbi")
+can_see_fliers = true
 
 [node name="Sprite2D" parent="." index="0" unique_id=261321447]
 texture = ExtResource("2_6tmic")

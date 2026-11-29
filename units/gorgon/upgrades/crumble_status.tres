@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StatusEffect" format=3 uid="uid://bpvirf2p416e0"]
+
+[ext_resource type="Script" uid="uid://3pw2vqo7u8s3" path="res://scenes/status_effects/statuseffect.gd" id="1_e668d"]
+
+[resource]
+script = ExtResource("1_e668d")
+effect_type = 14
+effect_name = "Petrify"
+duration = 0.9
+slow_amount = 1.0
+physical_resistance_modifier = 0.8999999999999999
+execute_threshold = 0.15
+metadata/_custom_type_script = "uid://3pw2vqo7u8s3"

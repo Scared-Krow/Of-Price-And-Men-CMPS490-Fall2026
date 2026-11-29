@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StrongGaze" format=3 uid="uid://cbphikrbewyqo"]
+
+[ext_resource type="Script" uid="uid://cwo5vlckvtfxs" path="res://units/gorgon/upgrades/strong_gaze.gd" id="1_nhe8s"]
+[ext_resource type="Resource" uid="uid://cunjygth4lgs7" path="res://units/gorgon/upgrades/strong_petrify.tres" id="2_sjdce"]
+
+[resource]
+script = ExtResource("1_nhe8s")
+status_effect = ExtResource("2_sjdce")
+upgrade_id = "strong_gaze"
+upgrade_name = "Strong Gaze"
+description = "Enemies are petrified longer, but firerate is lower"
+upgrade_cost = 200
+metadata/_custom_type_script = "uid://cg6q8sgoliruy"

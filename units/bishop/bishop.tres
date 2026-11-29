@@ -4,6 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://covp5dgedm0cy" path="res://units/bishop/bishop_blast.tscn" id="2_ax4hy"]
 [ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="3_q5b0f"]
 [ext_resource type="PackedScene" uid="uid://djt20sqxcr4ss" path="res://units/bishop/bishop.tscn" id="4_ax4hy"]
+[ext_resource type="Script" uid="uid://cg6q8sgoliruy" path="res://units/tower_upgrade.gd" id="5_d08l8"]
+[ext_resource type="Resource" uid="uid://b64p73k4xfmrs" path="res://units/bishop/upgrades/banish_monsters.tres" id="6_820fd"]
+[ext_resource type="Resource" uid="uid://n35w2hekluh3" path="res://units/bishop/upgrades/scripture_savant.tres" id="6_u1pvc"]
+[ext_resource type="Resource" uid="uid://btmlrrfkc7e5g" path="res://units/bishop/upgrades/gods_wrath.tres" id="8_t8xlp"]
 
 [resource]
 script = ExtResource("3_q5b0f")
@@ -11,9 +15,13 @@ tower_name = "Bishop"
 tower_scene = ExtResource("4_ax4hy")
 projectile_scene = ExtResource("2_ax4hy")
 icon = ExtResource("1_ax4hy")
+description = "Slow firing, high damage mystic damage unit"
 cost = 80
 shop_price = 105
 attack_range = 180.0
 damage = 10.0
-fire_rate = 0.75
+fire_rate = 0.8
+level_damage_increase = 2.25
+level_fire_rate_decrease = 0.0
+upgrades = Array[ExtResource("5_d08l8")]([ExtResource("6_820fd"), ExtResource("6_u1pvc"), ExtResource("8_t8xlp")])
 metadata/_custom_type_script = "uid://due11tvsoee1"

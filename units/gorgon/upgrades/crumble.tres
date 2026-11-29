@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Crumble" format=3 uid="uid://bquh6a4ljq6hb"]
+
+[ext_resource type="Script" uid="uid://t24tlu42mdvq" path="res://units/gorgon/upgrades/crumble.gd" id="1_ah8en"]
+[ext_resource type="Resource" uid="uid://bpvirf2p416e0" path="res://units/gorgon/upgrades/crumble_status.tres" id="2_6x281"]
+
+[resource]
+script = ExtResource("1_ah8en")
+status_effect = ExtResource("2_6x281")
+upgrade_id = "crumble"
+upgrade_name = "Crumble"
+description = "Enemies below 15% health crumble when petrified"
+upgrade_cost = 75
+metadata/_custom_type_script = "uid://cg6q8sgoliruy"

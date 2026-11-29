@@ -1,7 +1,6 @@
 class_name Enemy
 extends Area2D
 
-
 enum Resistance {
 	NONE,
 	LIGHT,
@@ -9,8 +8,17 @@ enum Resistance {
 	HEAVY
 }
 
+enum Type {
+	UNHOLY,
+	HUMAN,
+	ANIMAL
+}
+
+@export var enemy_name: String = ""
+@export var type: Type = Type.HUMAN
+
 @export_category("Enemy Stats")
-@export var max_health: int = 10
+@export var max_health: float = 10
 @export var speed: float = 100.0
 
 
@@ -24,11 +32,12 @@ enum Resistance {
 
 @export_category("Attributes")
 @export var flying: bool = false
+@export var stealthed: bool = false
 
-var health: int
+var health: float
 var current_speed: float 
 var path_follow: PathFollow2D
-
+var removed_from_wave: bool = false
 var active_status_effects: Array[ActiveStatusEffect] = []
 
 #sets initial health to its max
@@ -53,11 +62,11 @@ func _process(delta: float) -> void:
 		reach_end()
 
 func take_damage(
-	amount: int,
+	amount: float,
 	damage_type: int,
 	resistance_penetration: float = 0.0
 ) -> void:
-
+	
 	var resistance := 0.0
 
 	match damage_type:
@@ -76,21 +85,15 @@ func take_damage(
 	resistance *= 1.0 - resistance_penetration
 	resistance = clampf(resistance, 0.0, 0.90)
 
-	var final_damage := roundi(
-		amount * (1.0 - resistance)
-	)
+	var final_damage : float = (amount * (1.0 - resistance))
 
 	health -= final_damage
 
-	print(
-		"Enemy took ",
-		final_damage,
-		" damage. Health: ",
-		health
-	)
+	print("Damage taken. Health: ", health)
 
 	if health <= 0:
 		die()
+		return
 
 func get_resistance_value(resistance: Resistance) -> float:
 	match resistance:
@@ -142,14 +145,20 @@ func update_status_effects(delta: float) -> void:
 		active_effect.remaining_duration -= delta
 		active_effect.tick_timer -= delta
 
+		if active_effect.effect.has_execute() and active_effect.remaining_duration > 0.0:
+			if health / max_health <= active_effect.effect.execute_threshold:
+				print("EXECUTED!")
+				die()
+				return
+
 		if active_effect.effect.has_damage():
 			if active_effect.tick_timer <= 0.0:
 				active_effect.tick_timer += active_effect.effect.tick_interval
 
-				var damage: int = (
-					active_effect.effect.damage *
-					active_effect.stacks
-				)
+				var damage: float = (
+				active_effect.effect.flat_damage +
+				max_health * (active_effect.effect.percent_damage / 100.0)
+				) * active_effect.stacks
 
 				take_damage(
 					damage,
@@ -160,7 +169,7 @@ func update_status_effects(delta: float) -> void:
 		if active_effect.remaining_duration <= 0.0:
 			active_status_effects.erase(active_effect)
 
-	# Original slow calculation
+	#slow that guy
 	var speed_multiplier: float = 1.0
 
 	for active_effect in active_status_effects:
@@ -169,19 +178,55 @@ func update_status_effects(delta: float) -> void:
 				1.0 - active_effect.effect.slow_amount
 			)
 
-	current_speed = speed * speed_multiplier
+	var target_speed: float = speed * speed_multiplier
+
+	if target_speed < current_speed:
+		current_speed = target_speed
+	else:
+		current_speed = move_toward(
+			current_speed,
+			target_speed,
+			speed * 20 * delta
+		)
 
 #enemies dying adds gold
 func die() -> void:
+	if removed_from_wave:
+		return
+
+	removed_from_wave = true
 	reward_gold()
+
+	var spawner := get_tree().get_first_node_in_group(
+		"wave_spawner"
+	) as WaveSpawner
+
+	if spawner:
+		spawner.remove_enemy(self)
+
 	path_follow.queue_free()
 
-func reward_gold() -> void:
-	GoldManager.add_gold(gold_reward)
 
-#enemies getting to the end removes gold
 func reach_end() -> void:
+	if removed_from_wave:
+		return
+
+	removed_from_wave = true
+
+	var spawner := get_tree().get_first_node_in_group(
+		"wave_spawner"
+	) as WaveSpawner
+
+	if is_instance_valid(spawner):
+		spawner.register_enemy_escape()
+		spawner.remove_enemy(self)
+	
+	#moved gold penalty after a validity check
 	if gold_penalty > 0:
 		GoldManager.remove_gold(gold_penalty)
 
-	path_follow.queue_free()
+	if is_instance_valid(path_follow):
+		path_follow.queue_free()
+
+func reward_gold() -> void:
+	GoldManager.add_gold(gold_reward)

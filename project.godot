@@ -20,14 +20,15 @@ config/icon="res://icon.svg"
 
 GoldManager="*uid://6sqlt7ui6pca"
 RunManager="*uid://bw0iaesmyth6j"
+DatabaseManager="*uid://sdsjy1klfik8"
 
 [display]
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
-window/size/mode=1
+window/size/mode=2
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+window/stretch/aspect="ignore"
 
 [physics]
 

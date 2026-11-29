@@ -3,9 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://ctvf04u83cxqa" path="res://projectiles/single_target_raycast.tscn" id="1_5vy6r"]
 [ext_resource type="Script" uid="uid://dudtx7uv5510p" path="res://units/highwayman/highwayman_bullet.gd" id="2_rharw"]
 [ext_resource type="PackedScene" uid="uid://ma7yx3b6fmo0" path="res://units/outrider/outrider_bullet_visual.tscn" id="3_gxssy"]
+[ext_resource type="Script" uid="uid://3pw2vqo7u8s3" path="res://scenes/status_effects/statuseffect.gd" id="4_1aif1"]
 [ext_resource type="Resource" uid="uid://c7uqiclernk5l" path="res://scenes/status_effects/resources/bleed.tres" id="4_vkqd5"]
 
 [node name="RayCast2D" unique_id=1781598571 instance=ExtResource("1_5vy6r")]
 script = ExtResource("2_rharw")
 bullet_trail = ExtResource("3_gxssy")
-status_effect = ExtResource("4_vkqd5")
+status_effects = Array[ExtResource("4_1aif1")]([ExtResource("4_vkqd5")])

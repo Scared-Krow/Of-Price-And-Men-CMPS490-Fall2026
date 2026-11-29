@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://83gvhsledmfe"]
+
+[ext_resource type="Script" uid="uid://b8ivjrtmnyndc" path="res://units/dullahan/dullhan_cone_visual.gd" id="1_3oxpl"]
+
+[node name="Node2D" type="Node2D" unique_id=1567960559]
+script = ExtResource("1_3oxpl")
+cone_angle = 70.0
+start_angle = 10.0
+range = 150.0
+particle_lifetime = 0.5
+particle_amount = 10

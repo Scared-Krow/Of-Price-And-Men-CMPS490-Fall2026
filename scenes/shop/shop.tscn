@@ -44,7 +44,7 @@ grow_horizontal = 0
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="Button" type="Button" parent="." unique_id=1975271660]
+[node name="Town" type="Button" parent="." unique_id=1975271660]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -54,4 +54,16 @@ offset_right = 150.0
 grow_vertical = 0
 text = "Back to Town"
 
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[node name="UpgradeButton" type="Button" parent="." unique_id=1796367220]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 157.0
+offset_top = -75.0
+offset_right = 307.0
+grow_vertical = 0
+text = "Upgrade Towers"
+
+[connection signal="pressed" from="Town" to="." method="_on_town_button_pressed"]
+[connection signal="pressed" from="UpgradeButton" to="." method="_on_upgrade_button_pressed"]

@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cm0emoda801d0" path="res://units/tower.tscn" id="1_6jtlm"]
 [ext_resource type="Script" uid="uid://ch2kbnpy2dfvx" path="res://units/dullahan/dullahan.gd" id="2_texuj"]
 [ext_resource type="PackedScene" uid="uid://ca4geuvove6j7" path="res://units/dullahan/dullahan_cone.tscn" id="3_texuj"]
-[ext_resource type="Texture2D" uid="uid://cwg6nruxom32o" path="res://units/dullahan/dullahan.png" id="4_jcryj"]
+[ext_resource type="Texture2D" uid="uid://c0fjlc60nv1pl" path="res://units/dullahan/Dullahan_Sprite_1.png" id="4_texuj"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6tfn6"]
 radius = 120.0
@@ -13,7 +13,9 @@ script = ExtResource("2_texuj")
 projectile_scene = ExtResource("3_texuj")
 
 [node name="Sprite2D" parent="." index="0" unique_id=261321447]
-texture = ExtResource("4_jcryj")
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("4_texuj")
+offset = Vector2(100, -150)
 
 [node name="CollisionShape2D" parent="EnemyDetection" parent_id_path=PackedInt32Array(1337659717) index="0" unique_id=1555958873]
 shape = SubResource("CircleShape2D_6tfn6")

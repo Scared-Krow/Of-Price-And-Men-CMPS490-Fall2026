@@ -4,6 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://bs7l2xvfispye" path="res://units/brigand/brigand_cone.tscn" id="2_mcws6"]
 [ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="3_w7b8t"]
 [ext_resource type="PackedScene" uid="uid://dn2xoivau2keb" path="res://units/brigand/brigand.tscn" id="4_mcws6"]
+[ext_resource type="Script" uid="uid://cg6q8sgoliruy" path="res://units/tower_upgrade.gd" id="5_slf52"]
+[ext_resource type="Resource" uid="uid://dekdaf7jugot3" path="res://units/brigand/upgrades/buckshot.tres" id="6_llenl"]
+[ext_resource type="Resource" uid="uid://bkja2ypwe4wj5" path="res://units/brigand/upgrades/slugs.tres" id="7_daekr"]
+[ext_resource type="Resource" uid="uid://2mb466yefxxc" path="res://units/brigand/upgrades/incendiary_rounds.tres" id="8_daekr"]
 
 [resource]
 script = ExtResource("3_w7b8t")
@@ -11,9 +15,13 @@ tower_name = "Brigand"
 tower_scene = ExtResource("4_mcws6")
 projectile_scene = ExtResource("2_mcws6")
 icon = ExtResource("1_7aop6")
+description = "High physical damage AOE unit. Has to reload every 2 shots. Shots penetrate 25% of enemy's armor"
 cost = 135
 shop_price = 160
 attack_range = 140.0
-damage = 13.0
+damage = 11.0
 fire_rate = 0.4
+level_range_increase = 0.0
+level_fire_rate_decrease = 0.05
+upgrades = Array[ExtResource("5_slf52")]([ExtResource("6_llenl"), ExtResource("7_daekr"), ExtResource("8_daekr")])
 metadata/_custom_type_script = "uid://due11tvsoee1"

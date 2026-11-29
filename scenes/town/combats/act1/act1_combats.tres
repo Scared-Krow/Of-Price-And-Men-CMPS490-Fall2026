@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TownOption" format=3 uid="uid://621454oq8rvr"]
+
+[ext_resource type="Script" uid="uid://baj3w288t2prf" path="res://scenes/town/resources/town_option.gd" id="1_1x5vy"]
+[ext_resource type="PackedScene" uid="uid://cwq6b3fge6fld" path="res://levels/combat_levels/test_level.tscn" id="1_obuar"]
+[ext_resource type="PackedScene" uid="uid://b6bvq0fi2l38o" path="res://levels/combat_levels/test_level_2.tscn" id="2_obuar"]
+[ext_resource type="PackedScene" uid="uid://dlhwau4yl7p0j" path="res://levels/combat_levels/combat3.tscn" id="3_lc7tq"]
+[ext_resource type="PackedScene" uid="uid://dy2tbhwyvak1r" path="res://levels/combat_levels/combat4.tscn" id="4_qhibm"]
+
+[resource]
+script = ExtResource("1_1x5vy")
+option_name = "Normal Combat"
+is_combat = true
+weight = 100.0
+scene_pool = Array[PackedScene]([ExtResource("1_obuar"), ExtResource("2_obuar"), ExtResource("3_lc7tq"), ExtResource("4_qhibm")])
+metadata/_custom_type_script = "uid://baj3w288t2prf"

@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://c3ol6pagutw3u"]
 
 [ext_resource type="Script" uid="uid://cqf5rpdl1a3sx" path="res://scenes/town/town_select.gd" id="1_saihw"]
-[ext_resource type="PackedScene" uid="uid://drl5e2sdjptga" path="res://levels/test_scene.tscn" id="2_4pdk5"]
-[ext_resource type="PackedScene" uid="uid://fgj1nepy614" path="res://levels/level_preset2.tscn" id="3_dnhhy"]
 [ext_resource type="Script" uid="uid://baj3w288t2prf" path="res://scenes/town/resources/town_option.gd" id="3_e18ct"]
+[ext_resource type="Resource" uid="uid://621454oq8rvr" path="res://scenes/town/combats/act1/act1_combats.tres" id="3_j1xdx"]
+[ext_resource type="Resource" uid="uid://80xtxhu53bjd" path="res://scenes/town/combats/bosses/boss_wretched.tres" id="4_dnhhy"]
 [ext_resource type="Resource" uid="uid://7t62xaoiixet" path="res://scenes/town/resources/rest.tres" id="4_whtft"]
 [ext_resource type="Resource" uid="uid://dej771itb1xat" path="res://scenes/town/resources/event.tres" id="5_j1xdx"]
 [ext_resource type="Resource" uid="uid://5gqu2orjh65" path="res://scenes/town/resources/expedition.tres" id="6_dnhhy"]
@@ -13,7 +13,8 @@
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_saihw")
-combat_scenes = Array[PackedScene]([ExtResource("2_4pdk5"), ExtResource("3_dnhhy")])
+act_1_combat = Array[ExtResource("3_e18ct")]([ExtResource("3_j1xdx")])
+act_1_boss = Array[ExtResource("3_e18ct")]([ExtResource("4_dnhhy")])
 other_options = Array[ExtResource("3_e18ct")]([ExtResource("4_whtft"), ExtResource("5_j1xdx"), ExtResource("6_dnhhy"), ExtResource("7_ymldi")])
 
 [node name="Label" type="Label" parent="." unique_id=597791699]
@@ -30,6 +31,7 @@ offset_left = 1880.0
 offset_right = 1920.0
 offset_bottom = 23.0
 grow_horizontal = 0
+horizontal_alignment = 2
 
 [node name="OptionContainer" type="VBoxContainer" parent="." unique_id=2128053851]
 layout_mode = 0

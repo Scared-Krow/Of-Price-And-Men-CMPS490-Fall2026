@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SnakeBite" format=3 uid="uid://dqndgagwjwo6e"]
+
+[ext_resource type="Script" uid="uid://exdpf4x4i4d5" path="res://units/gorgon/upgrades/snake_bite.gd" id="1_ymj2v"]
+[ext_resource type="Resource" uid="uid://s773omxa06n1" path="res://scenes/status_effects/resources/venom.tres" id="2_hj1im"]
+
+[resource]
+script = ExtResource("1_ymj2v")
+status_effect = ExtResource("2_hj1im")
+upgrade_id = "snake_bite"
+upgrade_name = "Snake Bite"
+description = "Enemies petrified are inflicted with venom"
+upgrade_cost = 125
+metadata/_custom_type_script = "uid://cg6q8sgoliruy"

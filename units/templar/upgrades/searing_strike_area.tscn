@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cmpbacfstjcfs"]
+
+[ext_resource type="PackedScene" uid="uid://dwf8kduvnxeoq" path="res://projectiles/area.tscn" id="1_f06fi"]
+[ext_resource type="Script" uid="uid://cd1skpcgd35kk" path="res://units/templar/upgrades/searing_strike_area.gd" id="2_tqoxh"]
+[ext_resource type="PackedScene" uid="uid://omu0qc4uj2hn" path="res://units/templar/upgrades/searing_strike_visual.tscn" id="3_tqoxh"]
+[ext_resource type="Script" uid="uid://3pw2vqo7u8s3" path="res://scenes/status_effects/statuseffect.gd" id="4_13noh"]
+[ext_resource type="Resource" uid="uid://b08qu0oe65ltr" path="res://scenes/status_effects/resources/fire.tres" id="5_277c5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d4uhg"]
+radius = 85.0
+
+[node name="Area2D" unique_id=764382719 instance=ExtResource("1_f06fi")]
+script = ExtResource("2_tqoxh")
+bullet_trail = ExtResource("3_tqoxh")
+status_effects = Array[ExtResource("4_13noh")]([ExtResource("5_277c5")])
+
+[node name="CollisionShape2D" parent="." index="0" unique_id=1851306212]
+shape = SubResource("CircleShape2D_d4uhg")
+
+[node name="Firerate" parent="." index="1" unique_id=1165572644]
+wait_time = 0.1

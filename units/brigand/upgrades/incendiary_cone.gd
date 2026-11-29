@@ -1,0 +1,39 @@
+extends ConeTarget
+
+var resistance_penetration: float = 0.25
+
+var damage_type := Data.DamageType.PHYSICAL
+
+@export var bullet_trail: PackedScene
+@export var status_effect: StatusEffect
+
+func _ready() -> void:
+	area_entered.connect(_on_area_entered)
+	super._ready()
+	
+	if bullet_trail != null:
+		var visual = bullet_trail.instantiate()
+	
+		get_tree().current_scene.add_child(visual)
+
+		visual.setup(
+			global_position - Vector2.RIGHT.rotated(global_rotation),
+			Vector2.RIGHT.rotated(global_rotation)
+		)
+
+
+
+func _on_area_entered(area: Area2D) -> void:
+	if area.get("flying") == true:
+		return
+	if not area.has_method("take_damage"):
+		return
+
+	area.take_damage(
+		damage,
+		damage_type,
+		resistance_penetration,
+	)
+	
+	if status_effect != null and area.has_method("apply_status_effect"):
+		area.apply_status_effect(status_effect)

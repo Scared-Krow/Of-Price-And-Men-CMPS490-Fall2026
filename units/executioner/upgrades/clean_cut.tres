@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CleanCut" format=3 uid="uid://c2yyl4hlw88cv"]
+
+[ext_resource type="Script" uid="uid://bf3ofrjqc1wt0" path="res://units/executioner/upgrades/clean_cut.gd" id="1_6wr4t"]
+[ext_resource type="Resource" uid="uid://cmnlptlktklc6" path="res://units/executioner/upgrades/clean_cut_status.tres" id="2_oecf7"]
+
+[resource]
+script = ExtResource("1_6wr4t")
+status_effect = ExtResource("2_oecf7")
+upgrade_id = "clean_cut"
+upgrade_name = "Clean Cut"
+description = "Increases execution threshold to 50%"
+upgrade_cost = 150
+metadata/_custom_type_script = "uid://cg6q8sgoliruy"

@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://cwq6b3fge6fld"]
+
+[ext_resource type="Script" uid="uid://dss3wqvwlvlde" path="res://levels/level.gd" id="1_83bl0"]
+[ext_resource type="Texture2D" uid="uid://p4tboj04wcch" path="res://backgrounds/test2.png" id="2_sqbfn"]
+[ext_resource type="Script" uid="uid://bc5vq0qalslp3" path="res://enemies/enemy spawner/wave_spawner.gd" id="3_trt88"]
+[ext_resource type="Resource" uid="uid://b0q1kmxkq2yku" path="res://levels/level_resources/test2.tres" id="4_y2uph"]
+[ext_resource type="PackedScene" uid="uid://5qdb7ofn4oif" path="res://levels/TowerPlacement.tscn" id="5_agc3g"]
+[ext_resource type="Script" uid="uid://bc4lj8ybtut7s" path="res://levels/tower_placement_region.gd" id="6_rksbn"]
+[ext_resource type="Script" uid="uid://cw6g54piyvhk0" path="res://units/towerstats.gd" id="7_ipdxo"]
+[ext_resource type="Script" uid="uid://bdbdpabwuppup" path="res://enemies/enemy spawner/upcoming.gd" id="7_sqbfn"]
+[ext_resource type="PackedScene" uid="uid://cmkcbsmyonlyv" path="res://UI/inventory.tscn" id="8_un362"]
+[ext_resource type="PackedScene" uid="uid://d1vm754t68mh0" path="res://UI/goldcounter.tscn" id="9_av1n8"]
+
+[sub_resource type="Curve2D" id="Curve2D_wkb0e"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1433, 1121, -15.7300005, 84.700005, 15.7300005, -84.700005, 1483, 907, 12.1, 79.200005, -12.1, -79.200005, 1476, 702, 30.800001, 28.6, -30.800001, -28.6, 1380, 525, 52.800003, 26.400002, -52.800003, -26.400002, 1235, 424, 62.7, 8.8, -62.7, -8.8, 1043, 381, 0, 0, 0, 0, 788, 388, 104.5, -8.8, -104.5, 8.8, 478, 424, 34.1, 28.6, -34.1, -28.6, 279, 381, 20.900002, 51.700005, -20.900002, -51.700005, 150, 212, -3.3000002, 192.5, 3.3000002, -192.5, 103, -40)
+}
+point_count = 11
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_872k3"]
+
+[node name="Node2D" type="Node2D" unique_id=584188943]
+script = ExtResource("1_83bl0")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=342513248]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_sqbfn")
+
+[node name="WaveSpawner" type="Node2D" parent="." unique_id=1996066738 node_paths=PackedStringArray("path", "next_wave_button")]
+script = ExtResource("3_trt88")
+level_data = ExtResource("4_y2uph")
+path = NodePath("../Path2D")
+next_wave_button = NodePath("../UI/Button")
+
+[node name="Path2D" type="Path2D" parent="." unique_id=1924920974]
+curve = SubResource("Curve2D_wkb0e")
+
+[node name="Towers" type="Node2D" parent="." unique_id=2120860058]
+
+[node name="Projectiles" type="Node2D" parent="." unique_id=527719263]
+
+[node name="TowerPlacement" parent="." unique_id=1720227169 node_paths=PackedStringArray("tower_parent", "placement_regions") instance=ExtResource("5_agc3g")]
+custom_minimum_size = Vector2(1920, 1080)
+offset_right = 0.0
+offset_bottom = 0.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+tower_parent = NodePath("../Towers")
+placement_regions = [NodePath("../Placement Regions/Polygon2D"), NodePath("../Placement Regions/Polygon2D2")]
+
+[node name="Placement Regions" type="Node2D" parent="." unique_id=1098893478]
+
+[node name="Polygon2D" type="Polygon2D" parent="Placement Regions" unique_id=1378395634]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-6, -2, 58, -2, 72, 159, 146, 316, 245, 423, 410, 475, 793, 438, 1086, 437, 1268, 496, 1380, 605, 1440, 756, 1429, 932, 1385, 1079, 713, 1080, -6, 1082)
+script = ExtResource("6_rksbn")
+
+[node name="Polygon2D2" type="Polygon2D" parent="Placement Regions" unique_id=1716564272]
+position = Vector2(334, 7)
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(1581, -3, -197, -4, -167, 105, -129, 212, -43, 312, 79, 364, 607, 330, 767, 324, 898, 358, 1009, 417, 1125, 518, 1188, 634, 1209, 823, 1170, 1071, 1580, 1071)
+script = ExtResource("6_rksbn")
+
+[node name="UI" type="Control" parent="." unique_id=69827143]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="UI" unique_id=916614225]
+
+[node name="Upcoming" type="PanelContainer" parent="UI/CanvasLayer" unique_id=978517910]
+custom_minimum_size = Vector2(75, 75)
+offset_left = 1500.0
+offset_top = 975.0
+offset_right = 1575.0
+offset_bottom = 1050.0
+script = ExtResource("7_sqbfn")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/CanvasLayer/Upcoming" unique_id=642488710]
+layout_mode = 2
+
+[node name="TowerStats" type="Panel" parent="UI/CanvasLayer" unique_id=990104039]
+offset_left = 960.0
+offset_top = 1000.0
+offset_right = 1000.0
+offset_bottom = 1040.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_872k3")
+script = ExtResource("7_ipdxo")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/CanvasLayer/TowerStats" unique_id=1415203056]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 50
+
+[node name="Name" type="Label" parent="UI/CanvasLayer/TowerStats/HBoxContainer" unique_id=997845239]
+layout_mode = 2
+
+[node name="Range" type="Label" parent="UI/CanvasLayer/TowerStats/HBoxContainer" unique_id=996739201]
+layout_mode = 2
+
+[node name="Damage" type="Label" parent="UI/CanvasLayer/TowerStats/HBoxContainer" unique_id=155965709]
+layout_mode = 2
+
+[node name="Firerate" type="Label" parent="UI/CanvasLayer/TowerStats/HBoxContainer" unique_id=2089718655]
+layout_mode = 2
+
+[node name="Inventory" parent="UI" unique_id=695498962 instance=ExtResource("8_un362")]
+layout_mode = 1
+offset_left = 1700.0
+offset_right = 1850.0
+offset_bottom = 50.0
+
+[node name="GoldCounter" parent="UI" unique_id=553016423 instance=ExtResource("9_av1n8")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 269.0
+offset_bottom = 80.0
+
+[node name="Button" type="Button" parent="UI" unique_id=916600916]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1770.0
+offset_top = 1010.0
+text = "Next Wave"

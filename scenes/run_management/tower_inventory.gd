@@ -1,7 +1,8 @@
+
 class_name TowerInventory
 extends RefCounted
 
-var towers: Array[TowerData] = []
+var towers: Array[TowerProgress] = []
 
 var max_towers: int
 
@@ -11,38 +12,75 @@ var current_towers: int:
 		return towers.size()
 
 
-func add_tower(tower: TowerData) -> bool:
-	if current_towers >= max_towers:
+func add_tower(progress: TowerProgress) -> bool:
+	if is_full():
 		return false
 
-	towers.append(tower)
-	current_towers += 1
+	if progress == null:
+		return false
+
+	if has_tower_data(progress.tower_data):
+		return false
+
+	towers.append(progress)
 	return true
 
-#adds multiple, couldve maybe just made it the same as add_tower but idk
-func add_towers(new_towers: Array[TowerData]) -> bool:
+
+func add_towers(new_towers: Array[TowerProgress]) -> bool:
 	if current_towers + new_towers.size() > max_towers:
 		return false
 
-	for tower in new_towers:
-		towers.append(tower)
-		current_towers += 1
+	for progress in new_towers:
+		if progress == null:
+			return false
+
+		if has_tower_data(progress.tower_data):
+			return false
+
+	for progress in new_towers:
+		towers.append(progress)
 
 	return true
 
-func remove_tower(tower: TowerData):
-	towers.erase(tower)
-	current_towers -= 1
+
+func remove_tower_by_data(tower_data: TowerData) -> bool:
+	for progress in towers:
+		if progress.tower_data == tower_data:
+			towers.erase(progress)
+			return true
+
+	return false
+	
+func remove_tower(progress: TowerProgress) -> bool:
+	var index := towers.find(progress)
+
+	if index == -1:
+		return false
+
+	towers.remove_at(index)
+	return true
+
+func has_tower_data(tower_data: TowerData) -> bool:
+	for progress in towers:
+		if progress.tower_data == tower_data:
+			return true
+
+	return false
 
 
-func has_tower(tower: TowerData) -> bool:
-	return tower in towers
+func has_tower(progress: TowerProgress) -> bool:
+	return progress in towers
 
-#is the tower inventory full?
+
 func is_full() -> bool:
 	return current_towers >= max_towers
 
 
-#is towers full?
 func has_space() -> bool:
 	return current_towers < max_towers
+
+
+func award_exp(amount: int = 1) -> void:
+	for progress in towers:
+		if progress.gain_exp(amount):
+			pass

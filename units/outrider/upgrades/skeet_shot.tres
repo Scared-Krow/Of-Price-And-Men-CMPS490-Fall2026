@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkeetShot" format=3 uid="uid://3bkyksqd7hvf"]
+
+[ext_resource type="Script" uid="uid://dvfs2nm25bcps" path="res://units/outrider/upgrades/skeet_shot.gd" id="1_0ds5b"]
+
+[resource]
+script = ExtResource("1_0ds5b")
+upgrade_id = "skeet_shot"
+upgrade_name = "Skeet Shot"
+description = "Adds bonus damage to flying targets"
+upgrade_cost = 75
+metadata/_custom_type_script = "uid://cg6q8sgoliruy"

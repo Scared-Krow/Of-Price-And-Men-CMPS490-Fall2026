@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://v8ksk3gvpdpl" path="res://units/lycanthrope/lycanthrope_cone.tscn" id="2_rqd0c"]
 [ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="3_6kq32"]
 [ext_resource type="PackedScene" uid="uid://kx4ypa47hkp7" path="res://units/lycanthrope/lycanthrope.tscn" id="4_fnhmx"]
+[ext_resource type="Script" uid="uid://cg6q8sgoliruy" path="res://units/tower_upgrade.gd" id="5_fnhmx"]
+[ext_resource type="Resource" uid="uid://dshroxlvy1lbm" path="res://units/lycanthrope/upgrades/rip_and_tear.tres" id="6_aumi8"]
+[ext_resource type="Resource" uid="uid://ruiits4o3ll" path="res://units/lycanthrope/upgrades/moonlight.tres" id="7_h1mod"]
 
 [resource]
 script = ExtResource("3_6kq32")
@@ -11,9 +14,14 @@ tower_name = "Lycanthrope"
 tower_scene = ExtResource("4_fnhmx")
 projectile_scene = ExtResource("2_rqd0c")
 icon = ExtResource("1_rqd0c")
-cost = 90
-shop_price = 115
-attack_range = 100.0
+description = "High damage physical AOE unit"
+cost = 130
+shop_price = 155
+attack_range = 110.0
 damage = 8.0
 fire_rate = 0.6
+level_damage_increase = 0.5
+level_range_increase = 0.0
+level_fire_rate_decrease = 0.05
+upgrades = Array[ExtResource("5_fnhmx")]([ExtResource("6_aumi8"), ExtResource("7_h1mod")])
 metadata/_custom_type_script = "uid://due11tvsoee1"

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://d2ffhs6tj7ibq"]
+
+[ext_resource type="Script" uid="uid://bg6f2dgjmaycy" path="res://levels/level_resources/level_waves.gd" id="1_lsnp3"]
+[ext_resource type="Script" uid="uid://blkf8hebnoxs" path="res://enemies/enemy spawner/wave.gd" id="2_bpliu"]
+[ext_resource type="Script" uid="uid://kbt1uabfsis2" path="res://enemies/enemy spawner/enemy_spawn_info.gd" id="3_4pg3g"]
+[ext_resource type="PackedScene" uid="uid://dw024e0xkpijq" path="res://enemies/enemy_types/assassin/shifter.tscn" id="4_muuyc"]
+[ext_resource type="PackedScene" uid="uid://cqsga7iyfuq1f" path="res://enemies/bosses/wretched/wretched.tscn" id="4_twc81"]
+
+[sub_resource type="Resource" id="Resource_i1hn8"]
+script = ExtResource("3_4pg3g")
+enemy_scenes = Array[PackedScene]([ExtResource("4_muuyc")])
+enemy_amounts = Array[int]([5])
+metadata/_custom_type_script = "uid://kbt1uabfsis2"
+
+[sub_resource type="Resource" id="Resource_il3j2"]
+script = ExtResource("3_4pg3g")
+enemy_scenes = Array[PackedScene]([ExtResource("4_twc81")])
+enemy_amounts = Array[int]([1])
+metadata/_custom_type_script = "uid://kbt1uabfsis2"
+
+[sub_resource type="Resource" id="Resource_3yas8"]
+script = ExtResource("2_bpliu")
+groups = Array[ExtResource("3_4pg3g")]([SubResource("Resource_i1hn8"), SubResource("Resource_il3j2")])
+metadata/_custom_type_script = "uid://blkf8hebnoxs"
+
+[resource]
+script = ExtResource("1_lsnp3")
+waves = Array[ExtResource("2_bpliu")]([SubResource("Resource_3yas8")])
+metadata/_custom_type_script = "uid://bg6f2dgjmaycy"

@@ -11,7 +11,7 @@ func setup(data: TowerGroupData) -> void:
 	$Button/VBoxContainer/GroupName.text = data.group_name
 	
 	for tower in data.towers:
-		# create tower display
+		#later create tower display
 		pass
 
 

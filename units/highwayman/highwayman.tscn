@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cm0emoda801d0" path="res://units/tower.tscn" id="1_a4htu"]
 [ext_resource type="Script" uid="uid://vibrx47burut" path="res://units/highwayman/highwayman.gd" id="2_rgl8k"]
 [ext_resource type="PackedScene" uid="uid://c54djij6333q8" path="res://units/highwayman/highwayman_bullet.tscn" id="3_8xfw2"]
-[ext_resource type="Texture2D" uid="uid://yn8wyw3037db" path="res://units/highwayman/tower3.png" id="4_8xfw2"]
+[ext_resource type="Texture2D" uid="uid://b3m0rrvnpk6xc" path="res://units/highwayman/Highwayman_Sprite_1.png" id="4_8xfw2"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nylt7"]
 radius = 150.0
@@ -11,8 +11,10 @@ radius = 150.0
 [node name="HighwayMan" unique_id=1588559361 instance=ExtResource("1_a4htu")]
 script = ExtResource("2_rgl8k")
 projectile_scene = ExtResource("3_8xfw2")
+can_see_fliers = true
 
 [node name="Sprite2D" parent="." index="0" unique_id=261321447]
+scale = Vector2(0.08, 0.08)
 texture = ExtResource("4_8xfw2")
 
 [node name="EnemyDetection" parent="." index="1" unique_id=1337659717]

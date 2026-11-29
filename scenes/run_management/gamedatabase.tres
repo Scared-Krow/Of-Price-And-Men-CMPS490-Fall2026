@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="GameDatabase" format=3 uid="uid://bakgssamkgmk6"]
+
+[ext_resource type="Script" uid="uid://bc4y3xsao5x7e" path="res://scenes/shop/item_data.gd" id="1_tyhir"]
+[ext_resource type="Resource" uid="uid://dy1cr26wkh41f" path="res://scenes/shop/items/test_item.tres" id="2_0pgg8"]
+[ext_resource type="Script" uid="uid://dygfm6lgomknr" path="res://scenes/run_management/gamedatabase.gd" id="3_yrt10"]
+[ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="4_3gct8"]
+[ext_resource type="Resource" uid="uid://c7o7qdsfiswmg" path="res://units/bishop/bishop.tres" id="5_pp75k"]
+[ext_resource type="Resource" uid="uid://gcxm1wqw1j0p" path="res://units/brigand/brigand.tres" id="6_0dd68"]
+[ext_resource type="Resource" uid="uid://8ujqrx23m0lb" path="res://units/deacon/deacon.tres" id="7_qi6u1"]
+[ext_resource type="Resource" uid="uid://v1uypiwh1k6m" path="res://units/dhampir/dhampir.tres" id="8_e2nf1"]
+[ext_resource type="Resource" uid="uid://cu1mcw7o42j3q" path="res://units/dullahan/dullahan.tres" id="9_hnw43"]
+[ext_resource type="Resource" uid="uid://bah2w8bcj1fa" path="res://units/executioner/executioner.tres" id="10_p4buk"]
+[ext_resource type="Resource" uid="uid://bxkupxwxoipru" path="res://units/gorgon/gorgon.tres" id="11_v465m"]
+[ext_resource type="Resource" uid="uid://ck524jw7t1cs1" path="res://units/highwayman/highwayman.tres" id="12_hoakd"]
+[ext_resource type="Resource" uid="uid://3whu2in55p64" path="res://units/incubus/incubus.tres" id="13_rbevw"]
+[ext_resource type="Resource" uid="uid://y24m3tus1o7v" path="res://units/lycanthrope/lycanthrope.tres" id="14_x5xiy"]
+[ext_resource type="Resource" uid="uid://niokfk8yyay7" path="res://units/outrider/outrider.tres" id="15_fp5je"]
+[ext_resource type="Resource" uid="uid://be53p7x05uwo" path="res://units/templar/templar.tres" id="16_kxtnu"]
+
+[resource]
+script = ExtResource("3_yrt10")
+towers = Array[ExtResource("4_3gct8")]([ExtResource("5_pp75k"), ExtResource("6_0dd68"), ExtResource("7_qi6u1"), ExtResource("8_e2nf1"), ExtResource("9_hnw43"), ExtResource("10_p4buk"), ExtResource("11_v465m"), ExtResource("12_hoakd"), ExtResource("13_rbevw"), ExtResource("14_x5xiy"), ExtResource("15_fp5je"), ExtResource("16_kxtnu")])
+common_items = Array[ExtResource("1_tyhir")]([ExtResource("2_0pgg8")])
+uncommon_items = Array[ExtResource("1_tyhir")]([ExtResource("2_0pgg8")])
+rare_items = Array[ExtResource("1_tyhir")]([ExtResource("2_0pgg8")])
+metadata/_custom_type_script = "uid://dygfm6lgomknr"

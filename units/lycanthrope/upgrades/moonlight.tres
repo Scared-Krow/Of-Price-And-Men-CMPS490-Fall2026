@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Moonlight" format=3 uid="uid://ruiits4o3ll"]
+
+[ext_resource type="PackedScene" uid="uid://l5om23igelt6" path="res://units/lycanthrope/upgrades/moonlight_area.tscn" id="1_4xcbj"]
+[ext_resource type="Script" uid="uid://bor0mxrbrgi37" path="res://units/lycanthrope/upgrades/moonlight.gd" id="2_4xcbj"]
+
+[resource]
+script = ExtResource("2_4xcbj")
+projectile_scene = ExtResource("1_4xcbj")
+upgrade_id = "moonlight"
+upgrade_name = "Moonlight"
+description = "Every 3 seconds, unleash a howl that applies slow and reduces physical resistance"
+upgrade_cost = 200
+metadata/_custom_type_script = "uid://cg6q8sgoliruy"

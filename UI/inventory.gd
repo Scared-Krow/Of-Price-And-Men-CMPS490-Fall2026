@@ -13,8 +13,8 @@ func refresh_inventory() -> void:
 	for child in grid.get_children():
 		child.queue_free()
 
-	for tower_data in RunManager.inventory.towers:
+	for tower_progress in RunManager.inventory.towers:
 		var slot: TowerSlot = slot_scene.instantiate()
 
-		slot.tower_data = tower_data
+		slot.tower_progress = tower_progress
 		grid.add_child(slot)

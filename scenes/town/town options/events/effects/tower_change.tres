@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="TowerChange" format=3 uid="uid://wq8143f0m8m"]
+
+[ext_resource type="Script" uid="uid://co2pw0yuc2j7i" path="res://scenes/town/town options/events/effects/tower_change.gd" id="1_wf6x3"]
+[ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="2_1ln7n"]
+
+[resource]
+script = ExtResource("1_wf6x3")
+metadata/_custom_type_script = "uid://bl2xxtmapgt14"

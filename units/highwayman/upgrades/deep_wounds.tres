@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Crumble" format=3 uid="uid://dbbwg4wmvanoh"]
+
+[ext_resource type="Script" uid="uid://dmjl4llkmhvln" path="res://units/highwayman/upgrades/deep_wounds.gd" id="1_ciq6q"]
+[ext_resource type="Resource" uid="uid://dxjhr77h0yq3e" path="res://scenes/status_effects/resources/slow.tres" id="2_d4v4w"]
+
+[resource]
+script = ExtResource("1_ciq6q")
+status_effect = ExtResource("2_d4v4w")
+upgrade_id = "deep_wounds"
+upgrade_name = "Deep Wounds"
+description = "Bleeding enemies are also slowed"
+upgrade_cost = 175
+metadata/_custom_type_script = "uid://cg6q8sgoliruy"

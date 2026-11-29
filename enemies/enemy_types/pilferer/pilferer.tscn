@@ -5,14 +5,15 @@
 [ext_resource type="Script" uid="uid://bt6lyj1r3mvxk" path="res://enemies/enemy_types/pilferer/pilferer.gd" id="2_ev2bc"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_r5xb8"]
-radius = 25.0
+radius = 20.0
 
 [node name="Area2D" unique_id=979552955 instance=ExtResource("1_ruk0u")]
 script = ExtResource("2_ev2bc")
-max_health = 16
-speed = 225.0
-gold_reward = 2
-gold_penalty = 25
+enemy_name = "Pilferer"
+max_health = 16.0
+speed = 250.0
+gold_reward = 5
+gold_penalty = 50
 
 [node name="Sprite2D" parent="." index="0" unique_id=21892424]
 position = Vector2(0, 2)

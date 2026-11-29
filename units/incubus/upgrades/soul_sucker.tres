@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DeepWounds" format=3 uid="uid://de6ifupxng8sx"]
+
+[ext_resource type="Script" uid="uid://dmnpw0fxlr830" path="res://units/incubus/upgrades/soul_sucker.gd" id="1_afjd8"]
+[ext_resource type="Resource" uid="uid://cu8f4rhfqp8pd" path="res://units/incubus/upgrades/soul_sucker_status.tres" id="2_eihee"]
+
+[resource]
+script = ExtResource("1_afjd8")
+status_effect = ExtResource("2_eihee")
+upgrade_id = "soul_sucker"
+upgrade_name = "Soul Sucker"
+description = "Attacks also reduce enemy mystic resistance"
+upgrade_cost = 150
+metadata/_custom_type_script = "uid://cg6q8sgoliruy"

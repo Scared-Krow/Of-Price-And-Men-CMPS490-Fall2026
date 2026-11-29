@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dx5q52mpuli0l"]
+
+[ext_resource type="PackedScene" uid="uid://bl0dyto7pwnra" path="res://projectiles/cone.tscn" id="1_fbv8r"]
+[ext_resource type="Script" uid="uid://c7bvyxtqr6dde" path="res://units/executioner/executioner_cone.gd" id="2_riodl"]
+[ext_resource type="Resource" uid="uid://b8sby5dliul6t" path="res://scenes/status_effects/resources/execute.tres" id="3_83e2g"]
+[ext_resource type="PackedScene" uid="uid://vewy5ge4of08" path="res://units/executioner/executioner_cone_visual.tscn" id="3_pd7gi"]
+[ext_resource type="Script" uid="uid://3pw2vqo7u8s3" path="res://scenes/status_effects/statuseffect.gd" id="4_22lvv"]
+
+[node name="Area2D" unique_id=764382719 instance=ExtResource("1_fbv8r")]
+script = ExtResource("2_riodl")
+bullet_trail = ExtResource("3_pd7gi")
+status_effects = Array[ExtResource("4_22lvv")]([ExtResource("3_83e2g")])
+arc_offset = 35.0
+
+[node name="CollisionPolygon2D" parent="." index="0" unique_id=1070628572]
+rotation = -1.5707964
+scale = Vector2(20, 20)
+polygon = PackedVector2Array(0, 0, -3.5, 5.5, 3.5, 5.5)

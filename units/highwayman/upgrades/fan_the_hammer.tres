@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="FanTheHammer" format=3 uid="uid://dref7f3vnshbc"]
+
+[ext_resource type="Script" uid="uid://cotxcb0pqo88k" path="res://units/highwayman/upgrades/fan_the_hammer.gd" id="1_o77xp"]
+
+[resource]
+script = ExtResource("1_o77xp")
+upgrade_id = "fan_the_hammer"
+upgrade_name = "Fan The Hammer"
+description = "Every 3 seconds, fire an additional 3 shots."
+upgrade_cost = 250
+metadata/_custom_type_script = "uid://cg6q8sgoliruy"

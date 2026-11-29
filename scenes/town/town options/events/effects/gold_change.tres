@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="GoldChange" format=3 uid="uid://ckb6noiesq6un"]
+
+[ext_resource type="Script" uid="uid://b34oyf3dx6wqd" path="res://scenes/town/town options/events/effects/gold_change.gd" id="1_74wfc"]
+
+[resource]
+script = ExtResource("1_74wfc")
+metadata/_custom_type_script = "uid://bl2xxtmapgt14"

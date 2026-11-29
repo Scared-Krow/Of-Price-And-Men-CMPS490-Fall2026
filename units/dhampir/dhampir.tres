@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bonip2go5kumy" path="res://units/dhampir/dhampir_knife.tscn" id="2_hmqot"]
 [ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="3_iqe6w"]
 [ext_resource type="PackedScene" uid="uid://b6kqc5gy6drxo" path="res://units/dhampir/dhampir.tscn" id="4_orbui"]
+[ext_resource type="Script" uid="uid://cg6q8sgoliruy" path="res://units/tower_upgrade.gd" id="5_orbui"]
 
 [resource]
 script = ExtResource("3_iqe6w")
@@ -11,9 +12,13 @@ tower_name = "Dhampir"
 tower_scene = ExtResource("4_orbui")
 projectile_scene = ExtResource("2_hmqot")
 icon = ExtResource("1_hmqot")
-cost = 75
-shop_price = 100
-attack_range = 175.0
-damage = 3.0
+description = "Fast attacking, low damage unit. Can hit 2 targets at once. Can see stealthed enemies."
+cost = 80
+shop_price = 105
+attack_range = 165.0
+damage = 3.5
 fire_rate = 0.4
+level_damage_increase = 0.5
+level_range_increase = 7.5
+level_fire_rate_decrease = 0.05
 metadata/_custom_type_script = "uid://due11tvsoee1"

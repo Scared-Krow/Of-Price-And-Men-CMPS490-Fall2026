@@ -5,11 +5,12 @@
 [ext_resource type="Resource" uid="uid://niokfk8yyay7" path="res://units/outrider/outrider.tres" id="3_sycc0"]
 [ext_resource type="Resource" uid="uid://gcxm1wqw1j0p" path="res://units/brigand/brigand.tres" id="4_nslgo"]
 [ext_resource type="Resource" uid="uid://ck524jw7t1cs1" path="res://units/highwayman/highwayman.tres" id="5_nslgo"]
+[ext_resource type="Resource" uid="uid://bah2w8bcj1fa" path="res://units/executioner/executioner.tres" id="6_qbx8l"]
 
 [resource]
 script = ExtResource("1_5v0qd")
 group_name = "Prowlers"
-towers = Array[ExtResource("2_88omp")]([ExtResource("3_sycc0"), ExtResource("4_nslgo"), ExtResource("5_nslgo")])
+towers = Array[ExtResource("2_88omp")]([ExtResource("3_sycc0"), ExtResource("4_nslgo"), ExtResource("5_nslgo"), ExtResource("6_qbx8l")])
 max_towers = 8
 starting_gold = 500
 metadata/_custom_type_script = "uid://cobhq3g31xc54"

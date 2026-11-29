@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b8p8owad46ldc"]
+
+[ext_resource type="PackedScene" uid="uid://bl0dyto7pwnra" path="res://projectiles/cone.tscn" id="1_c1slt"]
+[ext_resource type="Script" uid="uid://doogefgm6450e" path="res://units/bishop/upgrades/gods_wrath_cone.gd" id="2_lklpv"]
+[ext_resource type="PackedScene" uid="uid://ols3nx0jso6" path="res://units/bishop/upgrades/gods_wrath_visual.tscn" id="3_lklpv"]
+
+[node name="Area2D" unique_id=764382719 instance=ExtResource("1_c1slt")]
+script = ExtResource("2_lklpv")
+arc_offset = 0.0
+bullet_trail = ExtResource("3_lklpv")
+lifetime = 0.23
+
+[node name="CollisionPolygon2D" parent="." index="0" unique_id=1070628572]
+rotation = -1.5707964
+scale = Vector2(20, 20)
+polygon = PackedVector2Array(0, 0, -3.25, 9.35, 3.25, 9.35)

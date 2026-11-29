@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GodsWrath" format=3 uid="uid://btmlrrfkc7e5g"]
+
+[ext_resource type="PackedScene" uid="uid://b8p8owad46ldc" path="res://units/bishop/upgrades/gods_wrath_cone.tscn" id="1_jhard"]
+[ext_resource type="Script" uid="uid://c7emir1b5poxq" path="res://units/bishop/upgrades/gods_wrath.gd" id="2_jhard"]
+
+[resource]
+script = ExtResource("2_jhard")
+projectile_scene = ExtResource("1_jhard")
+projectile_damage = 25.0
+upgrade_id = "gods_wrath"
+upgrade_name = "God's Wrath"
+description = "Every 7 seconds, unleash a cone of immense spiritual energy"
+upgrade_cost = 250
+metadata/_custom_type_script = "uid://cg6q8sgoliruy"

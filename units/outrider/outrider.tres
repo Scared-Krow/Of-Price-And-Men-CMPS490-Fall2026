@@ -4,6 +4,10 @@
 [ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="2_m406h"]
 [ext_resource type="PackedScene" uid="uid://b53cs7cuvnniv" path="res://units/outrider/outrider_bullet.tscn" id="2_mkkll"]
 [ext_resource type="PackedScene" uid="uid://cnbiolky5kpu0" path="res://units/outrider/outrider.tscn" id="3_mkkll"]
+[ext_resource type="Script" uid="uid://cg6q8sgoliruy" path="res://units/tower_upgrade.gd" id="5_t85fu"]
+[ext_resource type="Resource" uid="uid://3bkyksqd7hvf" path="res://units/outrider/upgrades/skeet_shot.tres" id="6_pnnn2"]
+[ext_resource type="Resource" uid="uid://4bkj0qu2815b" path="res://units/outrider/upgrades/iron_sights.tres" id="7_3bruk"]
+[ext_resource type="Resource" uid="uid://dmfbfvg0ejdl6" path="res://units/outrider/upgrades/crackshot.tres" id="8_0e06w"]
 
 [resource]
 script = ExtResource("2_m406h")
@@ -11,9 +15,11 @@ tower_name = "Outrider"
 tower_scene = ExtResource("3_mkkll")
 projectile_scene = ExtResource("2_mkkll")
 icon = ExtResource("1_rbnup")
+description = "Standard single target, physical damage unit"
 cost = 75
 shop_price = 100
 attack_range = 200.0
 damage = 7.0
 fire_rate = 0.6
+upgrades = Array[ExtResource("5_t85fu")]([ExtResource("6_pnnn2"), ExtResource("7_3bruk"), ExtResource("8_0e06w")])
 metadata/_custom_type_script = "uid://due11tvsoee1"

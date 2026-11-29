@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dwjvn7gyvu0ty" path="res://units/deacon/deacon_area.tscn" id="2_fywqp"]
 [ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="3_tqkmp"]
 [ext_resource type="PackedScene" uid="uid://m33se00nikyi" path="res://units/deacon/deacon.tscn" id="4_mqey8"]
+[ext_resource type="Script" uid="uid://cg6q8sgoliruy" path="res://units/tower_upgrade.gd" id="5_fywqp"]
 
 [resource]
 script = ExtResource("3_tqkmp")
@@ -11,9 +12,12 @@ tower_name = "Deacon"
 tower_scene = ExtResource("4_mqey8")
 projectile_scene = ExtResource("2_fywqp")
 icon = ExtResource("1_d4uhg")
-cost = 70
-shop_price = 95
+description = "Low damage area support unit. All enemies caught in range are slowed by 30%"
+cost = 100
+shop_price = 125
 attack_range = 140.0
-damage = 1.0
+damage = 0.5
 fire_rate = 0.25
+level_damage_increase = 0.5
+level_fire_rate_decrease = 0.0
 metadata/_custom_type_script = "uid://due11tvsoee1"

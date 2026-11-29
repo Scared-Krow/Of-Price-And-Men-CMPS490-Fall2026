@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BanishMonsters" format=3 uid="uid://b64p73k4xfmrs"]
+
+[ext_resource type="Script" uid="uid://dj07yb8b5t2we" path="res://units/bishop/upgrades/banish_monsters.gd" id="1_srfsb"]
+
+[resource]
+script = ExtResource("1_srfsb")
+upgrade_id = "banish_monsters"
+upgrade_name = "Banish Monsters"
+description = "Deal 25% more damage to Unholy enemies"
+upgrade_cost = 100
+metadata/_custom_type_script = "uid://cg6q8sgoliruy"

@@ -31,6 +31,6 @@ func _on_area_entered(area: Area2D) -> void:
 		get_tree().current_scene.add_child(visual)
 
 		visual.setup(
-			global_position,
-			area.global_position
+			global_position - Vector2.RIGHT.rotated(global_rotation),
+			Vector2.RIGHT.rotated(global_rotation)
 		)

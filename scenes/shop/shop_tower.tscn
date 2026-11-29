@@ -40,4 +40,9 @@ size_flags_vertical = 6
 mouse_filter = 2
 stretch_mode = 4
 
+[node name="Description" type="Label" parent="Button/VBoxContainer" unique_id=1460053979]
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

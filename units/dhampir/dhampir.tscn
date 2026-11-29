@@ -11,6 +11,8 @@ radius = 175.0
 [node name="Dhampir" unique_id=1588559361 instance=ExtResource("1_lg08q")]
 script = ExtResource("2_ilnbt")
 projectile_scene = ExtResource("3_ilnbt")
+can_see_fliers = true
+can_see_stealthed = true
 
 [node name="Sprite2D" parent="." index="0" unique_id=261321447]
 texture = ExtResource("4_1o3vx")

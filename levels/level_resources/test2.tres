@@ -2,10 +2,42 @@
 
 [ext_resource type="Script" uid="uid://bg6f2dgjmaycy" path="res://levels/level_resources/level_waves.gd" id="1_tlwo8"]
 [ext_resource type="Script" uid="uid://blkf8hebnoxs" path="res://enemies/enemy spawner/wave.gd" id="2_tlwo8"]
-[ext_resource type="Resource" uid="uid://rb1pwcqjdyxc" path="res://levels/waves/Wave002.tres" id="3_tlwo8"]
+[ext_resource type="Script" uid="uid://kbt1uabfsis2" path="res://enemies/enemy spawner/enemy_spawn_info.gd" id="3_3yas8"]
+[ext_resource type="PackedScene" uid="uid://dydpuccf4bo0j" path="res://enemies/enemy_types/Shambler/shambler.tscn" id="4_il3j2"]
+[ext_resource type="PackedScene" uid="uid://f228i4clcwv0" path="res://enemies/enemy_types/jet/jet.tscn" id="5_pdyy6"]
+[ext_resource type="PackedScene" uid="uid://120w4cj5lg3w" path="res://enemies/enemy_types/rolly/rolly.tscn" id="6_il3j2"]
+
+[sub_resource type="Resource" id="Resource_tlwo8"]
+script = ExtResource("3_3yas8")
+enemy_scenes = Array[PackedScene]([ExtResource("4_il3j2")])
+enemy_amounts = Array[int]([1])
+metadata/_custom_type_script = "uid://kbt1uabfsis2"
+
+[sub_resource type="Resource" id="Resource_853q8"]
+script = ExtResource("3_3yas8")
+enemy_scenes = Array[PackedScene]([ExtResource("5_pdyy6")])
+enemy_amounts = Array[int]([5])
+initial_spawn_delay = 6.0
+metadata/_custom_type_script = "uid://kbt1uabfsis2"
+
+[sub_resource type="Resource" id="Resource_d860f"]
+script = ExtResource("2_tlwo8")
+groups = Array[ExtResource("3_3yas8")]([SubResource("Resource_tlwo8"), SubResource("Resource_853q8")])
+metadata/_custom_type_script = "uid://blkf8hebnoxs"
+
+[sub_resource type="Resource" id="Resource_x0mtr"]
+script = ExtResource("3_3yas8")
+enemy_scenes = Array[PackedScene]([ExtResource("6_il3j2"), ExtResource("5_pdyy6")])
+enemy_amounts = Array[int]([4, 4])
+metadata/_custom_type_script = "uid://kbt1uabfsis2"
+
+[sub_resource type="Resource" id="Resource_exrhv"]
+script = ExtResource("2_tlwo8")
+groups = Array[ExtResource("3_3yas8")]([SubResource("Resource_x0mtr")])
+metadata/_custom_type_script = "uid://blkf8hebnoxs"
 
 [resource]
 script = ExtResource("1_tlwo8")
-waves = Array[ExtResource("2_tlwo8")]([ExtResource("3_tlwo8"), ExtResource("3_tlwo8")])
-payout = 110
+waves = Array[ExtResource("2_tlwo8")]([SubResource("Resource_d860f"), SubResource("Resource_exrhv")])
+payout = 200
 metadata/_custom_type_script = "uid://bg6f2dgjmaycy"

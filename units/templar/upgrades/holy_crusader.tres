@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="HolyCrusader" format=3 uid="uid://nbgbjb5jx8ta"]
+
+[ext_resource type="PackedScene" uid="uid://b2c4rdh0a58fa" path="res://units/templar/upgrades/holy_crusader_area.tscn" id="1_37w1o"]
+[ext_resource type="Script" uid="uid://bwv5rnuyl5er" path="res://units/templar/upgrades/holy_crusader.gd" id="2_qjqof"]
+
+[resource]
+script = ExtResource("2_qjqof")
+projectile_scene = ExtResource("1_37w1o")
+upgrade_id = "holycrusader"
+upgrade_name = "Holy Crusader"
+description = "Changes damage type to Mystic"
+upgrade_cost = 100
+metadata/_custom_type_script = "uid://cg6q8sgoliruy"

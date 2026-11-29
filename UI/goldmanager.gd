@@ -44,7 +44,7 @@ func buy_item(item: ItemData) -> bool:
 	return true
 	
 #add towers
-func buy_tower(tower: TowerData) -> bool:
+func buy_tower(tower: TowerProgress) -> bool:
 	if not spend(tower.shop_price):
 		return false
 

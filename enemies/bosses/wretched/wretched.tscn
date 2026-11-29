@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cqsga7iyfuq1f"]
+
+[ext_resource type="PackedScene" uid="uid://bpssat05s1ddu" path="res://enemies/boss.tscn" id="1_8mk3r"]
+[ext_resource type="Script" uid="uid://bijfwqvwq74an" path="res://enemies/bosses/wretched/wretched.gd" id="2_h4ayd"]
+[ext_resource type="Texture2D" uid="uid://lt2vevtx01u5" path="res://enemies/bosses/wretched/boss.png" id="2_p1cgq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f22fv"]
+radius = 50.0
+
+[node name="Area2D" unique_id=979552955 instance=ExtResource("1_8mk3r")]
+script = ExtResource("2_h4ayd")
+enemy_name = "Wretched"
+type = 0
+max_health = 300.0
+speed = 60.0
+gold_reward = 500
+gold_penalty = 9999
+physical_resistance = 2
+mystic_resistance = 2
+
+[node name="Sprite2D" parent="." index="0" unique_id=21892424]
+position = Vector2(17, -3)
+scale = Vector2(3, 3)
+texture = ExtResource("2_p1cgq")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=2004807707]
+shape = SubResource("CircleShape2D_f22fv")

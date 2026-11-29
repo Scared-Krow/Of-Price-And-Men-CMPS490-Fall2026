@@ -2,8 +2,18 @@ extends Control
 
 const BUTTON_SCENE = preload("res://scenes/town/select_button.tscn")
 
-# Assign these resources in the Inspector.
-@export var combat_scenes: Array[PackedScene] = []
+@export_group("Act Combat Pools")
+@export var act_1_combat: Array[TownOption] = []
+@export var act_2_combat: Array[TownOption] = []
+@export var act_3_combat: Array[TownOption] = []
+@export var act_4_combat: Array[TownOption] = []
+
+@export_group("Act Boss Pools")
+@export var act_1_boss: Array[TownOption] = []
+@export var act_2_boss: Array[TownOption] = []
+@export var act_3_boss: Array[TownOption] = []
+@export var act_4_boss: Array[TownOption] = []
+
 @export var other_options: Array[TownOption] = []
 
 @export_range(3, 5, 1) var min_options: int = 3
@@ -17,6 +27,8 @@ const BUTTON_SCENE = preload("res://scenes/town/select_button.tscn")
 
 func _ready() -> void:
 	RunManager.current_day += 1
+	RunManager.update_act()
+	RunManager.process_expeditions()
 	generate_options()
 
 
@@ -24,24 +36,39 @@ func generate_options() -> void:
 	for child in option_container.get_children():
 		child.queue_free()
 
+	title_label.text = str(GoldManager.gold)
+	days_label.text = "Day " + str(RunManager.current_day)
+
+	if RunManager.current_day % 10 == 0:
+		var boss_pool := _get_boss_pool()
+		var boss_option := _pick_weighted_option(boss_pool)
+
+		if boss_option == null:
+			push_error("No valid boss encounters for Act %d!" % RunManager.current_act)
+			return
+
+		_create_option_button(boss_option)
+		return
+
 	var option_count := RunManager.encounter_random_range(
 		min_options,
 		max_options
 	)
 
-	title_label.text = str(GoldManager.gold)
-	days_label.text = "Day "+str(RunManager.current_day)
+	var combat_pool := _get_combat_pool()
+	var combat_option := _pick_weighted_option(combat_pool)
 
-	#first choice is always a combat
-	var combat_scene := _pick_random_combat()
-
-	if combat_scene == null:
+	if combat_option == null:
+		push_error("No valid combat encounters for Act %d!" % RunManager.current_act)
 		return
 
-	_create_combat_button(combat_scene)
+	_create_option_button(combat_option)
 
-	# Generate the remaining non-combat choices.
-	var available_options := other_options.duplicate()
+	var available_options: Array[TownOption] = []
+
+	for option in other_options:
+		if option != null and not option.is_combat:
+			available_options.append(option)
 
 	for i in range(option_count - 1):
 		if available_options.is_empty():
@@ -54,25 +81,6 @@ func generate_options() -> void:
 
 		_create_option_button(chosen)
 		available_options.erase(chosen)
-
-
-func _pick_random_combat() -> PackedScene:
-	var valid_scenes: Array[PackedScene] = []
-
-	for scene in combat_scenes:
-		if scene != null:
-			valid_scenes.append(scene)
-
-	if valid_scenes.is_empty():
-		push_error("No combat scenes assigned!")
-		return null
-
-	var index := RunManager.encounter_random_range(
-		0,
-		valid_scenes.size() - 1
-	)
-
-	return valid_scenes[index]
 
 
 func _pick_weighted_option(pool: Array[TownOption]) -> TownOption:
@@ -135,7 +143,7 @@ func _on_option_selected(option: TownOption) -> void:
 	if option.scene_pool.is_empty():
 		return
 
-	# Resolve the actual encounter using the seeded RNG.
+	
 	var index := RunManager.encounter_random_range(
 		0,
 		option.scene_pool.size() - 1
@@ -149,4 +157,35 @@ func _on_option_selected(option: TownOption) -> void:
 
 	get_tree().change_scene_to_packed(destination)
 	
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_R:
+			RunManager.current_day = 9
+			get_viewport().set_input_as_handled()
+			generate_options()
 	
+func _get_combat_pool() -> Array[TownOption]:
+	match RunManager.current_act:
+		1:
+			return act_1_combat
+		2:
+			return act_2_combat
+		3:
+			return act_3_combat
+		4:
+			return act_4_combat
+
+	return []
+	
+func _get_boss_pool() -> Array[TownOption]:
+	match RunManager.current_act:
+		1:
+			return act_1_boss
+		2:
+			return act_2_boss
+		3:
+			return act_3_boss
+		4:
+			return act_4_boss
+
+	return []

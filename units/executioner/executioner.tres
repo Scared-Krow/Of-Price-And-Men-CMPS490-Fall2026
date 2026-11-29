@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="TowerData" format=3 uid="uid://bah2w8bcj1fa"]
+
+[ext_resource type="Texture2D" uid="uid://obnt7mix0fw4" path="res://units/executioner/executioner.png" id="1_rx31a"]
+[ext_resource type="PackedScene" uid="uid://dx5q52mpuli0l" path="res://units/executioner/executioner_cone.tscn" id="2_rx31a"]
+[ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="3_4jphj"]
+[ext_resource type="PackedScene" uid="uid://bhy3yx5clw68f" path="res://units/executioner/executioner.tscn" id="4_ubjax"]
+[ext_resource type="Script" uid="uid://cg6q8sgoliruy" path="res://units/tower_upgrade.gd" id="5_icsnu"]
+[ext_resource type="Resource" uid="uid://c2yyl4hlw88cv" path="res://units/executioner/upgrades/clean_cut.tres" id="6_ubjax"]
+
+[resource]
+script = ExtResource("3_4jphj")
+tower_name = "Executioner"
+tower_scene = ExtResource("4_ubjax")
+projectile_scene = ExtResource("2_rx31a")
+icon = ExtResource("1_rx31a")
+description = "Slow firing arc unit. Executes enemies at or below 30% HP"
+cost = 90
+shop_price = 115
+attack_range = 115.0
+damage = 10.0
+fire_rate = 0.9
+level_damage_increase = 1.5
+level_range_increase = 0.0
+level_fire_rate_decrease = 0.01
+upgrades = Array[ExtResource("5_icsnu")]([ExtResource("6_ubjax")])
+metadata/_custom_type_script = "uid://due11tvsoee1"

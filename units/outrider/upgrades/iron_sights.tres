@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="IronSights" format=3 uid="uid://4bkj0qu2815b"]
+
+[ext_resource type="Script" uid="uid://s3gqapboghcp" path="res://units/outrider/upgrades/iron_sights.gd" id="1_t2yag"]
+
+[resource]
+script = ExtResource("1_t2yag")
+upgrade_id = "iron_sights"
+upgrade_name = "Iron Sights"
+description = "Increases range and allows the Outrider to detect stealthed units."
+upgrade_cost = 125
+metadata/_custom_type_script = "uid://cg6q8sgoliruy"

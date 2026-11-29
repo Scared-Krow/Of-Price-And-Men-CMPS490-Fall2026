@@ -3,7 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://cm0emoda801d0" path="res://units/tower.tscn" id="1_v05ur"]
 [ext_resource type="Script" uid="uid://dx2q1fsgy6mf2" path="res://units/incubus/incubus.gd" id="2_7qpwj"]
 [ext_resource type="PackedScene" uid="uid://dtl5pxabs0dp3" path="res://units/incubus/incubus_kiss.tscn" id="3_7qpwj"]
-[ext_resource type="Texture2D" uid="uid://d2eelwi6dkugg" path="res://units/incubus/incubus.png" id="4_enxgr"]
+[ext_resource type="Script" uid="uid://3pw2vqo7u8s3" path="res://scenes/status_effects/statuseffect.gd" id="4_enxgr"]
+[ext_resource type="Texture2D" uid="uid://dle1sn3fq74al" path="res://units/incubus/Incubus_Sprite_1.png" id="5_r3pju"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nylt7"]
 radius = 175.0
@@ -11,9 +12,12 @@ radius = 175.0
 [node name="Incubus" unique_id=1588559361 instance=ExtResource("1_v05ur")]
 script = ExtResource("2_7qpwj")
 projectile_scene = ExtResource("3_7qpwj")
+status_effects = Array[ExtResource("4_enxgr")]([])
+can_see_fliers = true
 
 [node name="Sprite2D" parent="." index="0" unique_id=261321447]
-texture = ExtResource("4_enxgr")
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("5_r3pju")
 
 [node name="EnemyDetection" parent="." index="1" unique_id=1337659717]
 collision_mask = 6

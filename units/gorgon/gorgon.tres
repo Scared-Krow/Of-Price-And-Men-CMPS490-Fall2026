@@ -4,6 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://bb8w3hyt3l1n4" path="res://units/gorgon/gorgon_area.tscn" id="2_qxrb8"]
 [ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="3_2j8ab"]
 [ext_resource type="PackedScene" uid="uid://bjici1ubhrhww" path="res://units/gorgon/gorgon.tscn" id="4_xsd8m"]
+[ext_resource type="Script" uid="uid://cg6q8sgoliruy" path="res://units/tower_upgrade.gd" id="5_xsd8m"]
+[ext_resource type="Resource" uid="uid://bquh6a4ljq6hb" path="res://units/gorgon/upgrades/crumble.tres" id="6_oe80v"]
+[ext_resource type="Resource" uid="uid://dqndgagwjwo6e" path="res://units/gorgon/upgrades/snake_bite.tres" id="7_kbpwy"]
+[ext_resource type="Resource" uid="uid://cbphikrbewyqo" path="res://units/gorgon/upgrades/strong_gaze.tres" id="8_0cf66"]
 
 [resource]
 script = ExtResource("3_2j8ab")
@@ -11,8 +15,13 @@ tower_name = "Gorgon"
 tower_scene = ExtResource("4_xsd8m")
 projectile_scene = ExtResource("2_qxrb8")
 icon = ExtResource("1_qxrb8")
+description = "Slow firing, non damaging support unit. When firing, all enemies caught in range are petrified, which fully stuns them but makes them near impervious to physical damage"
 cost = 80
 shop_price = 105
 attack_range = 125.0
 fire_rate = 1.75
+level_damage_increase = 0.0
+level_range_increase = 12.5
+level_fire_rate_decrease = 0.125
+upgrades = Array[ExtResource("5_xsd8m")]([ExtResource("6_oe80v"), ExtResource("7_kbpwy"), ExtResource("8_0cf66")])
 metadata/_custom_type_script = "uid://due11tvsoee1"

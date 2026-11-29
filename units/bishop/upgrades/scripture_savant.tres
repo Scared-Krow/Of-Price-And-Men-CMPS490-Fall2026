@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ScriptureSavant" format=3 uid="uid://n35w2hekluh3"]
+
+[ext_resource type="Script" uid="uid://41drnu0m62sp" path="res://units/bishop/upgrades/scripture_savant.gd" id="1_dhktt"]
+
+[resource]
+script = ExtResource("1_dhktt")
+damage_bonus = -2.0
+upgrade_id = "scripture_savant"
+upgrade_name = "Scripture Savant"
+description = "Vastly increase firerate while decreasing damage."
+upgrade_cost = 150
+metadata/_custom_type_script = "uid://cg6q8sgoliruy"

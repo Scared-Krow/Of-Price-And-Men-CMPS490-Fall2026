@@ -4,8 +4,9 @@
 [ext_resource type="Script" uid="uid://3d0k6yyq4b3j" path="res://units/incubus/incubus_kiss.gd" id="2_fb2qh"]
 [ext_resource type="PackedScene" uid="uid://bdnmpb6jq1va7" path="res://units/incubus/incubus_kiss_visual.tscn" id="3_jnuhd"]
 [ext_resource type="Resource" uid="uid://cik6o7ukspq3b" path="res://scenes/status_effects/resources/drain_kiss.tres" id="4_jnuhd"]
+[ext_resource type="Script" uid="uid://3pw2vqo7u8s3" path="res://scenes/status_effects/statuseffect.gd" id="4_qx2mb"]
 
 [node name="RayCast2D" unique_id=1781598571 instance=ExtResource("1_qlxxl")]
 script = ExtResource("2_fb2qh")
 bullet_trail = ExtResource("3_jnuhd")
-status_effect = ExtResource("4_jnuhd")
+status_effects = Array[ExtResource("4_qx2mb")]([ExtResource("4_jnuhd")])

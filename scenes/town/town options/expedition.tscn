@@ -1,9 +1,44 @@
 [gd_scene format=3 uid="uid://bf5bwxiif8xmh"]
 
-[node name="Expedition" type="Control" unique_id=136984262]
+[ext_resource type="Script" uid="uid://ckqoa43lwxr3r" path="res://scenes/town/town options/expedition.gd" id="1_0brfh"]
+
+[node name="Expedition" type="Control" unique_id=216619226]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_0brfh")
+
+[node name="MainContainer" type="MarginContainer" parent="." unique_id=436055496]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 150
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 150
+
+[node name="ExpeditionContainer" type="HBoxContainer" parent="MainContainer" unique_id=2039141370]
+layout_mode = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="ContinueButton" type="Button" parent="." unique_id=320538510]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -25.0
+offset_top = -80.0
+offset_right = 125.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Continue"

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://ddjtjmmn265fu"]
+
+[ext_resource type="PackedScene" uid="uid://cq7j0b7l60ofr" path="res://enemies/base_enemy.tscn" id="1_xguf6"]
+[ext_resource type="Script" uid="uid://dkasl3j44mhi0" path="res://enemies/enemy_types/raider/raider.gd" id="2_0wkpq"]
+[ext_resource type="Texture2D" uid="uid://dcur7bcfrwgnw" path="res://enemies/enemy_types/raider/raider.png" id="3_0wkpq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r5xb8"]
+radius = 20.0
+
+[node name="Area2D" unique_id=979552955 instance=ExtResource("1_xguf6")]
+script = ExtResource("2_0wkpq")
+enemy_name = "Raider"
+max_health = 40.0
+speed = 175.0
+gold_reward = 25
+gold_penalty = 100
+physical_resistance = 1
+
+[node name="Sprite2D" parent="." index="0" unique_id=21892424]
+position = Vector2(0, 2)
+rotation = 1.5707964
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("3_0wkpq")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=2004807707]
+shape = SubResource("CircleShape2D_r5xb8")

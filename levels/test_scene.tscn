@@ -19,10 +19,11 @@ point_count = 13
 [node name="Node2D" type="Node2D" unique_id=584188943]
 script = ExtResource("1_ah1fx")
 
-[node name="WaveSpawner" type="Node2D" parent="." unique_id=1996066738 node_paths=PackedStringArray("path")]
+[node name="WaveSpawner" type="Node2D" parent="." unique_id=1996066738 node_paths=PackedStringArray("path", "next_wave_button")]
 script = ExtResource("1_f3iph")
 level_data = ExtResource("2_vrunm")
 path = NodePath("../Path2D")
+next_wave_button = NodePath("../UI/Button")
 
 [node name="Path2D" type="Path2D" parent="." unique_id=523593522]
 position = Vector2(-37, -33)
@@ -117,7 +118,13 @@ offset_right = 1645.0
 offset_bottom = 684.0
 tower_parent = NodePath("../../Towers")
 
-[node name="UI" type="Node2D" parent="." unique_id=255529580]
+[node name="UI" type="Control" parent="." unique_id=69827143]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="CanvasLayer" type="CanvasLayer" parent="UI" unique_id=916614225]
 
@@ -133,6 +140,7 @@ script = ExtResource("6_a47p7")
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+theme_override_constants/separation = 50
 
 [node name="Name" type="Label" parent="UI/CanvasLayer/TowerStats/HBoxContainer" unique_id=997845239]
 layout_mode = 2
@@ -147,8 +155,26 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="Inventory" parent="UI" unique_id=695498962 instance=ExtResource("3_kljt5")]
+layout_mode = 0
 offset_left = 1765.0
 offset_right = 1919.0
 offset_bottom = 50.0
 
 [node name="GoldCounter" parent="UI" unique_id=553016423 instance=ExtResource("6_06sp8")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 269.0
+offset_bottom = 80.0
+
+[node name="Button" type="Button" parent="UI" unique_id=916600916]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1770.0
+offset_top = 1010.0
+text = "Next Wave"

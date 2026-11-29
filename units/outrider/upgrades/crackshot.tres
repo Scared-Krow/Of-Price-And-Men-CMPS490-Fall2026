@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Crackshot" format=3 uid="uid://dmfbfvg0ejdl6"]
+
+[ext_resource type="Script" uid="uid://cfxbxpb6hu131" path="res://units/outrider/upgrades/crackshot.gd" id="1_hetvh"]
+
+[resource]
+script = ExtResource("1_hetvh")
+upgrade_id = "crackshot"
+upgrade_name = "Crackshot"
+description = "20% chance to double damage"
+upgrade_cost = 250
+metadata/_custom_type_script = "uid://cg6q8sgoliruy"

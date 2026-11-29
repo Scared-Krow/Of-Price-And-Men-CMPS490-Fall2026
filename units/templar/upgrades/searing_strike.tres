@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SearingStrike" format=3 uid="uid://cv07d62hek1sj"]
+
+[ext_resource type="PackedScene" uid="uid://cmpbacfstjcfs" path="res://units/templar/upgrades/searing_strike_area.tscn" id="1_3jw51"]
+[ext_resource type="Script" uid="uid://bc06rnd8hrmwi" path="res://units/templar/upgrades/searing_strike.gd" id="2_0x1ns"]
+
+[resource]
+script = ExtResource("2_0x1ns")
+effect_interval = 4.23
+projectile_scene = ExtResource("1_3jw51")
+upgrade_id = "searing_strike"
+upgrade_name = "Searing Strike"
+description = "Every 5 seconds, unleash a swing which deals mystic damage and ignites enemies."
+upgrade_cost = 175
+metadata/_custom_type_script = "uid://cg6q8sgoliruy"

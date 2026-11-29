@@ -42,13 +42,29 @@ func _on_confirmation_pressed() -> void:
 		RunManager.start_new_run(RunManager.run_seed)
 	else:
 		RunManager.start_new_run()
-		
-	#sets inventory max and then adds the towers
+
+	#set inventory size
 	RunManager.inventory.max_towers = selected_group.max_towers
-	RunManager.inventory.add_towers(selected_group.towers)
+
+	#creates progress for all towers
+	var starting_towers: Array[TowerProgress] = []
+
+	for tower_data in selected_group.towers:
+		var progress := TowerProgress.new(tower_data)
+		starting_towers.append(progress)
+
+	#add the towers to the inventory
+	if not RunManager.inventory.add_towers(starting_towers):
+		push_error("Failed to add starting towers!")
+		return
 
 	print("Confirmed: ", selected_group.group_name)
-	print("Inventory now contains: ", RunManager.inventory.towers.size(), " towers")
+	print(
+		"Inventory now contains: ",
+		RunManager.inventory.current_towers,
+		" towers"
+	)
 	GoldManager.add_gold(selected_group.starting_gold)
+
 	get_tree().change_scene_to_file("res://scenes/town/town_select.tscn")
 	

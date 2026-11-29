@@ -5,7 +5,9 @@
 [resource]
 script = ExtResource("1_2vteq")
 effect_name = "Bleed"
-duration = 6.0
-tick_interval = 2.0
-max_stacks = 5
+duration = 2.5
+tick_interval = 0.5
+flat_damage = 1.0
+percent_damage = 0.5
+max_stacks = 4
 metadata/_custom_type_script = "uid://3pw2vqo7u8s3"

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://120w4cj5lg3w"]
+
+[ext_resource type="PackedScene" uid="uid://cq7j0b7l60ofr" path="res://enemies/base_enemy.tscn" id="1_xedm5"]
+[ext_resource type="Script" uid="uid://cw6gmbgnb16tp" path="res://enemies/enemy_types/rolly/rolly.gd" id="2_men2m"]
+[ext_resource type="Texture2D" uid="uid://dfvhy0qbk6yy3" path="res://enemies/enemy_types/rolly/bug.png" id="3_2gxdq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r5xb8"]
+radius = 20.0
+
+[node name="Area2D" unique_id=979552955 instance=ExtResource("1_xedm5")]
+script = ExtResource("2_men2m")
+enemy_name = "Rolly"
+type = 2
+speed = 375.0
+gold_reward = 8
+physical_resistance = 3
+
+[node name="Sprite2D" parent="." index="0" unique_id=21892424]
+position = Vector2(0, 2)
+rotation = 1.5707964
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("3_2gxdq")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=2004807707]
+shape = SubResource("CircleShape2D_r5xb8")

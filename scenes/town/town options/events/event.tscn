@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dsajxvs2o462g"]
+
+[ext_resource type="Script" uid="uid://beglh13p3dvyy" path="res://scenes/town/town options/events/event.gd" id="1_wcbbm"]
+[ext_resource type="Script" uid="uid://1q7ty16jfklh" path="res://scenes/town/town options/events/data/event_data.gd" id="2_rvwcu"]
+[ext_resource type="Resource" uid="uid://beu2buu2pua84" path="res://scenes/town/town options/events/data/town_militia.tres" id="3_rjc3u"]
+
+[node name="Event" type="Control" unique_id=1095304200]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wcbbm")
+event_pool = Array[ExtResource("2_rvwcu")]([ExtResource("3_rjc3u")])
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1661105648]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EventPanel" type="VBoxContainer" parent="CenterContainer" unique_id=1920107105]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CenterContainer/EventPanel" unique_id=1101406160]
+layout_mode = 2
+
+[node name="Description" type="Label" parent="CenterContainer/EventPanel" unique_id=1202960486]
+layout_mode = 2
+
+[node name="OptionContainer" type="VBoxContainer" parent="CenterContainer/EventPanel" unique_id=2044592934]
+layout_mode = 2
+
+[node name="Continue" type="Button" parent="CenterContainer/EventPanel" unique_id=1852356869]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+text = "Continue"

@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://f6n5y45ncltf"]
+
+[ext_resource type="Script" uid="uid://dqjg5c4vy2yyb" path="res://scenes/shop/tower_upgrade_menu.gd" id="1_y4ctm"]
+
+[node name="TowerUpgradeMenu" type="Control" unique_id=1890168213]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_y4ctm")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=817964344]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5176471)
+
+[node name="MainContainer" type="MarginContainer" parent="." unique_id=909115253]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="Layout" type="VBoxContainer" parent="MainContainer" unique_id=1578373342]
+layout_mode = 2
+
+[node name="Header" type="HBoxContainer" parent="MainContainer/Layout" unique_id=790056675]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MainContainer/Layout/Header" unique_id=229797053]
+layout_mode = 2
+
+[node name="Content" type="HBoxContainer" parent="MainContainer/Layout" unique_id=1092164955]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TowerPanel" type="PanelContainer" parent="MainContainer/Layout/Content" unique_id=125091930]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+
+[node name="TowerList" type="VBoxContainer" parent="MainContainer/Layout/Content/TowerPanel" unique_id=1751146140]
+layout_mode = 2
+
+[node name="UpgradePanel" type="PanelContainer" parent="MainContainer/Layout/Content" unique_id=2021490511]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/Layout/Content/UpgradePanel" unique_id=238676274]
+layout_mode = 2
+
+[node name="UpgradeTitle" type="Label" parent="MainContainer/Layout/Content/UpgradePanel/VBoxContainer" unique_id=746620673]
+layout_mode = 2
+
+[node name="UpgradeList" type="VBoxContainer" parent="MainContainer/Layout/Content/UpgradePanel/VBoxContainer" unique_id=120268113]
+layout_mode = 2
+
+[node name="Description" type="Label" parent="MainContainer/Layout/Content/UpgradePanel/VBoxContainer" unique_id=1322533947]
+layout_mode = 2
+
+[node name="BuyButton" type="Button" parent="MainContainer/Layout/Content/UpgradePanel/VBoxContainer" unique_id=1419927137]
+layout_mode = 2
+
+[node name="CloseButton" type="Button" parent="." unique_id=800902668]
+custom_minimum_size = Vector2(50, 50)
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 0
+offset_left = 1820.0
+offset_top = 78.0
+offset_right = 1870.0
+offset_bottom = 128.0
+text = "X"

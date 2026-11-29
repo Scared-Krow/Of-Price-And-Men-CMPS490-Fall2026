@@ -2,6 +2,9 @@ extends Control
 
 const SHOP_ITEM_SCENE = preload("res://scenes/shop/shop_item.tscn")
 const SHOP_TOWER_SCENE = preload("res://scenes/shop/shop_tower.tscn")
+const UPGRADE_MENU = preload("res://scenes/shop/tower_upgrade_menu.tscn")
+
+@onready var upgrade_button: Button = $UpgradeButton
 
 #all common items
 var common_items: Array[ItemData] = [
@@ -34,12 +37,12 @@ var towers: Array[TowerData] = [
 	preload("res://units/brigand/brigand.tres"),
 	preload("res://units/bishop/bishop.tres"),
 	preload("res://units/lycanthrope/lycanthrope.tres"),
+	preload("res://units/executioner/executioner.tres"),
 	# more towers...
 ]
 
 func _ready():
 	generate_shop()
-
 
 func generate_shop():
 	for i in range(3):
@@ -49,31 +52,31 @@ func generate_shop():
 		$ItemContainer.add_child(shop_item)
 		shop_item.setup(item)
 
-	var available_towers = get_available_towers()
+	var available_towers: Array[TowerData] = get_available_towers()
 
-	for i in range(2):
-		if available_towers.is_empty():
-			break
+	available_towers.shuffle()
 
-		var tower = get_random_tower(available_towers)
+	var tower_count: int = mini(2, available_towers.size())
 
+	for i in range(tower_count):
+		var tower_data: TowerData = available_towers[i]
+
+		var tower_progress := TowerProgress.new(tower_data)
 		var shop_tower = SHOP_TOWER_SCENE.instantiate()
+
 		$TowerContainer.add_child(shop_tower)
+		shop_tower.setup(tower_progress)
 
-		shop_tower.setup(tower)
-
-		# Prevent duplicate towers
-		available_towers.erase(tower)
 
 func get_random_item() -> ItemData:
 	var roll := RunManager.shop_random_float()
 
 	if roll < 0.60:
-		return get_random_from_pool(common_items)
+		return get_random_from_pool(DatabaseManager.DATABASE.common_items)
 	elif roll < 0.90:
-		return get_random_from_pool(uncommon_items)
+		return get_random_from_pool(DatabaseManager.DATABASE.uncommon_items)
 	else:
-		return get_random_from_pool(rare_items)
+		return get_random_from_pool(DatabaseManager.DATABASE.rare_items)
 
 func get_random_tower(pool: Array[TowerData]) -> TowerData:
 	if pool.is_empty():
@@ -101,11 +104,16 @@ func get_random_from_pool(pool: Array[ItemData]) -> ItemData:
 func get_available_towers() -> Array[TowerData]:
 	var available: Array[TowerData] = []
 
-	for tower in towers:
-		if not RunManager.inventory.towers.has(tower):
+	for tower in DatabaseManager.DATABASE.towers:
+		if tower != null and not RunManager.inventory.has_tower_data(tower):
 			available.append(tower)
 
 	return available
 
-func _on_button_pressed() -> void:
+func _on_town_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/town/town_select.tscn")
+	
+func _on_upgrade_button_pressed() -> void:
+	var menu = UPGRADE_MENU.instantiate()
+	add_child(menu)
+	menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

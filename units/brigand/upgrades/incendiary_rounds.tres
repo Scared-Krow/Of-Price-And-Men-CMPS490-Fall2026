@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="IncendiaryRounds" format=3 uid="uid://2mb466yefxxc"]
+
+[ext_resource type="PackedScene" uid="uid://c5lw08euqx18v" path="res://units/brigand/upgrades/incendiary_rounds.tscn" id="1_h8d7g"]
+[ext_resource type="Script" uid="uid://dtfdf3petdp6x" path="res://units/brigand/upgrades/incendiary_rounds.gd" id="1_oxnr4"]
+
+[resource]
+script = ExtResource("1_oxnr4")
+projectile_scene = ExtResource("1_h8d7g")
+upgrade_id = "incendiary_rounds"
+upgrade_name = "Incendiary Rounds"
+description = "Shots light enemies on fire"
+upgrade_cost = 100
+metadata/_custom_type_script = "uid://cg6q8sgoliruy"

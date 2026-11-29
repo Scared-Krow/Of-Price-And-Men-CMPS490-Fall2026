@@ -2,14 +2,14 @@
 
 [ext_resource type="PackedScene" uid="uid://bl0dyto7pwnra" path="res://projectiles/cone.tscn" id="1_t81ni"]
 [ext_resource type="Script" uid="uid://bag52ewh63o8f" path="res://units/brigand/brigand_cone.gd" id="2_wb156"]
-[ext_resource type="PackedScene" uid="uid://ma7yx3b6fmo0" path="res://units/outrider/outrider_bullet_visual.tscn" id="3_wb156"]
+[ext_resource type="PackedScene" uid="uid://dsf4q0pvb4qko" path="res://units/brigand/brigand_cone_visual.tscn" id="3_cw5py"]
 
 [node name="Area2D" unique_id=764382719 instance=ExtResource("1_t81ni")]
 script = ExtResource("2_wb156")
-damage = 13
-bullet_trail = ExtResource("3_wb156")
+arc_offset = 0.0
+bullet_trail = ExtResource("3_cw5py")
 
 [node name="CollisionPolygon2D" parent="." index="0" unique_id=1070628572]
 rotation = -1.5707964
 scale = Vector2(20, 20)
-polygon = PackedVector2Array(0, 0, -3.75, 6.9999995, 3.2499995, 6.9999995)
+polygon = PackedVector2Array(0, 0, -3.25, 7, 3.2499995, 6.9999995)

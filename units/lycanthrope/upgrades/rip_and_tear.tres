@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RipAndTear" format=3 uid="uid://dshroxlvy1lbm"]
+
+[ext_resource type="Script" uid="uid://bbi3ohjfpjrhw" path="res://units/lycanthrope/upgrades/rip_and_tear.gd" id="1_hq68i"]
+[ext_resource type="Resource" uid="uid://c7uqiclernk5l" path="res://scenes/status_effects/resources/bleed.tres" id="2_hq68i"]
+
+[resource]
+script = ExtResource("1_hq68i")
+status_effect = ExtResource("2_hq68i")
+upgrade_id = "rip_and_tear"
+upgrade_name = "Rip And Tear"
+description = "Attacks cause bleed"
+upgrade_cost = 150
+metadata/_custom_type_script = "uid://cg6q8sgoliruy"

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EventData" format=3 uid="uid://beu2buu2pua84"]
+
+[ext_resource type="Script" uid="uid://d3qodvhhl55rb" path="res://scenes/town/town options/events/choices/event_choice.gd" id="1_gcnho"]
+[ext_resource type="Script" uid="uid://1q7ty16jfklh" path="res://scenes/town/town options/events/data/event_data.gd" id="2_na0vx"]
+
+[resource]
+script = ExtResource("2_na0vx")
+event_name = "Town Militia"
+description = "You spark up a conversation with a nearby sargent of the town's militia. He tells you they've been having a lot of new applicants and are interested in new talent. He's willing to train your party up a bit for coin, or "
+metadata/_custom_type_script = "uid://1q7ty16jfklh"
