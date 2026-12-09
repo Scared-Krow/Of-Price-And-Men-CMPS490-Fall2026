@@ -35,6 +35,10 @@ func add_gold(amount: int) -> void:
 	gold += amount
 	gold_changed.emit(gold)
 
+func set_gold(amount: int) -> void:
+	gold = amount
+	gold_changed.emit(gold)
+
 #add items
 func buy_item(item: ItemData) -> bool:
 	if not spend(item.price):

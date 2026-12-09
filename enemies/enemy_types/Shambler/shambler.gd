@@ -2,7 +2,7 @@ class_name Shambler
 extends Enemy
 
 @export_category("Health Regeneration")
-@export var regen_amount: int = 1
+@export var regen_amount: float = 1
 @export var regen_interval: float = 2.0
 
 var regen_timer: float = 0.0

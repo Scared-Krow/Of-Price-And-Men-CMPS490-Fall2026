@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cm0emoda801d0" path="res://units/tower.tscn" id="1_6jtlm"]
 [ext_resource type="Script" uid="uid://ch2kbnpy2dfvx" path="res://units/dullahan/dullahan.gd" id="2_texuj"]
-[ext_resource type="PackedScene" uid="uid://ca4geuvove6j7" path="res://units/dullahan/dullahan_cone.tscn" id="3_texuj"]
+[ext_resource type="PackedScene" uid="uid://cpd684q10ip7b" path="res://units/dullahan/dullahan_fire.tscn" id="3_texuj"]
 [ext_resource type="Texture2D" uid="uid://c0fjlc60nv1pl" path="res://units/dullahan/Dullahan_Sprite_1.png" id="4_texuj"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6tfn6"]

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="TowerData" format=3 uid="uid://bxkupxwxoipru"]
 
+[ext_resource type="Texture2D" uid="uid://bx7lhpol1nn0y" path="res://units/gorgon/Gorgon_Sprite_2.png" id="1_kbpwy"]
 [ext_resource type="Texture2D" uid="uid://bs582nkfdilbc" path="res://units/gorgon/goron.png" id="1_qxrb8"]
 [ext_resource type="PackedScene" uid="uid://bb8w3hyt3l1n4" path="res://units/gorgon/gorgon_area.tscn" id="2_qxrb8"]
 [ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="3_2j8ab"]
@@ -15,9 +16,10 @@ tower_name = "Gorgon"
 tower_scene = ExtResource("4_xsd8m")
 projectile_scene = ExtResource("2_qxrb8")
 icon = ExtResource("1_qxrb8")
+full_detail = ExtResource("1_kbpwy")
 description = "Slow firing, non damaging support unit. When firing, all enemies caught in range are petrified, which fully stuns them but makes them near impervious to physical damage"
-cost = 80
-shop_price = 105
+cost = 70
+shop_price = 70
 attack_range = 125.0
 fire_rate = 1.75
 level_damage_increase = 0.0

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="FanTheFlames" format=3 uid="uid://bo3u8dwmgjl2x"]
+
+[ext_resource type="Script" uid="uid://ce0atj01iv2mq" path="res://units/dullahan/upgrades/fan_the_flames.gd" id="1_1mnx8"]
+
+[resource]
+script = ExtResource("1_1mnx8")
+upgrade_id = "fan_the_flames"
+upgrade_name = "Fan The Flames"
+description = "Increases the damage bonus against burning enemies to triple"
+upgrade_cost = 200
+metadata/_custom_type_script = "uid://cg6q8sgoliruy"

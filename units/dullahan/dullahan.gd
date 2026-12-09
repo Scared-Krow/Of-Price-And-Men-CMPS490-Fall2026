@@ -4,53 +4,28 @@ extends Tower
 
 @onready var active_upgrade: TowerUpgrade
 
+var damage_bonus = 2
+
 func initialize(tower_progress: TowerProgress) -> void:
 	super.initialize(tower_progress)
 	active_upgrade = progress.selected_upgrade
 	update_stats()
 
 func update_stats() -> void:
-	var bonus_range := 0.0
-	var bonus_firerate := 0.0
-	var bonus_damage := 0.0
-	var range_multiplier := 1.0
-	var firerate_multiplier := 1.0
-	var damage_multiplier := 1.0
-
-	attack_range = (
-		(
-			tower_data.attack_range +
-			tower_data.level_range_increase * progress.tower_level +
-			bonus_range
-		) * range_multiplier
-	)
-
-	fire_rate = (
-		(
-			tower_data.fire_rate -
-			tower_data.level_fire_rate_decrease * progress.tower_level -
-			bonus_firerate
-		) * firerate_multiplier
-	)
-
-	damage = (
-		(
-			tower_data.damage +
-			tower_data.level_damage_increase * progress.tower_level +
-			bonus_damage
-		) * damage_multiplier
-	)
+	if active_upgrade is FanTheFlames:
+		damage_bonus = 3
 	
+	update_tower_stats()
 	detection_collision.shape.radius = attack_range
 	firerate.wait_time = fire_rate
 	update_range_indicator()
 
 func _ready() -> void:
-	can_see_fliers = false
+	can_see_fliers = true
 
 
 func _shoot() -> void:
-	var targets: Array[Area2D] = get_priority_targets(1)
+	var targets: Array[Area2D] = get_priority_targets(1, target)
 
 	if targets.is_empty():
 		return
@@ -68,12 +43,22 @@ func _shoot() -> void:
 		target.global_position - global_position
 	).angle()
 
-	var cone = projectile_scene.instantiate()
+	var shot_damage: float = modify_damage(damage, target)
+	
+	var projectile = projectile_scene.instantiate()
+	projectile.source = self
 
-	get_tree().current_scene.get_node("Projectiles").add_child.call_deferred(cone)
+	get_tree().current_scene.get_node("Projectiles").add_child.call_deferred(projectile)
 
-	cone.setup(
-		global_position,
-		angle + 0.1,
-		damage
-	)
+	projectile.setup(
+			global_position,
+			angle,
+			shot_damage,
+		)
+
+func modify_damage(current_damage: float, enemy: Area2D) -> float:
+	for status in enemy.active_status_effects:
+		if status.effect.effect_name == "Burn":
+			return current_damage * bonus_damage
+
+	return current_damage

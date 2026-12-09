@@ -2,7 +2,7 @@ extends SingleTarget
 
 var damage_type := Data.DamageType.PHYSICAL
 
-var resistance_penetration: float = 0.25
+var resistance_penetration: float = 0.75
 
 @export var bullet_trail: PackedScene
 

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="TowerData" format=3 uid="uid://3whu2in55p64"]
 
 [ext_resource type="Texture2D" uid="uid://d2eelwi6dkugg" path="res://units/incubus/incubus.png" id="1_djrgh"]
+[ext_resource type="Texture2D" uid="uid://dle1sn3fq74al" path="res://units/incubus/Incubus_Sprite_1.png" id="1_v8cnm"]
 [ext_resource type="PackedScene" uid="uid://dtl5pxabs0dp3" path="res://units/incubus/incubus_kiss.tscn" id="2_djrgh"]
 [ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="3_yiiio"]
 [ext_resource type="PackedScene" uid="uid://bo2iqfsbt5tw6" path="res://units/incubus/incubus.tscn" id="4_ga4ns"]
@@ -14,9 +15,10 @@ tower_name = "Incubus"
 tower_scene = ExtResource("4_ga4ns")
 projectile_scene = ExtResource("2_djrgh")
 icon = ExtResource("1_djrgh")
+full_detail = ExtResource("1_v8cnm")
 description = "Support mystic damage unit. Attacks drain physical resistance for a time"
 cost = 75
-shop_price = 100
+shop_price = 75
 attack_range = 160.0
 damage = 5.0
 fire_rate = 0.6

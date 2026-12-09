@@ -12,5 +12,5 @@ script = ExtResource("1_ou1uk")
 group_name = "Midnight Bliss"
 towers = Array[ExtResource("2_ueqh8")]([ExtResource("3_bruwy"), ExtResource("3_ueqh8"), ExtResource("4_ftaof"), ExtResource("4_i63uf")])
 max_towers = 6
-starting_gold = 400
+starting_gold = 500
 metadata/_custom_type_script = "uid://cobhq3g31xc54"

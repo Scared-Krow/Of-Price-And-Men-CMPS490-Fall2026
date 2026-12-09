@@ -16,10 +16,11 @@
 [ext_resource type="Resource" uid="uid://y24m3tus1o7v" path="res://units/lycanthrope/lycanthrope.tres" id="14_x5xiy"]
 [ext_resource type="Resource" uid="uid://niokfk8yyay7" path="res://units/outrider/outrider.tres" id="15_fp5je"]
 [ext_resource type="Resource" uid="uid://be53p7x05uwo" path="res://units/templar/templar.tres" id="16_kxtnu"]
+[ext_resource type="Resource" uid="uid://bcaua88g6bc7s" path="res://units/arbalist/arbalist.tres" id="17_pp75k"]
 
 [resource]
 script = ExtResource("3_yrt10")
-towers = Array[ExtResource("4_3gct8")]([ExtResource("5_pp75k"), ExtResource("6_0dd68"), ExtResource("7_qi6u1"), ExtResource("8_e2nf1"), ExtResource("9_hnw43"), ExtResource("10_p4buk"), ExtResource("11_v465m"), ExtResource("12_hoakd"), ExtResource("13_rbevw"), ExtResource("14_x5xiy"), ExtResource("15_fp5je"), ExtResource("16_kxtnu")])
+towers = Array[ExtResource("4_3gct8")]([ExtResource("5_pp75k"), ExtResource("6_0dd68"), ExtResource("7_qi6u1"), ExtResource("8_e2nf1"), ExtResource("9_hnw43"), ExtResource("10_p4buk"), ExtResource("11_v465m"), ExtResource("12_hoakd"), ExtResource("13_rbevw"), ExtResource("14_x5xiy"), ExtResource("15_fp5je"), ExtResource("16_kxtnu"), ExtResource("17_pp75k")])
 common_items = Array[ExtResource("1_tyhir")]([ExtResource("2_0pgg8")])
 uncommon_items = Array[ExtResource("1_tyhir")]([ExtResource("2_0pgg8")])
 rare_items = Array[ExtResource("1_tyhir")]([ExtResource("2_0pgg8")])

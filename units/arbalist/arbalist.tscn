@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cm6l8qf5uq2ho"]
+
+[ext_resource type="PackedScene" uid="uid://cm0emoda801d0" path="res://units/tower.tscn" id="1_8sd6u"]
+[ext_resource type="Script" uid="uid://bymbj4vqxx4lc" path="res://units/arbalist/arbalist.gd" id="2_noynr"]
+[ext_resource type="PackedScene" uid="uid://d2msi8jxo3rh4" path="res://units/arbalist/arbalist_arrow.tscn" id="3_noynr"]
+[ext_resource type="Texture2D" uid="uid://blfw051uslvx5" path="res://units/arbalist/arbalist.png" id="4_noynr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nylt7"]
+radius = 225.0
+
+[node name="Arbalist" unique_id=1588559361 instance=ExtResource("1_8sd6u")]
+script = ExtResource("2_noynr")
+projectile_scene = ExtResource("3_noynr")
+can_see_fliers = true
+
+[node name="Sprite2D" parent="." index="0" unique_id=261321447]
+texture = ExtResource("4_noynr")
+
+[node name="EnemyDetection" parent="." index="1" unique_id=1337659717]
+collision_mask = 6
+
+[node name="CollisionShape2D" parent="EnemyDetection" index="0" unique_id=1555958873]
+shape = SubResource("CircleShape2D_nylt7")
+
+[node name="Firerate" parent="." index="2" unique_id=1170075129]
+wait_time = 0.6

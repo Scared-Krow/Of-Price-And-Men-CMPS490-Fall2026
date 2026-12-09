@@ -8,8 +8,8 @@
 [ext_resource type="Script" uid="uid://bc4lj8ybtut7s" path="res://levels/tower_placement_region.gd" id="6_2tpij"]
 [ext_resource type="Script" uid="uid://cw6g54piyvhk0" path="res://units/towerstats.gd" id="7_04v7k"]
 [ext_resource type="Script" uid="uid://bdbdpabwuppup" path="res://enemies/enemy spawner/upcoming.gd" id="7_rgajg"]
-[ext_resource type="PackedScene" uid="uid://cmkcbsmyonlyv" path="res://UI/inventory.tscn" id="8_1d8gt"]
-[ext_resource type="PackedScene" uid="uid://d1vm754t68mh0" path="res://UI/goldcounter.tscn" id="9_plnol"]
+[ext_resource type="PackedScene" uid="uid://cmkcbsmyonlyv" path="res://UI/side_screen.tscn" id="8_1d8gt"]
+[ext_resource type="PackedScene" uid="uid://be2l26cvsgspo" path="res://UI/day_gold_counter.tscn" id="10_rgajg"]
 
 [sub_resource type="Curve2D" id="Curve2D_hw23t"]
 _data = {
@@ -118,16 +118,13 @@ layout_mode = 2
 
 [node name="Inventory" parent="UI" unique_id=695498962 instance=ExtResource("8_1d8gt")]
 layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_right = 0.0
 offset_left = 1700.0
 offset_right = 1854.0
 offset_bottom = 50.0
-
-[node name="GoldCounter" parent="UI" unique_id=553016423 instance=ExtResource("9_plnol")]
-layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 269.0
-offset_bottom = 80.0
+grow_horizontal = 1
 
 [node name="Button" type="Button" parent="UI" unique_id=916600916]
 custom_minimum_size = Vector2(150, 50)
@@ -140,3 +137,5 @@ anchor_bottom = 1.0
 offset_left = 1770.0
 offset_top = 1010.0
 text = "Next Wave"
+
+[node name="Days&GoldCounter" parent="UI" unique_id=1001321846 instance=ExtResource("10_rgajg")]

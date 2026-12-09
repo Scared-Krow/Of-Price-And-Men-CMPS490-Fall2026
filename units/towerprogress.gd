@@ -61,3 +61,22 @@ func purchase_upgrade(upgrade: TowerUpgrade) -> bool:
 
 	selected_upgrade = upgrade
 	return true
+	
+
+func get_damage() -> float:
+	return (
+		tower_data.damage
+		+ tower_data.level_damage_increase * tower_level
+	)
+
+func get_attack_range() -> float:
+	return (
+		tower_data.attack_range
+		+ tower_data.level_range_increase * tower_level
+	)
+
+func get_fire_rate() -> float:
+	return (
+		tower_data.fire_rate
+		- tower_data.level_fire_rate_decrease * tower_level
+	)

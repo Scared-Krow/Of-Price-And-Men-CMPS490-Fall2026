@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CleanCut" format=3 uid="uid://dnn2p5hu8ixd6"]
+
+[ext_resource type="Script" uid="uid://fn5vq4n0m3nu" path="res://units/executioner/upgrades/judge_and_jury.gd" id="1_pjtpf"]
+[ext_resource type="Resource" uid="uid://ce4sol1w7cq10" path="res://scenes/status_effects/resources/fear.tres" id="2_ko6bl"]
+
+[resource]
+script = ExtResource("1_pjtpf")
+status_effect = ExtResource("2_ko6bl")
+upgrade_id = "judge_and_jury"
+upgrade_name = "Judge And Jury"
+description = "Inflict enemies in range with fear whenever executing an enemy"
+upgrade_cost = 150
+metadata/_custom_type_script = "uid://cg6q8sgoliruy"

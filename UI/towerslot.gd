@@ -99,7 +99,21 @@ func _process(_delta: float) -> void:
 func get_current_range() -> float:
 	var tower_data := tower_progress.tower_data
 
+	var upgrade_range_bonus := 0.0
+	var upgrade_range_multiplier := 1.0
+
+	var upgrade = tower_progress.selected_upgrade
+
+	if upgrade != null:
+		for property in upgrade.get_property_list():
+			if property.name == "range_bonus":
+				upgrade_range_bonus = upgrade.get("range_bonus")
+
+			if property.name == "range_multiplier":
+				upgrade_range_multiplier = upgrade.get("range_multiplier")
+
 	return (
 		tower_data.attack_range +
-		tower_data.level_range_increase * tower_progress.tower_level
-	)
+		tower_data.level_range_increase * tower_progress.tower_level +
+		upgrade_range_bonus
+	) * upgrade_range_multiplier

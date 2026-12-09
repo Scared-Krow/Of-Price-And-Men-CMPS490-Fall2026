@@ -7,21 +7,19 @@ extends Node2D
 ]
 
 @export var cone_angle: float = 60.0
-@export var range: float = 110.0
 @export var segments: int = 24
 @export var arc_color: Color = Color(1.0, 1.0, 1.0, 0.922)
 
-
-func setup(start: Vector2, direction: Vector2) -> void:
+func setup(start: Vector2, direction: Vector2, attack_range: float) -> void:
 	global_position = start
 
 	var base_angle: float = direction.angle()
 	var half_angle: float = deg_to_rad(cone_angle / 2.0)
 
 	var radiuses: Array[float] = [
-		range - 50.0,
-		range - 25.0,
-		range
+		attack_range - 50.0,
+		attack_range - 25.0,
+		attack_range
 	]
 
 	for i in range(3):

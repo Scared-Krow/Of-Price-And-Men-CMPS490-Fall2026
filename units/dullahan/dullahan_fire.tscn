@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cpd684q10ip7b"]
+
+[ext_resource type="PackedScene" uid="uid://ctvf04u83cxqa" path="res://projectiles/single_target_raycast.tscn" id="1_aq60b"]
+[ext_resource type="Script" uid="uid://cv1y8x30oq1xf" path="res://units/dullahan/dullahan_fire.gd" id="2_7yigq"]
+[ext_resource type="PackedScene" uid="uid://bb4eiuridaid" path="res://units/dullahan/dullahan_fire_visual.tscn" id="3_7yigq"]
+[ext_resource type="Script" uid="uid://3pw2vqo7u8s3" path="res://scenes/status_effects/statuseffect.gd" id="4_2w4si"]
+
+[node name="RayCast2D" unique_id=1781598571 instance=ExtResource("1_aq60b")]
+script = ExtResource("2_7yigq")
+bullet_trail = ExtResource("3_7yigq")
+status_effects = Array[ExtResource("4_2w4si")]([])

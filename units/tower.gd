@@ -1,15 +1,32 @@
 class_name Tower
 extends Node2D
 
+enum Target {
+	FIRST,
+	LAST,
+	STRONG,
+	WEAK
+}
+
 var enemies: Array[Area2D] = []
 var can_fire: bool = true
+var target = Target.FIRST
 var progress: TowerProgress
+var item: ItemData
 
 #upgrade & tower effects
 var projectile_effects: Array[StatusEffect] = []
 var upgrade_timer: Timer
 var upgrade_ready: bool = false
 var wave_active: bool = false
+
+#tower statistics
+var bonus_range := 0.0
+var bonus_firerate := 0.0
+var bonus_damage := 0.0
+var range_multiplier := 1.0
+var firerate_multiplier := 1.0
+var damage_multiplier := 1.0
 
 @export var tower_data: TowerData
 
@@ -36,7 +53,6 @@ var selected: bool = false
 func initialize(tower_progress: TowerProgress) -> void:
 	progress = tower_progress
 	tower_data = progress.tower_data
-
 	update_tower_stats()
 	
 func _enter_tree() -> void:
@@ -72,9 +88,30 @@ func update_tower_stats() -> void:
 
 	var level_bonus := progress.tower_level
 
-	damage = (tower_data.damage + tower_data.level_damage_increase * level_bonus)
-	attack_range = (tower_data.attack_range + tower_data.level_range_increase * level_bonus)
-	fire_rate = maxf(0.05, tower_data.fire_rate - tower_data.level_fire_rate_decrease * level_bonus)
+	attack_range = (
+		(
+			tower_data.attack_range +
+			tower_data.level_range_increase * progress.tower_level +
+			bonus_range
+		) * range_multiplier
+	)
+
+	fire_rate = (
+		(
+			tower_data.fire_rate -
+			tower_data.level_fire_rate_decrease * progress.tower_level -
+			bonus_firerate
+		) * firerate_multiplier
+	)
+
+	damage = (
+		(
+			tower_data.damage +
+			tower_data.level_damage_increase * progress.tower_level +
+			bonus_damage
+		) * damage_multiplier
+	)
+	
 
 	if detection_collision.shape is CircleShape2D:
 		detection_collision.shape.radius = attack_range
@@ -96,7 +133,7 @@ func get_enemy_progress(enemy: Area2D) -> float:
 	return -1.0
 
 
-func get_priority_targets(amount: int) -> Array[Area2D]:
+func get_priority_targets(amount: int, priority: Target) -> Array[Area2D]:
 	var targets: Array[Area2D] = []
 
 	for i in range(enemies.size() - 1, -1, -1):
@@ -104,9 +141,20 @@ func get_priority_targets(amount: int) -> Array[Area2D]:
 			enemies.remove_at(i)
 
 	var sorted_enemies := enemies.duplicate()
+
 	sorted_enemies.sort_custom(
 		func(a: Area2D, b: Area2D) -> bool:
-			return get_enemy_progress(a) > get_enemy_progress(b)
+			match priority:
+				Target.FIRST:
+					return get_enemy_progress(a) > get_enemy_progress(b)
+				Target.LAST:
+					return get_enemy_progress(a) < get_enemy_progress(b)
+				Target.STRONG:
+					return a.current_health > b.current_health
+				Target.WEAK:
+					return a.current_health < b.current_health
+
+			return false
 	)
 
 	for enemy in sorted_enemies:
@@ -120,7 +168,7 @@ func get_priority_targets(amount: int) -> Array[Area2D]:
 
 #this is a conditional that has towers ignore towers on conditions
 func can_target(enemy: Area2D) -> bool:
-	if not is_instance_valid(enemy):
+	if not is_instance_valid(enemy) or enemy.is_queued_for_deletion():
 		return false
 	if enemy.get("flying") == true and not can_see_fliers:
 		return false
@@ -137,13 +185,13 @@ func try_shoot() -> void:
 	if not can_fire:
 		return
 
-	if get_priority_targets(1).is_empty():
+	if get_priority_targets(1, target).is_empty():
 		return
 
 	can_fire = false
-	_shoot()
 	firerate.start()
 
+	_shoot()
 
 func _on_enemy_detection_area_entered(area: Area2D) -> void:
 	if not can_target(area):
@@ -155,6 +203,25 @@ func _on_enemy_detection_area_entered(area: Area2D) -> void:
 	try_shoot()
 	try_activate_upgrade()
 
+func get_enemy_direction(enemy: Area2D, look_ahead: float) -> Vector2:
+	var path_follow := enemy.get_parent() as PathFollow2D
+
+	if path_follow == null:
+		return Vector2.ZERO
+
+	var path := path_follow.get_parent() as Path2D
+
+	if path == null:
+		return Vector2.ZERO
+
+	var progress := path_follow.progress
+
+	var current := path_follow.global_position
+	var future := path.to_global(
+		path.curve.sample_baked(progress + look_ahead)
+	)
+
+	return (future - current).normalized()
 
 func _on_enemy_detection_area_exited(area: Area2D) -> void:
 	if area in enemies:
@@ -163,9 +230,7 @@ func _on_enemy_detection_area_exited(area: Area2D) -> void:
 
 func _on_firerate_timeout() -> void:
 	can_fire = true
-
-	if not enemies.is_empty():
-		try_shoot()
+	try_shoot()
 
 func gain_exp(amount: int = 1) -> void:
 	if progress.gain_exp(amount):
@@ -285,7 +350,7 @@ func try_activate_upgrade() -> void:
 	if not wave_active or not upgrade_ready:
 		return
 
-	if get_priority_targets(1).is_empty():
+	if get_priority_targets(1, target).is_empty():
 		return
 
 	upgrade_ready = false

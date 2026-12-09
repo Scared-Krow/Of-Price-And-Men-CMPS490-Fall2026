@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://cm4bv22eofyqh"]
+
+[ext_resource type="Script" uid="uid://bi8job2ml4p2u" path="res://UI/inventory_UI/inventory_display.gd" id="1_6snu7"]
+
+[node name="InventoryDisplay" type="Control" unique_id=39009166]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_6snu7")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1214458349]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.4392157)
+
+[node name="MainPanel" type="PanelContainer" parent="." unique_id=1315732391]
+custom_minimum_size = Vector2(1600, 900)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -96.5
+offset_right = 20.0
+offset_bottom = 96.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Header" type="HBoxContainer" parent="MainPanel" unique_id=1966403021]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MainPanel/Header" unique_id=822729533]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CloseButton" type="Button" parent="MainPanel/Header" unique_id=1995173357]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "X"
+
+[node name="Content" type="HBoxContainer" parent="MainPanel" unique_id=1611831655]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="TowerEntries" type="GridContainer" parent="MainPanel/Content" unique_id=421357165]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+columns = 2
+
+[node name="TowerDetails" type="PanelContainer" parent="MainPanel/Content" unique_id=1585679558]
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="Details" type="VBoxContainer" parent="MainPanel/Content/TowerDetails" unique_id=2075221342]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TowerName" type="Label" parent="MainPanel/Content/TowerDetails/Details" unique_id=1102606789]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
+
+[node name="TowerImage" type="TextureRect" parent="MainPanel/Content/TowerDetails/Details" unique_id=1519919732]
+custom_minimum_size = Vector2(500, 500)
+layout_mode = 2
+expand_mode = 3
+stretch_mode = 5
+
+[node name="TowerLevel" type="Label" parent="MainPanel/Content/TowerDetails/Details" unique_id=810427845]
+layout_mode = 2
+
+[node name="TowerDescription" type="Label" parent="MainPanel/Content/TowerDetails/Details" unique_id=1106243788]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="StatsContainer" type="VBoxContainer" parent="MainPanel/Content/TowerDetails/Details" unique_id=1691250441]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Damage" type="Label" parent="MainPanel/Content/TowerDetails/Details/StatsContainer" unique_id=1897919146]
+layout_mode = 2
+
+[node name="Firerate" type="Label" parent="MainPanel/Content/TowerDetails/Details/StatsContainer" unique_id=215007483]
+layout_mode = 2
+
+[node name="Range" type="Label" parent="MainPanel/Content/TowerDetails/Details/StatsContainer" unique_id=442575741]
+layout_mode = 2
+
+[node name="UpgradeTitle" type="Label" parent="MainPanel/Content/TowerDetails/Details" unique_id=652223482]
+layout_mode = 2
+
+[node name="UpgradeContainer" type="HBoxContainer" parent="MainPanel/Content/TowerDetails/Details" unique_id=1847684346]
+layout_mode = 2

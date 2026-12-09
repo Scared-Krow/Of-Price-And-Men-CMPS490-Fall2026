@@ -1,4 +1,3 @@
-
 class_name TowerInventory
 extends RefCounted
 
@@ -79,6 +78,25 @@ func is_full() -> bool:
 func has_space() -> bool:
 	return current_towers < max_towers
 
+func replace_tower(
+	old_tower: TowerProgress,
+	new_tower: TowerProgress
+) -> bool:
+
+	if old_tower == null or new_tower == null:
+		return false
+
+	if not has_tower(old_tower):
+		return false
+
+	if has_tower_data(new_tower.tower_data):
+		return false
+
+	var index := towers.find(old_tower)
+
+	towers[index] = new_tower
+
+	return true
 
 func award_exp(amount: int = 1) -> void:
 	for progress in towers:

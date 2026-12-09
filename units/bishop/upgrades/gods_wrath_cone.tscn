@@ -8,9 +8,9 @@
 script = ExtResource("2_lklpv")
 arc_offset = 0.0
 bullet_trail = ExtResource("3_lklpv")
-lifetime = 0.23
+lifetime = 0.5
 
 [node name="CollisionPolygon2D" parent="." index="0" unique_id=1070628572]
 rotation = -1.5707964
 scale = Vector2(20, 20)
-polygon = PackedVector2Array(0, 0, -3.25, 9.35, 3.25, 9.35)
+polygon = PackedVector2Array(0, 0, -3.25, 1, 3.25, 1)

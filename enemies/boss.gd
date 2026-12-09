@@ -56,7 +56,10 @@ func _process(delta: float) -> void:
 	if path_follow == null:
 		return
 
-	path_follow.progress += current_speed * delta
+	path_follow.progress = maxf(
+	0.0,
+	path_follow.progress + current_speed * delta
+)
 
 	if path_follow.progress_ratio >= 0.99:
 		reach_end()
@@ -125,7 +128,7 @@ func get_resistance_modifier(damage_type: int) -> float:
 
 	return modifier
 			
-func apply_status_effect(effect: StatusEffect) -> void:
+func apply_status_effect(effect: StatusEffect, source: Node = null) -> void:
 	for active_effect in active_status_effects:
 		if active_effect.effect.effect_name == effect.effect_name:
 			active_effect.remaining_duration = effect.duration
@@ -134,10 +137,10 @@ func apply_status_effect(effect: StatusEffect) -> void:
 				active_effect.stacks + 1,
 				effect.max_stacks
 			)
-
+			active_effect.source = source
 			return
 
-	var new_effect := ActiveStatusEffect.new(effect)
+	var new_effect := ActiveStatusEffect.new(effect, source)
 	active_status_effects.append(new_effect)
 	
 func update_status_effects(delta: float) -> void:
@@ -150,8 +153,8 @@ func update_status_effects(delta: float) -> void:
 				active_effect.tick_timer += active_effect.effect.tick_interval
 
 				var damage: float = (
-				active_effect.effect.flat_damage +
-				max_health * (active_effect.effect.percent_damage / 100.0)
+				active_effect.effect.flat_damage/2 +
+				max_health * (active_effect.effect.percent_damage / 200.0)
 				) * active_effect.stacks
 
 				take_damage(
@@ -169,7 +172,7 @@ func update_status_effects(delta: float) -> void:
 	for active_effect in active_status_effects:
 		if active_effect.effect.has_slow():
 			speed_multiplier *= (
-				1.0 - active_effect.effect.slow_amount
+				1.0 - (active_effect.effect.slow_amount/2)
 			)
 
 	var target_speed: float = speed * speed_multiplier
@@ -184,11 +187,15 @@ func update_status_effects(delta: float) -> void:
 		)
 
 #enemies dying adds gold
-func die() -> void:
+func die(source: Node = null) -> void:
 	if removed_from_wave:
 		return
 
 	removed_from_wave = true
+
+	if is_instance_valid(source) and source.has_method("on_enemy_killed"):
+		source.on_enemy_killed(self)
+
 	reward_gold()
 
 	var spawner := get_tree().get_first_node_in_group(
@@ -199,6 +206,8 @@ func die() -> void:
 		spawner.remove_enemy(self)
 
 	path_follow.queue_free()
+
+
 
 
 func reach_end() -> void:

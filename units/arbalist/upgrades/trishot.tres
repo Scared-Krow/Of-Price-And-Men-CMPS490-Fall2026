@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Trishot" format=3 uid="uid://c41lyavfpc6ar"]
+
+[ext_resource type="Script" uid="uid://csdiaikl4hkf7" path="res://units/arbalist/upgrades/trishot.gd" id="1_kcglw"]
+
+[resource]
+script = ExtResource("1_kcglw")
+upgrade_id = "trishot"
+upgrade_name = "Trishot"
+description = "Decrease firerate, but every shot fire 3 arrows in a spread."
+upgrade_cost = 175
+metadata/_custom_type_script = "uid://cg6q8sgoliruy"

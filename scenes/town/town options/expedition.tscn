@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bf5bwxiif8xmh"]
 
 [ext_resource type="Script" uid="uid://ckqoa43lwxr3r" path="res://scenes/town/town options/expedition.gd" id="1_0brfh"]
+[ext_resource type="PackedScene" uid="uid://du23rtdfttdd0" path="res://UI/inventory_UI/inventory_button.tscn" id="2_vksft"]
 
 [node name="Expedition" type="Control" unique_id=216619226]
 layout_mode = 3
@@ -42,3 +43,7 @@ offset_bottom = -30.0
 grow_horizontal = 2
 grow_vertical = 0
 text = "Continue"
+
+[node name="Button2" parent="." unique_id=1038404957 instance=ExtResource("2_vksft")]
+layout_mode = 0
+anchors_preset = 0

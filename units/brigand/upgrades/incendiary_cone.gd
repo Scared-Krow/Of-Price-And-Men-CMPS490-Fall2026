@@ -18,7 +18,8 @@ func _ready() -> void:
 
 		visual.setup(
 			global_position - Vector2.RIGHT.rotated(global_rotation),
-			Vector2.RIGHT.rotated(global_rotation)
+			Vector2.RIGHT.rotated(global_rotation),
+			attack_range * 20
 		)
 
 

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="TowerData" format=3 uid="uid://ck524jw7t1cs1"]
 
+[ext_resource type="Texture2D" uid="uid://b3m0rrvnpk6xc" path="res://units/highwayman/Highwayman_Sprite_1.png" id="1_30o26"]
 [ext_resource type="Texture2D" uid="uid://yn8wyw3037db" path="res://units/highwayman/tower3.png" id="1_p5xx1"]
 [ext_resource type="PackedScene" uid="uid://c54djij6333q8" path="res://units/highwayman/highwayman_bullet.tscn" id="2_p5xx1"]
 [ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="3_hlm2c"]
@@ -14,13 +15,14 @@ tower_name = "Highwayman"
 tower_scene = ExtResource("4_76vrl")
 projectile_scene = ExtResource("2_p5xx1")
 icon = ExtResource("1_p5xx1")
+full_detail = ExtResource("1_30o26")
 description = "Attacks inflict bleed which stacks to deal large amounts of damage"
 cost = 90
-shop_price = 115
+shop_price = 90
 attack_range = 150.0
-damage = 3.0
+damage = 2.5
 fire_rate = 0.5
-level_damage_increase = 0.0
+level_damage_increase = 0.5
 level_range_increase = 5.0
 upgrades = Array[ExtResource("5_76vrl")]([ExtResource("6_33ka7"), ExtResource("6_jhprd")])
 metadata/_custom_type_script = "uid://due11tvsoee1"

@@ -3,6 +3,7 @@ extends RayCast2D
 
 var direction: float
 var damage: float = 0.0
+var source: Node
 
 func setup(pos: Vector2, angle: float, tower_damage: float) -> void:
 	global_position = pos

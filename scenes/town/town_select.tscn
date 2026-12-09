@@ -8,30 +8,20 @@
 [ext_resource type="Resource" uid="uid://dej771itb1xat" path="res://scenes/town/resources/event.tres" id="5_j1xdx"]
 [ext_resource type="Resource" uid="uid://5gqu2orjh65" path="res://scenes/town/resources/expedition.tres" id="6_dnhhy"]
 [ext_resource type="Resource" uid="uid://djfb8jbqac7a4" path="res://scenes/town/resources/invasion.tres" id="7_ymldi"]
+[ext_resource type="PackedScene" uid="uid://be2l26cvsgspo" path="res://UI/day_gold_counter.tscn" id="9_ymldi"]
+[ext_resource type="PackedScene" uid="uid://du23rtdfttdd0" path="res://UI/inventory_UI/inventory_button.tscn" id="10_r83y4"]
 
 [node name="TownSelect" type="Control" unique_id=2061307331]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_saihw")
 act_1_combat = Array[ExtResource("3_e18ct")]([ExtResource("3_j1xdx")])
 act_1_boss = Array[ExtResource("3_e18ct")]([ExtResource("4_dnhhy")])
 other_options = Array[ExtResource("3_e18ct")]([ExtResource("4_whtft"), ExtResource("5_j1xdx"), ExtResource("6_dnhhy"), ExtResource("7_ymldi")])
-
-[node name="Label" type="Label" parent="." unique_id=597791699]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-
-[node name="Days" type="Label" parent="." unique_id=2088173059]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = 1880.0
-offset_right = 1920.0
-offset_bottom = 23.0
-grow_horizontal = 0
-horizontal_alignment = 2
 
 [node name="OptionContainer" type="VBoxContainer" parent="." unique_id=2128053851]
 layout_mode = 0
@@ -42,3 +32,19 @@ offset_bottom = 568.0
 
 [node name="Button" type="Button" parent="OptionContainer" unique_id=1593966612]
 layout_mode = 2
+
+[node name="Days&GoldCounter" parent="." unique_id=1001321846 instance=ExtResource("9_ymldi")]
+
+[node name="Button" parent="." unique_id=1038404957 instance=ExtResource("10_r83y4")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -50.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 50.0
+grow_horizontal = 0
+grow_vertical = 1

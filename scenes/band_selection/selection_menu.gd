@@ -14,6 +14,7 @@ var tower_groups: Array[TowerGroupData] = [
 var selected_group: TowerGroupData
 
 func _ready() -> void:
+	RunManager.run_seed = -1
 	generate_groups()
 
 func generate_groups() -> void:
@@ -41,7 +42,7 @@ func _on_confirmation_pressed() -> void:
 	if RunManager.run_seed != 0:
 		RunManager.start_new_run(RunManager.run_seed)
 	else:
-		RunManager.start_new_run()
+		RunManager.start_new_run(-1)
 
 	#set inventory size
 	RunManager.inventory.max_towers = selected_group.max_towers
@@ -64,7 +65,7 @@ func _on_confirmation_pressed() -> void:
 		RunManager.inventory.current_towers,
 		" towers"
 	)
-	GoldManager.add_gold(selected_group.starting_gold)
+	GoldManager.set_gold(selected_group.starting_gold)
 
 	get_tree().change_scene_to_file("res://scenes/town/town_select.tscn")
 	

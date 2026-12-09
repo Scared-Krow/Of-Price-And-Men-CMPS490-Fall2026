@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bfe7s0x0tbl0m"]
 
 [ext_resource type="Script" uid="uid://c06ujo1dx80sv" path="res://UI/main_menu.gd" id="1_p8ccj"]
+[ext_resource type="Texture2D" uid="uid://tdg7eh6e8re0" path="res://sprites/Opam_Logo.png" id="2_tk8dj"]
 
 [node name="Main Menu" type="Control" unique_id=1610524424]
 layout_mode = 3
@@ -11,11 +12,30 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_p8ccj")
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=703891083]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -260.0
+offset_top = 75.0
+offset_right = 997.0
+offset_bottom = 1060.0
+grow_horizontal = 2
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_tk8dj")
+
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1725424307]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = 35.0
+offset_right = 200.0
+offset_bottom = 285.0
 grow_horizontal = 2
 grow_vertical = 2
 

@@ -4,6 +4,7 @@ var damage_type := Data.DamageType.PHYSICAL
 
 @export var bullet_trail: PackedScene
 
+@export var status_effects: Array[StatusEffect]
 
 func _physics_process(_delta: float) -> void:
 	if is_colliding():

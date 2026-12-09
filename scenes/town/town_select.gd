@@ -21,12 +21,9 @@ const BUTTON_SCENE = preload("res://scenes/town/select_button.tscn")
 
 @onready var option_container: VBoxContainer = $OptionContainer
 
-@onready var title_label: Label = $Label
-@onready var days_label: Label = $Days
-
 
 func _ready() -> void:
-	RunManager.current_day += 1
+	RunManager.next_day()
 	RunManager.update_act()
 	RunManager.process_expeditions()
 	generate_options()
@@ -35,9 +32,6 @@ func _ready() -> void:
 func generate_options() -> void:
 	for child in option_container.get_children():
 		child.queue_free()
-
-	title_label.text = str(GoldManager.gold)
-	days_label.text = "Day " + str(RunManager.current_day)
 
 	if RunManager.current_day % 10 == 0:
 		var boss_pool := _get_boss_pool()

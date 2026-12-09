@@ -1,10 +1,45 @@
 [gd_resource type="Resource" script_class="EventData" format=3 uid="uid://beu2buu2pua84"]
 
-[ext_resource type="Script" uid="uid://d3qodvhhl55rb" path="res://scenes/town/town options/events/choices/event_choice.gd" id="1_gcnho"]
+[ext_resource type="Script" uid="uid://d3qodvhhl55rb" path="res://scenes/town/town options/events/event_choice.gd" id="1_0qnmk"]
 [ext_resource type="Script" uid="uid://1q7ty16jfklh" path="res://scenes/town/town options/events/data/event_data.gd" id="2_na0vx"]
+[ext_resource type="Script" uid="uid://bl2xxtmapgt14" path="res://scenes/town/town options/events/effects/event_effect.gd" id="2_nlfti"]
+[ext_resource type="Script" uid="uid://b34oyf3dx6wqd" path="res://scenes/town/town options/events/effects/gold_change.gd" id="3_5ts5x"]
+[ext_resource type="Script" uid="uid://jh35qvlm8met" path="res://scenes/town/town options/events/effects/exp_change.gd" id="4_nlfti"]
+[ext_resource type="Script" uid="uid://co2pw0yuc2j7i" path="res://scenes/town/town options/events/effects/tower_change.gd" id="5_m53t3"]
+[ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="6_177c7"]
+
+[sub_resource type="Resource" id="Resource_b1n0i"]
+script = ExtResource("3_5ts5x")
+amount = -200
+metadata/_custom_type_script = "uid://b34oyf3dx6wqd"
+
+[sub_resource type="Resource" id="Resource_en8lw"]
+script = ExtResource("4_nlfti")
+amount = 2
+metadata/_custom_type_script = "uid://jh35qvlm8met"
+
+[sub_resource type="Resource" id="Resource_4vfym"]
+script = ExtResource("1_0qnmk")
+choice_name = "Train Your Party [br] Lose [color=red]200[/color] gold. All units gain [color=green]2[/color] XP."
+result_description = "Your band trains all day long to get stronger."
+effects = Array[ExtResource("2_nlfti")]([SubResource("Resource_b1n0i"), SubResource("Resource_en8lw")])
+metadata/_custom_type_script = "uid://d3qodvhhl55rb"
+
+[sub_resource type="Resource" id="Resource_nlfti"]
+script = ExtResource("5_m53t3")
+change_type = 2
+metadata/_custom_type_script = "uid://co2pw0yuc2j7i"
+
+[sub_resource type="Resource" id="Resource_n2cla"]
+script = ExtResource("1_0qnmk")
+choice_name = "Train Your Party [br] Add [color=green]1[/color] random unit into your party."
+result_description = "You welcome the help with open arms."
+effects = Array[ExtResource("2_nlfti")]([SubResource("Resource_nlfti")])
+metadata/_custom_type_script = "uid://d3qodvhhl55rb"
 
 [resource]
 script = ExtResource("2_na0vx")
 event_name = "Town Militia"
-description = "You spark up a conversation with a nearby sargent of the town's militia. He tells you they've been having a lot of new applicants and are interested in new talent. He's willing to train your party up a bit for coin, or "
+description = "You spark up a conversation with a nearby sargent of the town's militia. He tells you they've been having a lot of new applicants and are interested in new talent. He's willing to train your party up a bit for coin or offer up a rookie to join you."
+choices = Array[ExtResource("1_0qnmk")]([SubResource("Resource_4vfym"), SubResource("Resource_n2cla")])
 metadata/_custom_type_script = "uid://1q7ty16jfklh"

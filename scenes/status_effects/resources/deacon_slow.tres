@@ -9,5 +9,5 @@ effect_name = "Deacon Slow"
 duration = 1.5
 tick_interval = 0.01
 resistance_penetration = 0.0
-slow_amount = 0.3
+slow_amount = 0.25
 metadata/_custom_type_script = "uid://3pw2vqo7u8s3"

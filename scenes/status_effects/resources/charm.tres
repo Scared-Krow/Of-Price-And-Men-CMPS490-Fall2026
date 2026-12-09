@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StatusEffect" format=3 uid="uid://cyeqcb45w14gl"]
+
+[ext_resource type="Script" uid="uid://3pw2vqo7u8s3" path="res://scenes/status_effects/statuseffect.gd" id="1_0bl80"]
+
+[resource]
+script = ExtResource("1_0bl80")
+effect_type = 16
+effect_name = "Charm"
+duration = 0.8
+tick_interval = 0.1
+physical_resistance_modifier = -0.25
+scare_speed = 0.6
+metadata/_custom_type_script = "uid://3pw2vqo7u8s3"

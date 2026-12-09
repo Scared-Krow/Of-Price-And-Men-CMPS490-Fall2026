@@ -15,4 +15,4 @@ arc_offset = 35.0
 [node name="CollisionPolygon2D" parent="." index="0" unique_id=1070628572]
 rotation = -1.5707964
 scale = Vector2(20, 20)
-polygon = PackedVector2Array(0, 0, -3.5, 5.5, 3.5, 5.5)
+polygon = PackedVector2Array(0, 0, -3.5, 1, 3.5, 1)

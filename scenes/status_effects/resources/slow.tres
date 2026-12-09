@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_7kfxo")
 effect_type = 2
+effect_name = "Slow"
 tick_interval = 0.01
 slow_amount = 0.2
 metadata/_custom_type_script = "uid://3pw2vqo7u8s3"

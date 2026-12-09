@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://dss3wqvwlvlde" path="res://levels/level.gd" id="1_ah1fx"]
 [ext_resource type="Script" uid="uid://bc5vq0qalslp3" path="res://enemies/enemy spawner/wave_spawner.gd" id="1_f3iph"]
 [ext_resource type="Resource" uid="uid://b68iy3qnrjbdw" path="res://levels/level_resources/Level.tres" id="2_vrunm"]
-[ext_resource type="PackedScene" uid="uid://cmkcbsmyonlyv" path="res://UI/inventory.tscn" id="3_kljt5"]
-[ext_resource type="PackedScene" uid="uid://d1vm754t68mh0" path="res://UI/goldcounter.tscn" id="6_06sp8"]
+[ext_resource type="PackedScene" uid="uid://cmkcbsmyonlyv" path="res://UI/side_screen.tscn" id="3_kljt5"]
+[ext_resource type="PackedScene" path="res://UI/goldcounter.tscn" id="6_06sp8"]
 [ext_resource type="Script" uid="uid://cw6g54piyvhk0" path="res://units/towerstats.gd" id="6_a47p7"]
 [ext_resource type="PackedScene" uid="uid://5qdb7ofn4oif" path="res://levels/TowerPlacement.tscn" id="6_joecx"]
 

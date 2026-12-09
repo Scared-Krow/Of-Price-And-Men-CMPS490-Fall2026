@@ -16,7 +16,8 @@ func _ready() -> void:
 
 		visual.setup(
 			global_position - Vector2.RIGHT.rotated(global_rotation) * arc_offset,
-			Vector2.RIGHT.rotated(global_rotation)
+			Vector2.RIGHT.rotated(global_rotation),
+			attack_range * 20
 		)
 
 
@@ -28,10 +29,12 @@ func _on_area_entered(area: Area2D) -> void:
 		return
 
 	area.take_damage(
-		damage,
-		damage_type,
+	damage,
+	damage_type,
+	0.0,
+	source
 	)
 	
 	for status_effect in status_effects:
 		if status_effect != null and area.has_method("apply_status_effect"):
-			area.apply_status_effect(status_effect)
+			area.apply_status_effect(status_effect, source)

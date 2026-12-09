@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SeigeWeaponry" format=3 uid="uid://1vb23ehc8pqj"]
+
+[ext_resource type="Script" uid="uid://ds8x50dqai3ys" path="res://units/arbalist/upgrades/seige_weaponry.gd" id="1_0sy0d"]
+
+[resource]
+script = ExtResource("1_0sy0d")
+upgrade_id = "seige_weaponry"
+upgrade_name = "Seige Weaponry"
+description = "Adds 50% penetration to physical resistance"
+upgrade_cost = 125
+metadata/_custom_type_script = "uid://cg6q8sgoliruy"

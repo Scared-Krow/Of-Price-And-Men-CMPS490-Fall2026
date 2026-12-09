@@ -17,10 +17,10 @@ func initialize(tower_progress: TowerProgress) -> void:
 	super.initialize(tower_progress)
 	active_upgrade = progress.selected_upgrade
 	update_stats()
+	can_see_fliers = active_upgrade is Slugs
 
 
 func _ready() -> void:
-	can_see_fliers = false
 
 	reload_timer.wait_time = reload_time
 	reload_timer.one_shot = true
@@ -30,57 +30,28 @@ func _ready() -> void:
 
 
 func update_stats() -> void:
-	var bonus_range := 0.0
-	var bonus_firerate := 0.0
-	var bonus_damage := 0.0
-	var range_multiplier := 1.0
-	var firerate_multiplier := 1.0
-	var damage_multiplier := 1.0
-
 	if active_upgrade is Slugs:
 		bonus_range = active_upgrade.range_bonus
 		damage_multiplier = active_upgrade.damage_multiplier
 		projectile_scene = active_upgrade.projectile_scene
 
 	elif active_upgrade is Buckshot:
+		bonus_range = active_upgrade.range_bonus
 		projectile_scene = active_upgrade.projectile_scene
 
 	elif active_upgrade is IncendiaryRounds:
 		projectile_scene = active_upgrade.projectile_scene
 
-	attack_range = (
-		(
-			tower_data.attack_range +
-			tower_data.level_range_increase * progress.tower_level +
-			bonus_range
-		) * range_multiplier
-	)
-
-	fire_rate = (
-		(
-			tower_data.fire_rate -
-			tower_data.level_fire_rate_decrease * progress.tower_level -
-			bonus_firerate
-		) * firerate_multiplier
-	)
-
-	damage = (
-		(
-			tower_data.damage +
-			tower_data.level_damage_increase * progress.tower_level +
-			bonus_damage
-		) * damage_multiplier
-	)
-
+	update_tower_stats()
 	detection_collision.shape.radius = attack_range
 	firerate.wait_time = fire_rate
 	update_range_indicator()
 
 func _shoot() -> void:
-	if is_reloading:
+	if is_reloading and shots_fired >= 2:
 		return
 
-	var targets: Array[Area2D] = get_priority_targets(1)
+	var targets: Array[Area2D] = get_priority_targets(1, target)
 
 	if targets.is_empty():
 		return
@@ -94,35 +65,50 @@ func _shoot() -> void:
 	if not is_instance_valid(target):
 		return
 
-	var angle: float = (
-		target.global_position - global_position
-	).angle()
-
-	var cone = projectile_scene.instantiate()
-
-	get_tree().current_scene.get_node("Projectiles").add_child.call_deferred(cone)
-
-	cone.setup(
-		global_position,
-		angle - .2,
-		damage
-	)
+	var movement := get_enemy_direction(target, 5.0)
+	var predicted_position := target.global_position - movement * 10.0
+	var angle := global_position.direction_to(predicted_position).angle()
+	var projectile = projectile_scene.instantiate()
+	projectile.source = self
+	
+	get_tree().current_scene.get_node("Projectiles").add_child.call_deferred(projectile)
+	
+	if active_upgrade is Slugs:
+		projectile.setup(
+			global_position,
+			angle,
+			damage
+		)
+	else: 
+		projectile.setup(
+			global_position,
+			angle,
+			damage,
+			attack_range / 20
+		)
 
 	shots_fired += 1
-
-	if shots_fired >= shots_before_reload:
-		_start_reload()
+	_start_reload()
 
 
 func _start_reload() -> void:
+	if shots_fired <= 0:
+		can_fire = false
+		firerate.stop()
 	is_reloading = true
-	firerate.stop()
 	reload_timer.start()
 
 
 func _on_reload_finished() -> void:
 	shots_fired = 0
 	is_reloading = false
+	can_fire = true
+	firerate.start()
 
 	if not enemies.is_empty():
 		try_shoot()
+		
+func on_wave_started() -> void:
+	super()
+	shots_fired = 0
+	is_reloading = false

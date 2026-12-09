@@ -4,8 +4,9 @@
 
 [resource]
 script = ExtResource("1_o77xp")
+effect_interval = 3.0
 upgrade_id = "fan_the_hammer"
 upgrade_name = "Fan The Hammer"
-description = "Every 3 seconds, fire an additional 3 shots."
+description = "Every 3 seconds, fire an additional 2 shots."
 upgrade_cost = 250
 metadata/_custom_type_script = "uid://cg6q8sgoliruy"

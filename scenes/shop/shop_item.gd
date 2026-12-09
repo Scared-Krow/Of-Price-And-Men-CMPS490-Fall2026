@@ -15,8 +15,12 @@ func setup(item_data: ItemData):
 	$Button/VBoxContainer/Price.text = str(adjusted_price) + " Gold"
 
 func _on_button_pressed():
+	if not RunManager.item_inventory.has_space():
+		return
+
 	if GoldManager.spend(adjusted_price):
-		GoldManager.inventory.append(item)
+		RunManager.item_inventory.add_tower(item)
+		
 
 		$Button.disabled = true
 		$Button/VBoxContainer/ItemName.text = "SOLD"

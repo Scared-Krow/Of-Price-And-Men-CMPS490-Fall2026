@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="TowerData" format=3 uid="uid://bcaua88g6bc7s"]
+
+[ext_resource type="Texture2D" uid="uid://blfw051uslvx5" path="res://units/arbalist/arbalist.png" id="1_nhnxi"]
+[ext_resource type="PackedScene" uid="uid://d2msi8jxo3rh4" path="res://units/arbalist/arbalist_arrow.tscn" id="2_avjjl"]
+[ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="3_khwov"]
+[ext_resource type="PackedScene" uid="uid://cm6l8qf5uq2ho" path="res://units/arbalist/arbalist.tscn" id="4_m450o"]
+[ext_resource type="Script" uid="uid://cg6q8sgoliruy" path="res://units/tower_upgrade.gd" id="5_aavjx"]
+[ext_resource type="Resource" uid="uid://1vb23ehc8pqj" path="res://units/arbalist/upgrades/seige_weaponry.tres" id="6_d0cov"]
+[ext_resource type="Resource" uid="uid://c41lyavfpc6ar" path="res://units/arbalist/upgrades/trishot.tres" id="7_d0cov"]
+
+[resource]
+script = ExtResource("3_khwov")
+tower_name = "Arbalist"
+tower_scene = ExtResource("4_m450o")
+projectile_scene = ExtResource("2_avjjl")
+icon = ExtResource("1_nhnxi")
+full_detail = ExtResource("1_nhnxi")
+description = "Slow firing, single target, physical damage unit. Shots penetrate enemies."
+cost = 130
+shop_price = 130
+attack_range = 250.0
+damage = 9.0
+fire_rate = 0.85
+level_damage_increase = 2.0
+level_range_increase = 12.5
+level_fire_rate_decrease = 0.0
+upgrades = Array[ExtResource("5_aavjx")]([ExtResource("6_d0cov"), ExtResource("7_d0cov")])
+metadata/_custom_type_script = "uid://due11tvsoee1"

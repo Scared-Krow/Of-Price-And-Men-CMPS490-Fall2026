@@ -5,7 +5,7 @@ extends Area2D
 
 var damage: float = 0.0
 var attack_range: float = 0.0
-
+var source: Node
 
 func _ready() -> void:
 	await get_tree().create_timer(lifetime).timeout

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cfgur0ylsq512"]
+
+[ext_resource type="Script" uid="uid://cgti0tybcvlbx" path="res://scenes/town/select_button.gd" id="1_epchi"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mkg80"]
+content_margin_left = 20.0
+content_margin_top = 4.0
+content_margin_right = 20.0
+content_margin_bottom = 4.0
+
+[node name="SelectButton" type="Button" unique_id=1905383288]
+custom_minimum_size = Vector2(400, 55)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -27.5
+offset_right = 196.0
+offset_bottom = 27.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_epchi")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1762525569]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_mkg80")
+bbcode_enabled = true
+scroll_active = false
+autowrap_mode = 2
+vertical_alignment = 1

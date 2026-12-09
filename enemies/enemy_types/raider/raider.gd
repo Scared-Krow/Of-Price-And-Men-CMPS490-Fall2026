@@ -6,7 +6,8 @@ var enraged: bool = false
 func take_damage(
 	amount: float,
 	damage_type: int,
-	resistance_penetration: float = 0.0
+	resistance_penetration: float = 0.0,
+	source: Node = null
 ) -> void:
 	super.take_damage(amount, damage_type, resistance_penetration)
 	if health <= (max_health/2) and enraged == false:

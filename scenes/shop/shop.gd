@@ -4,42 +4,8 @@ const SHOP_ITEM_SCENE = preload("res://scenes/shop/shop_item.tscn")
 const SHOP_TOWER_SCENE = preload("res://scenes/shop/shop_tower.tscn")
 const UPGRADE_MENU = preload("res://scenes/shop/tower_upgrade_menu.tscn")
 
+
 @onready var upgrade_button: Button = $UpgradeButton
-
-#all common items
-var common_items: Array[ItemData] = [
-	preload("res://scenes/shop/items/test_item.tres"),
-	# more common items...
-]
-
-#all uncommon items
-var uncommon_items: Array[ItemData] = [
-	preload("res://scenes/shop/items/test_item.tres"),
-	# more uncommon items...
-]
-
-#all rare items
-var rare_items: Array[ItemData] = [
-	preload("res://scenes/shop/items/test_item.tres"),
-	# more rare items...
-]
-
-#all towers (maybe a better way to do this? idk
-var towers: Array[TowerData] = [
-	preload("res://units/templar/templar.tres"),
-	preload("res://units/outrider/outrider.tres"),
-	preload("res://units/incubus/incubus.tres"),
-	preload("res://units/highwayman/highwayman.tres"),
-	preload("res://units/gorgon/gorgon.tres"),
-	preload("res://units/dullahan/dullahan.tres"),
-	preload("res://units/dhampir/dhampir.tres"),
-	preload("res://units/deacon/deacon.tres"),
-	preload("res://units/brigand/brigand.tres"),
-	preload("res://units/bishop/bishop.tres"),
-	preload("res://units/lycanthrope/lycanthrope.tres"),
-	preload("res://units/executioner/executioner.tres"),
-	# more towers...
-]
 
 func _ready():
 	generate_shop()
@@ -56,7 +22,7 @@ func generate_shop():
 
 	available_towers.shuffle()
 
-	var tower_count: int = mini(2, available_towers.size())
+	var tower_count: int = mini(3, available_towers.size())
 
 	for i in range(tower_count):
 		var tower_data: TowerData = available_towers[i]

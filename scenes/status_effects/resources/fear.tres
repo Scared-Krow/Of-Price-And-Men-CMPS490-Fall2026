@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StatusEffect" format=3 uid="uid://ce4sol1w7cq10"]
+
+[ext_resource type="Script" uid="uid://3pw2vqo7u8s3" path="res://scenes/status_effects/statuseffect.gd" id="1_fbh2o"]
+
+[resource]
+script = ExtResource("1_fbh2o")
+effect_type = 16
+effect_name = "Fear"
+duration = 0.3
+tick_interval = 0.1
+physical_resistance_modifier = -0.25
+scare_speed = 0.6
+metadata/_custom_type_script = "uid://3pw2vqo7u8s3"

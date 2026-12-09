@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://be2l26cvsgspo"]
+
+[ext_resource type="Script" uid="uid://b04tt6nw1tqfx" path="res://UI/day_counter.gd" id="1_6xj0v"]
+[ext_resource type="Script" uid="uid://bpm88d8p31dnr" path="res://UI/goldcounter.gd" id="1_vwa5a"]
+
+[node name="Days&GoldCounter" type="CanvasLayer" unique_id=1001321846]
+
+[node name="Control" type="Control" parent="." unique_id=1750462569]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="DayCount" type="Label" parent="Control" unique_id=1003690817]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+script = ExtResource("1_6xj0v")
+
+[node name="GoldCount" type="Label" parent="Control" unique_id=2068869347]
+layout_mode = 0
+offset_top = 25.0
+offset_right = 40.0
+offset_bottom = 48.0
+script = ExtResource("1_vwa5a")

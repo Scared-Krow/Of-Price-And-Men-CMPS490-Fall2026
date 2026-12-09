@@ -1,23 +1,26 @@
 [gd_resource type="Resource" script_class="TowerData" format=3 uid="uid://cu1mcw7o42j3q"]
 
 [ext_resource type="Texture2D" uid="uid://cwg6nruxom32o" path="res://units/dullahan/dullahan.png" id="1_qehff"]
-[ext_resource type="PackedScene" uid="uid://ca4geuvove6j7" path="res://units/dullahan/dullahan_cone.tscn" id="2_qehff"]
+[ext_resource type="Texture2D" uid="uid://c0fjlc60nv1pl" path="res://units/dullahan/Dullahan_Sprite_1.png" id="1_smwqd"]
+[ext_resource type="PackedScene" uid="uid://cpd684q10ip7b" path="res://units/dullahan/dullahan_fire.tscn" id="2_ug0x0"]
 [ext_resource type="Script" uid="uid://due11tvsoee1" path="res://units/towerdata.gd" id="3_4yavs"]
 [ext_resource type="PackedScene" uid="uid://dv8lcmhr7btme" path="res://units/dullahan/dullahan.tscn" id="4_ug0x0"]
 [ext_resource type="Script" uid="uid://cg6q8sgoliruy" path="res://units/tower_upgrade.gd" id="5_ug0x0"]
+[ext_resource type="Resource" uid="uid://bo3u8dwmgjl2x" path="res://units/dullahan/upgrades/fan_the_flames.tres" id="6_i8pda"]
 
 [resource]
 script = ExtResource("3_4yavs")
 tower_name = "Dullahan"
 tower_scene = ExtResource("4_ug0x0")
-projectile_scene = ExtResource("2_qehff")
+projectile_scene = ExtResource("2_ug0x0")
 icon = ExtResource("1_qehff")
-description = "Fast firing support unit. Does no damage but enemies hit are inflicted with burn"
-cost = 85
-shop_price = 110
-attack_range = 120.0
-fire_rate = 0.1
-level_damage_increase = 0.0
-level_range_increase = 0.0
-level_fire_rate_decrease = 0.0
+full_detail = ExtResource("1_smwqd")
+description = "Shoots mystic damage firebolts. Whenever hitting a burning enemy, shots are doubled in damage"
+cost = 75
+shop_price = 75
+attack_range = 150.0
+damage = 6.0
+fire_rate = 0.55
+level_damage_increase = 0.5
+upgrades = Array[ExtResource("5_ug0x0")]([ExtResource("6_i8pda")])
 metadata/_custom_type_script = "uid://due11tvsoee1"

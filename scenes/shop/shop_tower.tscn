@@ -3,9 +3,15 @@
 [ext_resource type="Script" uid="uid://dndd4n0y1nhng" path="res://scenes/shop/shop_tower.gd" id="1_oothu"]
 
 [node name="ShopTower" type="PanelContainer" unique_id=470398592]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -100.0
+offset_right = 125.0
+offset_bottom = 100.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_oothu")
@@ -17,28 +23,35 @@ layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Button" unique_id=373665498]
 custom_minimum_size = Vector2(250, 200)
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -125.0
+offset_top = 20.0
+offset_right = 125.0
+offset_bottom = 220.0
+grow_horizontal = 2
 alignment = 1
+
+[node name="TowerName" type="Label" parent="Button/VBoxContainer" unique_id=1757050908]
+layout_mode = 2
+size_flags_vertical = 8
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Price" type="Label" parent="Button/VBoxContainer" unique_id=1465296321]
 layout_mode = 2
 horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="TowerName" type="Label" parent="Button/VBoxContainer" unique_id=1757050908]
-layout_mode = 2
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="Icon" type="TextureRect" parent="Button/VBoxContainer" unique_id=1236152380]
-custom_minimum_size = Vector2(64, 64)
+custom_minimum_size = Vector2(200, 200)
+custom_maximum_size = Vector2(200, 200)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
 mouse_filter = 2
-stretch_mode = 4
+stretch_mode = 5
 
 [node name="Description" type="Label" parent="Button/VBoxContainer" unique_id=1460053979]
 layout_mode = 2

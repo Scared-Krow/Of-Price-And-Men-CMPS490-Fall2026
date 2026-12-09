@@ -3,10 +3,9 @@ extends Node2D
 @onready var line: Line2D = $Core
 
 @export var cone_angle: float = 60.0
-@export var range: float = 110.0
 @export var segments: int = 32
 
-func setup(start: Vector2, direction: Vector2) -> void:
+func setup(start: Vector2, direction: Vector2, attack_range: float) -> void:
 	global_position = start
 
 	var half_angle := deg_to_rad(cone_angle / 2.0)
@@ -18,7 +17,7 @@ func setup(start: Vector2, direction: Vector2) -> void:
 		var t := float(i) / segments
 		var angle := base_angle - half_angle + t * half_angle * 2.0
 
-		points.append(Vector2(cos(angle), sin(angle)) * range)
+		points.append(Vector2(cos(angle), sin(angle)) * attack_range)
 
 	line.points = points
 	

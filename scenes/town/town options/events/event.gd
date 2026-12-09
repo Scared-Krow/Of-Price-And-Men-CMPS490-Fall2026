@@ -1,7 +1,7 @@
 extends Control
 
 const BUTTON_SCENE = preload(
-	"res://scenes/town/select_button.tscn"
+	"res://scenes/town/town options/events/choice_button.tscn"
 )
 
 @export var event_pool: Array[EventData] = []
@@ -9,9 +9,9 @@ const BUTTON_SCENE = preload(
 var event_data: EventData
 
 @onready var title_label: Label = $MainContainer/EventPanel/Title
-@onready var description_label: Label = $MainContainer/EventPanel/Description
+@onready var description_label: RichTextLabel = $MainContainer/EventPanel/Description
 @onready var option_container: VBoxContainer = $MainContainer/EventPanel/OptionContainer
-@onready var continue_button: Button = $MainContainer/EventPanel/ContinueButton
+@onready var continue_button: Button = $MainContainer/EventPanel/Continue
 
 
 func _ready() -> void:
@@ -30,16 +30,25 @@ func select_random_event() -> void:
 	var valid_events: Array[EventData] = []
 
 	for event in event_pool:
-		if event != null:
-			valid_events.append(event)
+		if event == null:
+			continue
+
+		if RunManager.seen_events.has(event):
+			continue
+
+		valid_events.append(event)
 
 	if valid_events.is_empty():
-		push_error("No valid events in event pool!")
 		return
 
-	var index := randi_range(0, valid_events.size() - 1)
+	var index := RunManager.event_random_range(
+		0,
+		valid_events.size() - 1
+	)
+
 	event_data = valid_events[index]
 
+	RunManager.seen_events.append(event_data)
 
 func load_event() -> void:
 	title_label.text = event_data.event_name
@@ -52,7 +61,8 @@ func load_event() -> void:
 		var button = BUTTON_SCENE.instantiate()
 		option_container.add_child(button)
 
-		button.text = choice.choice_name
+		button.get_node("RichTextLabel").text = choice.choice_name
+		
 		button.pressed.connect(
 			_on_choice_selected.bind(choice)
 		)
@@ -73,5 +83,5 @@ func _on_choice_selected(choice: EventChoice) -> void:
 
 func _on_continue_pressed() -> void:
 	get_tree().change_scene_to_file(
-		"res://scenes/town/town.tscn"
+		"res://scenes/town/town_select.tscn"
 	)

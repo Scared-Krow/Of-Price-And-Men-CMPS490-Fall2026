@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://d2msi8jxo3rh4"]
+
+[ext_resource type="PackedScene" uid="uid://ctvf04u83cxqa" path="res://projectiles/single_target_raycast.tscn" id="1_813xu"]
+[ext_resource type="Script" uid="uid://kbd23kt2dyle" path="res://units/arbalist/arbalist_arrow.gd" id="2_vcqtq"]
+[ext_resource type="PackedScene" uid="uid://l7cl385kxgn8" path="res://units/arbalist/arbalist_arrow_visual.tscn" id="3_vcqtq"]
+
+[node name="RayCast2D" unique_id=1781598571 instance=ExtResource("1_813xu")]
+script = ExtResource("2_vcqtq")
+bullet_trail = ExtResource("3_vcqtq")

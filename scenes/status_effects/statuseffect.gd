@@ -5,10 +5,11 @@ enum EffectType {
 	DAMAGE = 1,
 	SLOW = 2,
 	RESISTANCE = 4,
-	EXECUTE = 8
+	EXECUTE = 8,
+	FEAR = 16
 }
 
-@export_flags("Damage", "Slow", "Resistance", "Execute")
+@export_flags("Damage", "Slow", "Resistance", "Execute", "Fear")
 var effect_type: int = EffectType.DAMAGE
 
 @export var effect_name: String = ""
@@ -43,6 +44,11 @@ var mystic_resistance_modifier: float = 0.0
 @export_range(0.0, 1.0)
 var execute_threshold: float = 0.25
 
+@export_category("Fear")
+
+@export_range(0.0, 1.0)
+var scare_speed: float = 0.5
+
 
 @export_category("Stacking")
 @export var max_stacks: int = 1
@@ -56,3 +62,5 @@ func has_resistance() -> bool:
 	return (effect_type & EffectType.RESISTANCE) != 0
 func has_execute() -> bool:
 	return (effect_type & EffectType.EXECUTE) != 0
+func has_fear() -> bool:
+	return (effect_type & EffectType.FEAR) != 0

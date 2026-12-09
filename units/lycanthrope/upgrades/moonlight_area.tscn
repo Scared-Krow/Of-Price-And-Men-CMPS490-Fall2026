@@ -13,6 +13,7 @@ radius = 85.0
 script = ExtResource("2_2ec0u")
 bullet_trail = ExtResource("3_ue0gy")
 status_effects = Array[ExtResource("4_foj2w")]([ExtResource("5_4ous4")])
+lifetime = 0.25
 
 [node name="CollisionShape2D" parent="." index="0" unique_id=1851306212]
 shape = SubResource("CircleShape2D_d4uhg")

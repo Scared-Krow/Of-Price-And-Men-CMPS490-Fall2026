@@ -4,20 +4,19 @@ extends Node2D
 @onready var core: Polygon2D = $Core
 
 @export var cone_angle: float = 60.0
-@export var range: float = 200.0
 @export var segments: int = 32
 @export var core_width_ratio: float = 0.35  
-@export var duration: float = 0.25
+@export var duration: float = 0.50
 
-func setup(start: Vector2, direction: Vector2) -> void:
+func setup(start: Vector2, direction: Vector2, attack_range: float) -> void:
 	global_position = start
 	rotation = direction.angle() 
 
-	_build_cone(cone, cone_angle, range,
+	_build_cone(cone, cone_angle, attack_range,
 		Color(1.0, 0.883, 0.46, 0.6),   
 		Color(1.0, 1.0, 1.0, 0.0))   
 
-	_build_cone(core, cone_angle * core_width_ratio, range * 0.9,
+	_build_cone(core, cone_angle * core_width_ratio, attack_range * 0.9,
 		Color(0.93, 0.833, 0.484, 1.0),
 		Color(0.76, 0.691, 0.441, 0.639))
 

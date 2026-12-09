@@ -6,17 +6,22 @@ var inventory: TowerInventory
 var item_inventory: ItemInventory
 
 var active_expeditions: Array[ExpeditionTrip] = []
+var seen_events: Array[EventData] = []
 
 var shop_rng_state: int
 var enemy_rng_state: int
 var loot_rng_state: int
 var encounter_rng_state: int
+var event_rng_state: int
+var result_rng_state: int
+
+signal day_changed(new_amount: int)
 
 var current_day: int
 var total_days: int
 var current_act: int
 
-const RNG_MODULUS: int = 21474836
+const RNG_MODULUS: int = 2147483647
 
 func _ready() -> void:
 	inventory = TowerInventory.new()
@@ -24,6 +29,9 @@ func _ready() -> void:
 
 
 func start_new_run(new_seed: int = -1) -> void:
+	active_expeditions.clear()
+	seen_events.clear()
+	
 	if new_seed == -1:
 		run_seed = randi()
 	else:
@@ -52,6 +60,8 @@ func _initialize_random_streams() -> void:
 	enemy_rng_state = _initialize_rng(run_seed, 2)
 	loot_rng_state = _initialize_rng(run_seed, 3)
 	encounter_rng_state = _initialize_rng(run_seed, 4)
+	event_rng_state = _initialize_rng(run_seed, 5)
+	result_rng_state = _initialize_rng(run_seed, 6)
 
 func _initialize_rng(seed_value: int, stream_id: int) -> int:
 	var state: int = absi(seed_value % RNG_MODULUS)
@@ -84,6 +94,14 @@ func _next_random_float(stream: String) -> float:
 		"encounter":
 			encounter_rng_state = _next_random_int(encounter_rng_state)
 			return float(encounter_rng_state) / RNG_MODULUS
+		
+		"event":
+			event_rng_state = _next_random_int(event_rng_state)
+			return float(event_rng_state) / RNG_MODULUS
+			
+		"result":
+			result_rng_state = _next_random_int(result_rng_state)
+			return float(result_rng_state) / RNG_MODULUS
 
 	return 0.0
 
@@ -104,21 +122,29 @@ func _next_random_range(
 func shop_random_float() -> float:
 	return _next_random_float("shop")
 
-
 func shop_random_range(min_value: int, max_value: int) -> int:
 	return _next_random_range("shop", min_value, max_value)
-
 
 func enemy_random_float() -> float:
 	return _next_random_float("enemy")
 
-
 func enemy_random_range(min_value: int, max_value: int) -> int:
 	return _next_random_range("enemy", min_value, max_value)
 
-
 func loot_random_float() -> float:
 	return _next_random_float("loot")
+	
+func event_random_float() -> float:
+	return _next_random_float("event")
+	
+func event_random_range(min_value: int, max_value: int) -> int:
+	return _next_random_range("event", min_value, max_value)
+	
+func result_random_float() -> float:
+	return _next_random_float("result")
+	
+func result_random_range(min_value: int, max_value: int) -> int:
+	return _next_random_range("result", min_value, max_value)
 
 func shop_price_multiplier() -> float:
 	return 0.8 + shop_random_float() * 0.4
@@ -136,6 +162,10 @@ func encounter_random_range(
 ) -> int:
 	return _next_random_range("encounter", min_value, max_value)
 	
+func next_day() -> void:
+	current_day += 1
+	day_changed.emit(current_day)
+
 func update_act() -> void:
 	current_act = clampi(int((current_day - 1) / 10) + 1, 1, 4)
 	
